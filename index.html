@@ -749,6 +749,19 @@ body.light .btn{text-shadow:none}
 .cset .cscale span{position:absolute;top:0;transform:translateX(-50%)}
 .cset .cdesc{text-align:center;font-size:13px;color:var(--muted);min-height:20px;margin-top:6px}
 .cset .cdesc b{color:var(--text)}
+/* ===== ITERACE 8d: větší portréty botů s barevnou aurou, delší bubliny ===== */
+.bring{box-shadow:0 0 0 2.5px var(--bc,var(--acc)),0 10px 24px -8px var(--bc,var(--acc))!important}
+.botcard .av{width:98px;height:122px;border-radius:24px}
+.cbots{grid-template-columns:repeat(5,minmax(0,1fr));gap:2px}
+.cbot{font-size:12.5px;padding:8px 0 9px}
+.cbot .av{width:auto;height:auto;aspect-ratio:60/75;margin:0 5px 6px;border-radius:15px}
+.cbot.on{box-shadow:inset 0 0 0 2px var(--bc,var(--acc))}
+.botrow>.avatarbox{width:54px!important;height:67px!important;border-radius:17px!important}
+.bbl{left:68px;animation-duration:4.6s}
+.bbl span{-webkit-line-clamp:3;font-size:12.5px}
+.bbl.end span{-webkit-line-clamp:5;font-size:13px}
+.endsay .avatarbox{width:52px;height:65px;border-radius:16px}
+.botp .fa{width:50px;height:62px;border-radius:15px}
 </style>
 </head>
 <body>
@@ -1371,21 +1384,24 @@ function bestMove(g,ms){const sc=searchRoot(g,{depth:64,noise:0,qmax:8,time:ms||
 
 const BOTS=[
   {id:0,name:'Jack',desc:'Veselý kamarád ze sousedství. Hraje pro radost, pořád se něčemu diví a občas něco přehlédne.',descEn:'A cheerful friend from next door. Plays for fun, is always surprised and sometimes misses things.',levels:[200,250,300,350,400,450,500,550,600,650],
-   look:{g:'m',skin:1,hair:'spiky',hairC:'#6b3e1e',face:2,expr:'grin',pose:'wave',hat:'cap_r',shirt:'tee_y',pants:'jeans_b',shoes:'sh_red',bg:'bg_park'}},
+   col:'#f5a623',look:{g:'m',skin:1,hair:'spiky',hairC:'#7a4a22',hairC2:'#c98a3c',eyeC:'#3d8a4a',face:2,expr:'grin',pose:'wave',hat:'snap_t',shirt:'tee_smile',pants:'shorts_j',shoes:'sh_red',bracelet:'br_friend',bg:'bg_park'}},
   {id:1,name:'Emily',desc:'Hvězda šachového kroužku. Ráda povzbuzuje, zná zahájení a trestá chyby.',descEn:'Star of the chess club. Loves to cheer you on, knows openings and punishes mistakes.',levels:[700,750,800,850,900,950,1000,1100,1200,1300],
-   look:{g:'f',skin:0,hair:'long',hairC:'#2b1a10',face:3,expr:'smile',pose:'hip',glasses:'gl_round',hoodie:'hd_purple',pants:'track_k',shoes:'sh_white',neck:'nk_pawn',bg:'bg_club'}},
+   col:'#a56bff',look:{g:'f',skin:6,hair:'braids',hairC:'#4a2a16',eyeC:'#2f6db5',face:3,expr:'smile',pose:'hip',glasses:'gl_round',shirt:'tee_pawn',hoodie:'hd_chess',pants:'jeans_b',shoes:'sh_white',neck:'nk_pawn',bracelet:'br_friend_g',bg:'bg_club'}},
   {id:2,name:'Ryan',desc:'Sebevědomý mistr z parku. Rád se vytahuje, ale hraje férově a počítá hodně tahů dopředu.',descEn:'The confident master from the park. Likes to show off, but plays fair and calculates many moves ahead.',levels:[1400,1500,1600,1700,1800,1900,2000,2100,2200,2300],
-   look:{g:'m',skin:2,hair:'bald',hairC:'#2b1a10',face:5,expr:'smirk',beard:'goatee',pose:'cross',bs:1.06,hat:'tophat',shirt:'tee_k',hoodie:'hd_black',glasses:'gl_mono',bg:'bg_night'}},
-  {id:3,name:'Malik',desc:'Klidný velmistr z hor. Mluví málo, nedělá chyby a počítá hluboko – výzva pro mistry.',descEn:'The calm grandmaster from the mountains. Says little, makes no mistakes and calculates deep – a challenge for masters.',levels:[2400,2500,2600,2700,2800,2900,3000,3100,3200,3300],   look:{g:'m',skin:3,hair:'buzz',hairC:'#1a1a1a',face:1,expr:'serious',beard:'full',pose:'think',bs:1.08,bc:1.06,shirt:'tee_k',hoodie:'hd_leather',pants:'jeans_k',shoes:'sh_boot_k',bracelet:'br_gold',bg:'bg_mountain'}},
+   col:'#e2574c',look:{g:'m',skin:7,hair:'short',hairC:'#1e1410',eyeC:'#3a2412',face:5,expr:'smirk',beard:'goatee',pose:'cross',bs:1.07,hat:'fedora_k',shirt:'tee_chess',hoodie:'hd_leather_br',pants:'jeans_k',shoes:'sh_boot',neck:'nk_chain',bracelet:'br_watch',bg:'bg_autumn'}},
+  {id:3,name:'Malik',desc:'Klidný velmistr z hor. Mluví málo, nedělá chyby a počítá hluboko – výzva pro mistry.',descEn:'The calm grandmaster from the mountains. Says little, makes no mistakes and calculates deep – a challenge for masters.',levels:[2400,2500,2600,2700,2800,2900,3000,3100,3200,3300],   col:'#5fb4d8',look:{g:'m',skin:3,hair:'buzz',hairC:'#2a2a2a',eyeC:'#555b66',face:1,expr:'serious',beard:'full',pose:'think',bs:1.09,bc:1.06,hat:'beanie_k',shirt:'tee_k',hoodie:'hd_puffer',pants:'jeans_k',shoes:'sh_boot_k',neck:'nk_scarf_b',bracelet:'br_cuff',bg:'bg_aurora'}},
   /* iterace 8c: boti s vlastním Elo (custom:1, bez úrovní) – sílu si hráč nastaví před každou partií (100–3500 po 10), poslední volba v S.cElo[id] */
   {id:4,custom:1,def:400,name:'Mia',desc:'Streamerka, která miluje bleskovky. Pořád vtipkuje a hraje přesně tak silně, jak si řekneš.',descEn:'A streamer who loves blitz. Always joking – and she plays exactly as strong as you ask.',levels:[],
-   look:{g:'f',skin:1,hair:'ponytail',hairC:'#c0392b',face:1,expr:'grin',pose:'wave',hat:'phones_p',shirt:'tee_hearts',hoodie:'hd_two_pk',pants:'jeans_rip_k',shoes:'sh_high_p',bg:'bg_gaming'}},
+   col:'#ff5fb0',look:{g:'f',skin:1,hair:'ponytail',hairC:'#c0392b',hairC2:'#ff7ac8',eyeC:'#6fb1e8',face:1,expr:'wink',pose:'wave',hat:'phones_p',shirt:'tee_hearts',hoodie:'hd_two_pk',pants:'jeans_rip_k',shoes:'sh_high_p',bracelet:'br_smart_p',bg:'bg_gaming'}},
   {id:5,custom:1,def:900,name:'Leo',desc:'Tichý knihomol se zápisníkem. Všechno si počítá, zdvořile zdraví a rád se učí.',descEn:'A quiet bookworm with a notebook. Counts everything, greets politely and loves to learn.',levels:[],
-   look:{g:'m',skin:0,hair:'sidepart',hairC:'#3b2a1a',face:0,expr:'neutral',pose:'think',glasses:'gl_square',shirt:'tee_polo_b',hoodie:'hd_blazer',neck:'nk_bow',pants:'pants_chino',shoes:'sh_black',bg:'bg_library'}},
+   col:'#c9a45c',look:{g:'m',skin:0,hair:'sidepart',hairC:'#3b2a1a',eyeC:'#7a6a4a',face:0,expr:'focus',pose:'think',bs:.94,glasses:'gl_read',shirt:'tee_polo_b',hoodie:'hd_blazer',neck:'nk_bow',pants:'pants_chino',shoes:'sh_black',bracelet:'br_watch',bg:'bg_library'}},
   {id:6,custom:1,def:1500,name:'Zoe',desc:'Sportovkyně, která bere šachy jako zápas. Hecuje, bojuje do posledního pěšce a nesnáší remízy.',descEn:'An athlete who treats chess like a match. Fires you up, fights to the last pawn and hates draws.',levels:[],
-   look:{g:'f',skin:2,hair:'bun',hairC:'#1a1a1a',face:4,expr:'smirk',pose:'hip',bs:1.04,hat:'headband',shirt:'tee_num',hoodie:'hd_track_r',pants:'track_r',shoes:'sh_neon',bracelet:'br_smart',bg:'bg_stage'}},
+   col:'#ff6a3d',look:{g:'f',skin:2,hair:'bun',hairC:'#1a1a1a',eyeC:'#5b3a1e',face:4,expr:'grin',pose:'hip',bs:1.05,hat:'headband',shirt:'tee_num',hoodie:'hd_track_r',pants:'track_r',shoes:'sh_neon',neck:'nk_medal',bracelet:'br_smart',bg:'bg_stage'}},
   {id:7,custom:1,def:2200,name:'Noah',desc:'Pohodář od moře. Nikam nespěchá, všechno bere s klidem – a pak zahraje tah, který nečekáš.',descEn:'A laid-back guy from the seaside. Never in a hurry, takes it easy – then plays the move you did not expect.',levels:[],
-   look:{g:'m',skin:1,hair:'long',hairC:'#d8b25a',face:3,expr:'smile',beard:'stubble',pose:'cross',hat:'bucket_y',shirt:'tee_sunset',pants:'shorts_j',shoes:'sh_white',neck:'nk_chain_s',bracelet:'br_beads',bg:'bg_sunbeach'}}
+   col:'#35c9b8',look:{g:'m',skin:7,hair:'long',hairC:'#b98a3e',hairC2:'#f0d78a',eyeC:'#2f6db5',face:3,expr:'smile',beard:'stubble',pose:'hip',hat:'bucket_y',shirt:'tee_sunset',pants:'shorts_j',shoes:'sh_white',neck:'nk_chain_s',bracelet:'br_beads',bg:'bg_sunbeach'}},
+  /* iterace 8d: Dex – vymyšlený šachový youtuber (žádná skutečná osoba), nejukecanější bot */
+  {id:8,custom:1,def:1200,name:'Dex',desc:'Šachový youtuber, který každou partii natáčí. Komentuje úplně všechno, dramaticky prožívá oběti i hrubky a pořád chce lajk a odběr.',descEn:'A chess YouTuber who records every game. Comments on absolutely everything, gets dramatic about sacrifices and blunders, and keeps asking for a like and subscribe.',levels:[],
+   col:'#ff3b4e',look:{g:'m',skin:5,hair:'spiky',hairC:'#23202b',hairC2:'#35c2ff',eyeC:'#6fb1e8',face:4,expr:'wow',beard:'soul',pose:'wave',hat:'snap_k',shirt:'tee_bolt',hoodie:'hd_two_bk',pants:'jeans_rip',shoes:'sh_high',neck:'nk_phones',bracelet:'br_smart',bg:'bg_synth'}}
 ];
 const cElo=id=>{const b=BOTS[id],v=Math.round((+((S.cElo||{})[id])||b.def||800)/10)*10;return Math.max(BOT_ELO_MIN,Math.min(BOT_ELO_MAX,v))};
 
@@ -2593,6 +2609,56 @@ const COURSES=[
 ];
 
 COURSE_LESSONS.forEach(l=>l.crs=1);LESSONS.push(...COURSE_LESSONS);
+/* iterace 8d: Super těžké úlohy (★★★★★) – 3 lekce, všechny úlohy ověřené motorem (maty přesně N tahů bez kratšího matu, kombinace = nejlepší tah s odstupem) */
+const SUPER_LESSONS=[
+{id:'t_super1',cat:'tactics',sup:1,title:'Super těžké: mat třemi tahy',len:'long',lvl:5,tags:'super těžké úlohy mat třemi tahy oběť dámy oběť věže dvojitý šach tichý tah nevýhoda tahu réti nesmrtelná partie anderssen kombinace taktika hard',desc:'6 úloh pro mistry: oběti dámy, věže i střelce a jeden tichý tah.',steps:[
+ {t:'puzzle',fen:'rnb1kb1r/pp3ppp/2p5/4q3/4n3/3Q4/PPPB1PPP/2KR1BNR w kq - 0 9',sol:'Qd8+ Kxd8 Bg5+ Kc7 Bd8#',mateIn:3,text:'<b>Réti – Tartakower, 1910.</b> Bílý na tahu dá mat třemi tahy. Hledej <b>oběť dámy</b> a dvojitý šach.'},
+ {t:'puzzle',fen:'r1b1k1nr/p2p1ppp/n2B4/1p1NPN1P/6P1/3P1Q2/P1P1K3/q5b1 w kq - 1 21',sol:'Nxg7+ Kd8 Qf6+ Nxf6 Be7#',mateIn:3,text:'<b>Nesmrtelná partie</b> (Anderssen, 1851). Bílý nemá ani jednu věž, a přesto dá mat třemi tahy. Nejdřív jezdec, pak oběť dámy!'},
+ {t:'puzzle',fen:'rn2k3/3qp1b1/pp3p2/2p5/8/1PPPR1p1/P2n3r/R5K1 b - - 1 35',sol:'Rh1+ Kxh1 Qh3+ Kg1 Qh2#',mateIn:3,text:'Černý na tahu. Bílý král vypadá bezpečně – <b>obětuj věž</b> a dáma to dokončí.'},
+ {t:'puzzle',fen:'1rbqk1nr/ppp1bppp/4p3/2Pp4/2Nn1P1P/8/PP1PP1P1/1RBQKBNR b Kk - 3 7',sol:'Bxh4+ Rxh4 Qxh4+ g3 Qxg3#',mateIn:3,text:'Černý na tahu a je teprve 7. tah! Bílý oslabil pole kolem krále. <b>Oběť střelce</b> otevře cestu dámě.'},
+ {t:'puzzle',fen:'8/2p3p1/1Qn5/8/2n3n1/5R2/8/K1k5 w - - 0 1',sol:'Qb1+ Kd2 Qd3+ Kc1 Rf1#',mateIn:3,text:'Bílý na tahu. Nejsilnější tah je ten nejdrzejší: <b>dáma se nabídne králi</b>. Ať ji vezme, nebo ne, mat přijde.'},
+ {t:'puzzle',fen:'4k3/8/8/n3K3/8/2Q5/8/8 w - - 0 1',sol:'Qc7 Kf8 Kf6 Ke8 Qc8#',mateIn:3,text:'Žádný šach! Bílý zahraje <b>tichý tah</b> dámou a černý je v <b>nevýhodě tahu</b> – každý jeho tah vede k matu.'}
+],en:{title:'Super hard: mate in 3',desc:'6 puzzles for masters: queen, rook and bishop sacrifices and one quiet move.',tags:'super hard puzzles mate in three queen sacrifice rook sacrifice double check quiet move zugzwang reti immortal game anderssen combination tactics',steps:[
+ {text:'<b>Réti – Tartakower, 1910.</b> White to move mates in three. Look for a <b>queen sacrifice</b> and a double check.'},
+ {text:'<b>The Immortal Game</b> (Anderssen, 1851). White has no rooks left and still mates in three. Knight first, then a queen sacrifice!'},
+ {text:'Black to move. The white king looks safe – <b>sacrifice the rook</b> and the queen finishes the job.'},
+ {text:'Black to move, and it is only move 7! White has weakened the squares around the king. A <b>bishop sacrifice</b> opens the way for the queen.'},
+ {text:'White to move. The strongest move is the cheekiest one: <b>offer the queen to the king</b>. Whether he takes it or not, mate follows.'},
+ {text:'No check! White plays a <b>quiet queen move</b> and Black is in <b>zugzwang</b> – every move he has leads to mate.'}]}},
+{id:'t_super2',cat:'tactics',sup:1,title:'Super těžké: mat čtyřmi tahy',len:'long',lvl:5,tags:'super těžké úlohy mat čtyřmi tahy oběť dámy dvojitý šach tichý tah proměna pěšcová koncovka nevadnoucí partie anderssen kombinace taktika hard mate in 4',desc:'6 úloh: vynucený mat ve čtyřech tazích – od slavné oběti dámy po tiché tahy pěšcem.',steps:[
+ {t:'puzzle',fen:'1r2k1r1/pbppnp1p/1b3P2/8/Q7/B1PB1q2/P4PPP/3R2K1 w - - 0 21',sol:'Qxd7+ Kxd7 Bf5+ Ke8 Bd7+ Kf8 Bxe7#',mateIn:4,text:'<b>Nevadnoucí partie</b> (Anderssen, 1852). Černý hrozí matem na g2, ale bílý je na tahu: oběť dámy, dvojitý šach a mat dají střelci.'},
+ {t:'puzzle',fen:'7r/p4kb1/R5Rp/7P/2prP1Q1/2P5/1P3K2/1NB2B2 w - - 3 27',sol:'Rxa7+ Ke8 Ra8+ Rd8 Qe6+ Kf8 Rxd8#',mateIn:4,text:'Bílý na tahu: věže a dáma ženou krále po 7. a 8. řadě. Každý tah musí být šach.'},
+ {t:'puzzle',fen:'k5K1/5p2/4P3/8/3P4/8/3p3Q/8 w - - 0 1',sol:'e7 Ka7 Qc7+ Ka6 e8=Q f6 Qec6#',mateIn:4,text:'Černý pěšec je krok od proměny. Bílý přesto začne <b>tichým tahem pěšce</b> – a stihne to o tempo dřív.'},
+ {t:'puzzle',fen:'8/8/4PKPk/3p4/8/7p/8/8 w - - 0 1',sol:'g7 Kh7 e7 Kg8 e8=Q+ Kh7 Qh8#',mateIn:4,text:'Pěšcová koncovka: král a dva pěšci proti králi. Najdi přesné pořadí tahů – <b>začíná se bez šachu</b>.'},
+ {t:'puzzle',fen:'2n5/6P1/8/2p4N/8/7k/8/4K3 w - - 0 1',sol:'g8=Q Kh4 Nf6 Kh3 Kf2 Na7 Qh8#',mateIn:4,text:'Nejdřív proměna, potom hraj přesně. Černý král na kraji neuteče – často pomůže <b>tichý tah</b> místo šachu.'},
+ {t:'puzzle',fen:'8/3p2P1/B6b/B7/7k/5K2/5n2/8 w - - 0 1',sol:'g8=Q Bg7 Bd8+ Bf6 Bxf6+ Kh5 Qg5#',mateIn:4,text:'Proměň pěšce a pak útoč dámou a střelci. Černý se brání vykrýváním – najdi, jak obranu prorazit.'}
+],en:{title:'Super hard: mate in 4',desc:'6 puzzles: forced mate in four moves – from a famous queen sacrifice to quiet pawn moves.',tags:'super hard puzzles mate in four queen sacrifice double check quiet move promotion pawn endgame evergreen game anderssen combination tactics',steps:[
+ {text:'<b>The Evergreen Game</b> (Anderssen, 1852). Black threatens mate on g2, but it is White to move: a queen sacrifice, a double check, and the bishops deliver mate.'},
+ {text:'White to move: rooks and queen chase the king along the 7th and 8th ranks. Every move must be a check.'},
+ {text:'The black pawn is one step from queening. White still starts with a <b>quiet pawn move</b> – and gets there one tempo sooner.'},
+ {text:'A pawn endgame: king and two pawns against a king. Find the exact move order – <b>it starts without a check</b>.'},
+ {text:'Promote first, then play precisely. The black king on the edge cannot escape – a <b>quiet move</b> often works better than a check.'},
+ {text:'Promote the pawn, then attack with queen and bishops. Black defends by blocking – find the way through.'}]}},
+{id:'t_super3',cat:'tactics',sup:1,title:'Super těžké: tiché tahy, podproměny a kombinace',len:'long',lvl:5,tags:'super těžké úlohy tichý tah nevýhoda tahu zugzwang podproměna pat oběť dámy mlýn laskerova past sloní past torre capablanca kombinace zisk materiálu taktika hard',desc:'8 úloh: nevýhoda tahu, proměna ve věž a v jezdce, slavné pasti a dlouhé kombinace.',steps:[
+ {t:'puzzle',fen:'8/8/7p/8/6P1/2R4K/5p2/5nk1 w - - 0 1',sol:'Rc1 h5 gxh5 Kh1 Rxf1#',mateIn:3,text:'Mat třemi tahy. Stačí jeden <b>tichý tah věží</b> a černý musí táhnout tak, že si sám uškodí (<b>nevýhoda tahu</b>).'},
+ {t:'puzzle',fen:'8/k7/p1Q5/8/K7/8/8/8 w - - 0 1',sol:'Ka5 Kb8 Kb6 a5 Qb7#',mateIn:3,text:'Mat třemi tahy. Dáma už stojí skvěle – teď musí pomoct <b>král</b>. Pozor na pat!'},
+ {t:'puzzle',fen:'8/1P6/7P/8/2N5/8/8/5K1k w - - 0 1',sol:'b8=R Kh2 Rb3 Kh1 Rh3#',mateIn:3,text:'Mat třemi tahy. Proměna v dámu by byla <b>pat</b>! Vyber menší figuru.'},
+ {t:'puzzle',fen:'4R3/1N4P1/7k/8/6K1/8/8/8 w - - 0 1',sol:'g8=R Kh7 Rg5 Kh6 Rh8#',mateIn:3,text:'Mat třemi tahy. I tady by nová dáma všechno zkazila patem – vyhrává <b>podproměna</b>.'},
+ {t:'puzzle',fen:'rnbqk1nr/ppp2ppp/8/4P3/1BP5/4p3/PP3PPP/RN1QKBNR b KQkq - 0 6',sol:'exf2+ Ke2 fxg1=N+ Ke1 Qh4+',text:'<b>Laskerova past</b> v Albinově protigambitu. Černý na tahu získá rozhodující převahu – díky proměně pěšce v <b>jezdce</b>! Najdi tři přesné tahy.'},
+ {t:'puzzle',fen:'r1bqkb1r/pppn1ppp/5n2/3N2B1/3P4/8/PP2PPPP/R2QKBNR b KQkq - 0 6',sol:'Nxd5 Bxd8 Bb4+',text:'<b>Sloní past</b> v dámském gambitu. Bílý právě sebral pěšce d5 a myslí si, že jezdec f6 je ve vazbě. Černý na tahu – <b>obětuj dámu</b> a vezmi si ji i s úroky zpátky!'},
+ {t:'puzzle',fen:'r3rnk1/pb3pp1/3pp2p/1q4BQ/1P1P4/4N1R1/P4PPP/4R1K1 w - - 0 25',sol:'Bf6 Qxh5 Rxg7+ Kh8 Rxf7+ Kg8 Rg7+ Kh8 Rxb7+',text:'<b>Mlýn</b> (Torre – Lasker, 1925). Bílý nabídne dámu a věž se střelcem pak berou jednu figuru za druhou. Najdi pět tahů.'},
+ {t:'puzzle',fen:'3r2k1/p4ppp/1q6/8/8/2R1P3/P3QPPP/6K1 b - - 0 29',sol:'Qb2 Qf1 Qxc3',text:'Podle partie <b>Bernstein – Capablanca, 1914.</b> Černý na tahu. Jeden tah dámou vyhraje věž – bílý ji nemůže vzít kvůli matu na první řadě.'}
+],en:{title:'Super hard: quiet moves, underpromotions and combinations',desc:'8 puzzles: zugzwang, promoting to a rook and a knight, famous traps and long combinations.',tags:'super hard puzzles quiet move zugzwang underpromotion stalemate queen sacrifice windmill lasker trap elephant trap torre capablanca combination winning material tactics',steps:[
+ {text:'Mate in three. One <b>quiet rook move</b> is enough – Black then has to make a move that hurts him (<b>zugzwang</b>).'},
+ {text:'Mate in three. The queen is already perfectly placed – now the <b>king</b> must help. Watch out for stalemate!'},
+ {text:'Mate in three. Promoting to a queen would be <b>stalemate</b>! Choose a smaller piece.'},
+ {text:'Mate in three. Here too a new queen would spoil everything with stalemate – the <b>underpromotion</b> wins.'},
+ {text:'<b>The Lasker Trap</b> in the Albin Countergambit. Black to move gets a decisive advantage – by promoting a pawn to a <b>knight</b>! Find three precise moves.'},
+ {text:'<b>The Elephant Trap</b> in the Queen\'s Gambit. White has just grabbed the d5 pawn, thinking the f6 knight is pinned. Black to move – <b>sacrifice the queen</b> and win it back with interest!'},
+ {text:'<b>The windmill</b> (Torre – Lasker, 1925). White offers the queen, then rook and bishop take one piece after another. Find five moves.'},
+ {text:'Based on <b>Bernstein – Capablanca, 1914.</b> Black to move. One queen move wins a rook – White cannot capture it because of mate on the back rank.'}]}}
+];
+LESSONS.push(...SUPER_LESSONS);
 const COURSE_OF={};COURSES.forEach(c=>c.lessons.forEach(id=>{COURSE_OF[id]=c.id}));
 
 /* =========================================================
@@ -2966,6 +3032,7 @@ const ACHS=[
  {id:'streak60',ic:'🌠',n:'Dva měsíce ohně',d:'Série 60 dní',en:'Two months of fire',dEn:'60-day streak',f:s=>s.streak.best>=60},
  {id:'lessons100',ic:'🏫',n:'Stovka lekcí',d:'Dokonči 100 lekcí',en:'100 lessons',dEn:'Finish 100 lessons',f:s=>(s.st.lessons||0)>=100},
  {id:'mate3done',ic:'🧨',n:'Tři tahy k matu',d:'Dokonči lekci Mat třemi tahy',en:'Three moves to mate',dEn:'Finish the Mate in 3 lesson',f:s=>!!(s.done&&s.done.t_mate3)},
+ {id:'super_all',ic:'💀',n:'Super mozek',d:'Dokonči všechny 3 super těžké lekce',en:'Super brain',dEn:'Finish all 3 super hard lessons',f:s=>['t_super1','t_super2','t_super3'].every(id=>s.done&&s.done[id])},
  {id:'mate_all',ic:'☠️',n:'Matová encyklopedie',d:'Dokonči všech 6 matových lekcí',en:'Mate encyclopedia',dEn:'Finish all 6 mate lessons',f:s=>['t_mate1a','t_mate1b','t_mate2a','t_mate2b','t_mate3','t_patterns'].every(id=>s.done&&s.done[id])},
  {id:'puzzles250',ic:'🧮',n:'Úlohový stroj',d:'Vyřeš 250 úloh',en:'Puzzle machine',dEn:'Solve 250 puzzles',f:s=>(s.st.puzzles||0)>=250},
  {id:'course_win3',ic:'🎖️',n:'Gambit s výhrou',d:'Dokonči 3 složky gambitů výhrou ve finále',en:'Gambit victor',dEn:'Complete 3 gambit folders with a win in the final',f:s=>Object.values(s.courses||{}).filter(c=>c&&c.done&&c.res==='win').length>=3},
@@ -3012,7 +3079,8 @@ const ACHS=[
  {id:'cust1000',ic:'🎯',n:'Tisícovka na přání',d:'Poraz bota s vlastním Elo nastaveného na 1000 nebo víc',en:'A thousand on demand',dEn:'Beat a custom-Elo bot set to 1000 or more',f:s=>(s.st.cBest||0)>=1000},
  {id:'cust2000',ic:'🚀',n:'Dva tisíce na přání',d:'Poraz bota s vlastním Elo nastaveného na 2000 nebo víc',en:'Two thousand on demand',dEn:'Beat a custom-Elo bot set to 2000 or more',f:s=>(s.st.cBest||0)>=2000},
  {id:'cust3000',ic:'☄️',n:'Posuvník na doraz',d:'Poraz bota s vlastním Elo nastaveného na 3000 nebo víc',en:'Slider to the max',dEn:'Beat a custom-Elo bot set to 3000 or more',f:s=>(s.st.cBest||0)>=3000},
- {id:'cust_all',ic:'🎛️',n:'Čtyři na míru',d:'Poraz Miu, Lea, Zoe i Noaha',en:'All four custom bots',dEn:'Beat Mia, Leo, Zoe and Noah',f:s=>BOTS.filter(b=>b.custom).every(b=>((s.cBeat||{})[b.id]||0)>0)},
+ {id:'cust_all',ic:'🎛️',n:'Čtyři na míru',d:'Poraz Miu, Lea, Zoe i Noaha',en:'All four custom bots',dEn:'Beat Mia, Leo, Zoe and Noah',f:s=>[4,5,6,7].every(i=>((s.cBeat||{})[i]||0)>0)},
+ {id:'dex1',ic:'🎬',n:'Hvězda dílu',d:'Poraz youtubera Dexe',en:'Star of the episode',dEn:'Beat Dex the YouTuber',f:s=>((s.cBeat||{})[8]||0)>0},
  {id:'L_all',leg:1,ic:'🌟',n:'Sběratel všeho',d:'Získej všechny ostatní odznaky',en:'Completionist',dEn:'Earn every other badge',p:s=>[ACHS.filter(a=>a.id!=='L_all'&&s.ach[a.id]).length,ACHS.length-1],f:s=>ACHS.every(a=>a.id==='L_all'||s.ach[a.id])}
 ];
 function coursesDone(s){return COURSES.filter(c=>s.courses&&s.courses[c.id]&&s.courses[c.id].done).length}
@@ -3106,6 +3174,7 @@ const TITLES=[
  {id:'t_onemore',t:'Jen ještě jednu partii',en:'Just One More Game',cond:'a:time5h'},
  {id:'t_safe',t:'Zálohovač',en:'Backup Hero',cond:'a:backup1'},
  {id:'t_mateprof',t:'Profesor matů',en:'Professor of Mates',cond:'a:mate_all'},
+ {id:'t_super',t:'Lamač úloh',en:'Puzzle Crusher',cond:'a:super_all'},
  {id:'t_parkking',t:'Legenda z parku',en:'Park Legend',cond:'a:bots10all'},
  {id:'t_castles',t:'Stavitel hradů',en:'Castle Builder',cond:'a:castleBoth'},
  {id:'t_tenrow',t:'Deset v řadě, nikdo mě nezastaví',en:'Ten in a Row',cond:'a:winrow10'},
@@ -3114,6 +3183,7 @@ const TITLES=[
  {id:'t_c1000',t:'Drtič na míru',en:'Custom Crusher',cond:'x:cBest:1000'},
  {id:'t_c2000',t:'Přidej plyn',en:'Dial It Up',cond:'x:cBest:2000'},
  {id:'t_c3000',t:'Na maximum',en:'Maxed Out',cond:'x:cBest:3000'},
+ {id:'t_dex',t:'Hvězda videa',en:'Content Crusher',cond:'a:dex1'},
  {id:'t_cwins',t:'Pán posuvníku',en:'Slider Master',cond:'x:cWins:10'},
  /* ---- Legendární tituly (leg:1 = zlatý vzhled) ---- */
  {id:'t_rook',leg:1,t:'He sacrifices THE ROOK!',en:'He sacrifices THE ROOK!',cond:'x:rookSacWins:25'},
@@ -3481,9 +3551,10 @@ const BODY0={
 };
 function torsoPath(B,h){
   const e=h?2.5:0,n=B.nc+(h?2:0),ty=h?62.5:63.5,sy=h?67:68.5,sx=B.tsx+e,cx=B.tcx+e,wx=B.twx+(h?2.3:0),hx=B.thx+(h?2.2:0),hy=B.thy+(h?2.5:0),cy=B.tcy,wy=B.twy,f=B.fem;
-  const X=(s,v)=>f1(100+s*v),P=s=>({a:`${X(s,sx-8.5)} ${sy}`,b:`${X(s,sx-1)} ${sy+1.5}`,b2:`${X(s,sx)} ${sy+8.5}`,c:`${X(s,cx)} ${cy}`,d:`${X(s,(cx+wx)/2+(f?-.4:.4))} ${f1((cy+wy)/2+1)}`,d2:`${X(s,wx)} ${wy}`,e:`${X(s,(wx+hx)/2+(f?1.8:0))} ${f1((wy+hy)/2-(f?1.5:0))}`,e2:`${X(s,hx)} ${f1(hy)}`});
+  // 8d: trapéz (prohnutá linka krk → rameno), kulatý deltový sval, lehce prohnuté podpaží
+  const X=(s,v)=>f1(100+s*v),P=s=>({t:`${X(s,n+(sx-8.5-n)*.4)} ${f1(sy-.9)}`,a:`${X(s,sx-8.5)} ${sy}`,b1:`${X(s,sx-2.6)} ${f1(sy+.2)}`,bc:`${X(s,sx+.7)} ${f1(sy+3.4)}`,b2:`${X(s,sx)} ${sy+8.5}`,c1:`${X(s,(sx+cx)/2-.9)} ${f1((sy+8.5+cy)/2)}`,c:`${X(s,cx)} ${cy}`,d:`${X(s,(cx+wx)/2+(f?-.4:.4))} ${f1((cy+wy)/2+1)}`,d2:`${X(s,wx)} ${wy}`,e:`${X(s,(wx+hx)/2+(f?1.8:0))} ${f1((wy+hy)/2-(f?1.5:0))}`,e2:`${X(s,hx)} ${f1(hy)}`});
   const r=P(1),l=P(-1);
-  return `M${X(-1,n)} ${ty} Q100 ${ty+4.5} ${X(1,n)} ${ty} L${r.a} Q${r.b} ${r.b2} L${r.c} Q${r.d} ${r.d2} Q${r.e} ${r.e2} Q100 ${f1(hy+3)} ${l.e2} Q${l.e} ${l.d2} Q${l.d} ${l.c} L${l.b2} Q${l.b} ${l.a}Z`;
+  return `M${X(-1,n)} ${ty} Q100 ${ty+4.5} ${X(1,n)} ${ty} Q${r.t} ${r.a} C${r.b1} ${r.bc} ${r.b2} Q${r.c1} ${r.c} Q${r.d} ${r.d2} Q${r.e} ${r.e2} Q100 ${f1(hy+3)} ${l.e2} Q${l.e} ${l.d2} Q${l.d} ${l.c} Q${l.c1} ${l.b2} C${l.bc} ${l.b1} ${l.a} Q${l.t} ${X(-1,n)} ${ty}Z`;
 }
 function legGeo(B){
   const sit=B.sit,wy=B.wy+B.D,kc=B.kc+(sit?2.5:0),kw=B.kw+(sit?2:0);
@@ -3491,7 +3562,7 @@ function legGeo(B){
 }
 function pantsPath(B){
   const g=B.Lg,X=(s,v)=>f1(100+s*v);
-  const half=s=>`M100 ${g.wy} L${X(s,g.pw)} ${g.wy} Q${X(s,g.hp+.5)} ${f1(g.wy+(g.hy-g.wy)*.45)} ${X(s,g.hp)} ${g.hy} Q${X(s,(g.hp+g.ko)/2+.8)} ${f1((g.hy+g.ky)/2)} ${X(s,g.ko)} ${g.ky} Q${X(s,(g.ko+g.ao)/2+1)} 204 ${X(s,g.ao)} 226 L${X(s,g.ai)} 226 Q${X(s,(g.ai+g.ki)/2-.3)} 204 ${X(s,g.ki)} ${g.ky} L${X(s,.5)} ${g.cy} L100 ${g.cy}Z`;
+  const half=s=>`M100 ${g.wy} L${X(s,g.pw)} ${g.wy} Q${X(s,g.hp+.5)} ${f1(g.wy+(g.hy-g.wy)*.45)} ${X(s,g.hp)} ${g.hy} Q${X(s,(g.hp+g.ko)/2+.8)} ${f1((g.hy+g.ky)/2)} ${X(s,g.ko)} ${g.ky} Q${X(s,(g.ko+g.ao)/2+1.9)} 200 ${X(s,g.ao)} 226 L${X(s,g.ai)} 226 Q${X(s,(g.ai+g.ki)/2-.9)} 203 ${X(s,g.ki)} ${g.ky} Q${X(s,g.ki*.46+.4)} ${f1((g.ky+g.cy)/2+3)} ${X(s,.5)} ${g.cy} L100 ${g.cy}Z`;
   return half(1)+' '+half(-1);
 }
 function mkBody(fem,bs,bc,bp,sit){
@@ -3502,7 +3573,7 @@ function mkBody(fem,bs,bc,bp,sit){
   B.shx=B.tsx-o.sj;B.kx=Math.max(1,B.tsx/o.tsx,B.thx/o.thx,B.tcx/o.tcx);
   B.Lg=legGeo(B);B.torso=torsoPath(B,0);B.hoody=torsoPath(B,1);B.pants=pantsPath(B);
   const g=B.Lg,X=(s,v)=>f1(100+s*v);
-  B.sideD=s=>`M${X(s,g.pw)} ${g.wy} Q${X(s,g.hp+.5)} ${f1(g.wy+(g.hy-g.wy)*.45)} ${X(s,g.hp)} ${g.hy} Q${X(s,(g.hp+g.ko)/2+.8)} ${f1((g.hy+g.ky)/2)} ${X(s,g.ko)} ${g.ky} Q${X(s,(g.ko+g.ao)/2+1)} 204 ${X(s,g.ao)} 226`;
+  B.sideD=s=>`M${X(s,g.pw)} ${g.wy} Q${X(s,g.hp+.5)} ${f1(g.wy+(g.hy-g.wy)*.45)} ${X(s,g.hp)} ${g.hy} Q${X(s,(g.hp+g.ko)/2+.8)} ${f1((g.hy+g.ky)/2)} ${X(s,g.ko)} ${g.ky} Q${X(s,(g.ko+g.ao)/2+1.9)} 200 ${X(s,g.ao)} 226`;
   return B;
 }
 const BODY={m:mkBody(false),f:mkBody(true)};
@@ -3532,7 +3603,8 @@ function shirtSVG(it,id,B){
   if(it.st==='tux')top=`<g transform="${SHIRT_PT}"><path d="M88 80 L100 91 L94 98 L84 86Z M112 80 L100 91 L106 98 L116 86Z" fill="#fff" stroke="#0002"/><path d="M100 92 L88 86 L88 99Z M100 92 L112 86 L112 99Z" fill="${c2}" stroke="#0004" stroke-width=".8"/><rect x="97.4" y="89.4" width="5.2" height="5.2" rx="1.4" fill="${shade(c2,1.5)}" stroke="#0004" stroke-width=".8"/></g>`;
   // stínování a záhyby látky: tmavší okraje podél střihu, světlo zleva, sklady u podpaží a v pase
   const X=(sg,v)=>f1(100+sg*v),cy=B.tcy,wy=B.twy;
-  const folds=`<path d="${T}" fill="none" stroke="#000" stroke-opacity=".13" stroke-width="5"/><path d="M${X(1,B.tsx-14)} 62 L${X(1,B.thx-12)} 132 L150 132 L150 62Z" fill="#000" opacity=".07"/><path d="M50 62 L${X(-1,B.tsx-8)} 62 L${X(-1,B.thx-4)} 132 L50 132Z" fill="#fff" opacity=".08"/>`
+  const folds=`<path d="${T}" fill="none" stroke="#000" stroke-opacity="${lum(c)>.75?.035:.09}" stroke-width="2.2"/><rect x="${X(-1,B.tsx+3)}" y="58" width="${f1(2*B.tsx+6)}" height="80" fill="url(#cl${id})"/>`
+    +(B.fem?`<ellipse cx="${X(-1,B.tcx*.47)}" cy="${cy+3.5}" rx="${f1(B.tcx*.42)}" ry="4.2" fill="url(#ks${id})" opacity=".5"/><ellipse cx="${X(1,B.tcx*.47)}" cy="${cy+3.5}" rx="${f1(B.tcx*.42)}" ry="4.2" fill="url(#ks${id})" opacity=".5"/>`:`<ellipse cx="100" cy="${cy-1}" rx="${f1(B.tcx*.75)}" ry="3.4" fill="url(#ks${id})" opacity=".2"/>`)
     +`<path d="M${X(-1,B.tcx-1)} ${cy-7} q4.5 6.5 10 7.5 M${X(1,B.tcx-1)} ${cy-7} q-4.5 6.5 -10 7.5 M${X(-1,B.twx-1)} ${wy-2} q5 2.6 9.5 1.2 M${X(1,B.twx-1)} ${wy+1} q-5 2.6 -9.5 1.2 M${X(-1,B.twx-3)} ${wy+6} q4 1.6 7 .6" stroke="#000" stroke-opacity=".16" stroke-width="1.1" fill="none" stroke-linecap="round"/>`
     +`<path d="M${X(-1,B.nc+1)} 65.2 Q100 71.2 ${X(1,B.nc+1)} 65.2" stroke="#000" stroke-opacity=".16" stroke-width="2.2" fill="none"/><rect x="50" y="${f1(B.thy-2)}" width="100" height="6" fill="#000" opacity=".1"/>`;
   return s+`<g clip-path="url(#t${id})"><g transform="translate(100 0) scale(${f1(B.kx*100)/100} 1) translate(-100 0)"><g transform="${SHIRT_PT}">${pat}</g></g>${folds}</g>${top}`;
@@ -3568,7 +3640,7 @@ function hoodieSVG(it,id,B){
   }
   s+='</g></g>';
   const X=(sg,v)=>f1(100+sg*v),cy=B.tcy,wy=B.twy;
-  s+=`<path d="${H}" fill="none" stroke="#000" stroke-opacity=".15" stroke-width="5.5"/><path d="M${X(1,B.tsx-13)} 60 L${X(1,B.thx-11)} 134 L152 134 L152 60Z" fill="#000" opacity=".1"/><path d="M48 60 L${X(-1,B.tsx-7)} 60 L${X(-1,B.thx-4)} 134 L48 134Z" fill="#fff" opacity=".08"/>`
+  s+=`<path d="${H}" fill="none" stroke="#000" stroke-opacity=".13" stroke-width="2.8"/><rect x="${X(-1,B.tsx+6)}" y="56" width="${f1(2*B.tsx+12)}" height="84" fill="url(#cl${id})"/>`
     +`<path d="M${X(-1,B.tcx+1)} ${cy-7} q5 7.5 11.5 8.5 M${X(1,B.tcx+1)} ${cy-7} q-5 7.5 -11.5 8.5 M${X(-1,B.twx+1)} ${wy-1} q6 3 11 1.4 M${X(1,B.twx+1)} ${wy+2} q-6 3 -11 1.4 M${X(-1,B.twx)} ${wy+7} q5 2 8.5 .8 M${X(1,B.twx-1)} ${wy-6} q-4 2 -7 1" stroke="#000" stroke-opacity=".18" stroke-width="1.2" fill="none" stroke-linecap="round"/>`;
   return s+'</g>';
 }
@@ -3677,8 +3749,8 @@ function armPiece(a,part,C){   // C = {B,skin,dark,sleeve,long,br}
   const B=C.B,aw=B.aw,[sx,sy]=a.S,[ex,ey]=a.E,[wx,wy]=a.W,r0=aw/2,r1=aw*.45,r2=aw*.37,lp=(p,q,t)=>[p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t];
   let s='';
   if(part==='u'){
-    s+=limb(sx,sy,r0,ex,ey,r1,C.skin);
-    if(C.long)s+=limb(sx,sy,r0+1.4,ex,ey,r1+1.6,C.sleeve);
+    s+=limb(sx,sy,r0,ex,ey,r1,C.skin)+limbSh(sx,sy,r0,ex,ey,r1);
+    if(C.long)s+=limb(sx,sy,r0+1.4,ex,ey,r1+1.6,C.sleeve)+limbSh(sx,sy,r0+1.4,ex,ey,r1+1.6);
     else{const m=lp(a.S,a.E,.52),m0=lp(a.S,a.E,.43);s+=limb(sx,sy,r0+1.4,m[0],m[1],r1+1.7,C.sleeve,1)+limb(m0[0],m0[1],r1+1.75,m[0],m[1],r1+1.7,'#000',1,'opacity=".15"')}
     return s;
   }
@@ -3689,7 +3761,7 @@ function armPiece(a,part,C){   // C = {B,skin,dark,sleeve,long,br}
   const rot=Math.atan2(dy,dx)*180/Math.PI-90;
   if(a.hand==='hold'){const px=wx+dx/l*9*B.hs*1.4,py=wy+dy/l*9*B.hs*1.4+3;s+=`<g transform="translate(${f1(px)} ${f1(py)})"><circle cx="0" cy="-2.6" r="2.5" fill="#f3ead6" stroke="#5a4630" stroke-width=".6"/><path d="M-2.2 0 h4.4 l-1 1.2 q1.6 3 2.4 5.6 h-7.2 q.8 -2.6 2.4 -5.6z" fill="#f3ead6" stroke="#5a4630" stroke-width=".6"/></g>`}
   if(a.hand!=='none')s+=handSVG(wx,(a.flip?1:-1)*a.s,B.hs,C.skin,C.dark,wy,rot,a.hand);
-  if(C.long){const c=lp(a.E,a.W,.92),c0=lp(a.E,a.W,.78);s+=limb(ex,ey,r1+1.6,c[0],c[1],r2+1.9,C.sleeve,1)+limb(c0[0],c0[1],r2+1.95,c[0],c[1],r2+1.9,'#000',1,'opacity=".18"')
+  if(C.long){const c=lp(a.E,a.W,.92),c0=lp(a.E,a.W,.78);s+=limb(ex,ey,r1+1.6,c[0],c[1],r2+1.9,C.sleeve,1)+limbSh(ex,ey,r1+1.6,c[0],c[1],r2+1.9)+limb(c0[0],c0[1],r2+1.95,c[0],c[1],r2+1.9,'#000',1,'opacity=".18"')
     +`<path d="M${f1(ex-nx*r1)} ${f1(ey-ny*r1)} q${f1(nx*r1+dx/l*2)} ${f1(ny*r1+dy/l*2)} ${f1(nx*r1*2)} ${f1(ny*r1*2)}" stroke="#000" stroke-opacity=".2" stroke-width="1.2" fill="none"/>`}
   if(C.br&&a.s<0){const p=lp(a.E,a.W,.9);s+=`<g transform="translate(${f1(p[0])} ${f1(p[1])}) rotate(${f1(rot)}) scale(${B.br}) translate(-61 -146)">${braceletSVG(C.br)}</g>`}
   return s;
@@ -3760,9 +3832,11 @@ function headSVG(L,id,skin,hc,hat,g){
   if(fem)h+=`<circle cx="${exl}" cy="87" r="2.6" fill="#f5c542"/><circle cx="${exr}" cy="87" r="2.6" fill="#f5c542"/><circle cx="${exl-.7}" cy="86.3" r=".8" fill="#fff" opacity=".8"/><circle cx="${exr-.7}" cy="86.3" r=".8" fill="#fff" opacity=".8"/>`;
   // obličej + měkké stínování čelisti, lícní kosti, čelo
   h+=`<clipPath id="fc${id}"><path d="${FD}"/></clipPath><path d="${FD}" fill="${SK}"/><path d="${FD}" fill="url(#fs${id})"/>`;
-  h+=`<g clip-path="url(#fc${id})"><ellipse cx="${100-q.tw-2}" cy="84" rx="8" ry="30" fill="${dark}" opacity=".16"/><ellipse cx="${102+q.tw}" cy="84" rx="9" ry="30" fill="${dark}" opacity=".24"/><ellipse cx="80" cy="45" rx="15" ry="7" fill="#fff" opacity=".1" transform="rotate(-18 80 45)"/>`
+  h+=`<g clip-path="url(#fc${id})"><ellipse cx="${100-q.tw-3}" cy="82" rx="13" ry="34" fill="url(#sd${id})" opacity=".5"/><ellipse cx="${103+q.tw}" cy="82" rx="15" ry="34" fill="url(#sd${id})" opacity=".8"/>`
+    +(L.hair==='bald'?'':`<ellipse cx="100" cy="33" rx="46" ry="13" fill="url(#sd${id})" opacity=".7"/>`)
+    +`<ellipse cx="91" cy="50" rx="19" ry="10" fill="url(#hi${id})" opacity=".42"/><ellipse cx="84" cy="68.5" rx="12" ry="7.5" fill="url(#sd${id})" opacity=".5"/><ellipse cx="116" cy="68.5" rx="12" ry="7.5" fill="url(#sd${id})" opacity=".5"/><ellipse cx="${f1(104+q.F.nose[0]*3)}" cy="83" rx="5" ry="9" fill="url(#sd${id})" opacity=".45"/><ellipse cx="78" cy="83" rx="8" ry="6" fill="url(#hi${id})" opacity=".3"/><ellipse cx="100" cy="${f1(q.chin-5)}" rx="9" ry="4.5" fill="url(#hi${id})" opacity=".22"/><ellipse cx="100" cy="108.5" rx="8" ry="3" fill="url(#sd${id})" opacity=".45"/>`
     +(fem?'':`<path d="M${100-q.jx-4} ${q.jy-8} Q${100-q.jx+2} ${q.jy+4} ${100-q.cx} ${q.cy-1} M${100+q.jx+4} ${q.jy-8} Q${100+q.jx-2} ${q.jy+4} ${100+q.cx} ${q.cy-1}" stroke="${dark}" stroke-width="4" fill="none" opacity=".22" stroke-linecap="round"/>`)+`</g>`;
-  const blush=mix(skin,'#e2504c',.5);h+=`<ellipse cx="75" cy="88" rx="7.5" ry="5" fill="${blush}" opacity="${fem?.26:.1}"/><ellipse cx="125" cy="88" rx="7.5" ry="5" fill="${blush}" opacity="${fem?.26:.1}"/><ellipse cx="75" cy="88" rx="4.5" ry="3" fill="${blush}" opacity="${fem?.22:.1}"/><ellipse cx="125" cy="88" rx="4.5" ry="3" fill="${blush}" opacity="${fem?.22:.1}"/>`;
+  h+=`<ellipse cx="75" cy="88" rx="10.5" ry="7.5" fill="url(#bl${id})" opacity="${fem?.62:.28}"/><ellipse cx="125" cy="88" rx="10.5" ry="7.5" fill="url(#bl${id})" opacity="${fem?.62:.28}"/>`;
   const brd=full?['','']:beardSVG(L.beard,hc,q,id);
   h+=brd[0];
   // oči: bělmo, duhovka (přechod, žíhání, limbus), zornice, odlesky, víčka, řasy, koutek
@@ -3802,7 +3876,8 @@ function headSVG(L,id,skin,hc,hat,g){
     else h+=`<path d="M${f1(cx+ew*o)} 70.9 L${f1(cx+(ew+1.8)*o)} 69.6" stroke="${lash}" stroke-width="1.4" stroke-linecap="round"/>`;
     h+='</g>';
     if(st==='glow'||st==='void')halo+=`<circle cx="${cx}" cy="71.2" r="${f1(ir+3.2)}" fill="${fx.c}" opacity=".1"/><circle cx="${cx}" cy="71.2" r="${f1(ir+1.6)}" fill="${fx.c}" opacity=".2"/>`;
-    if(st==='fire')halo+=`<path d="M${f1(cx+o*(ew-1))} 68 q${f1(o*5)} -6 ${f1(o*2.5)} -13 q${f1(o*6)} 5 ${f1(o*5)} 13 q${f1(o*3)} -2 ${f1(o*2.6)} -6 q${f1(o*4)} 6 ${f1(-o*1)} 10Z" fill="#ff8a1f" opacity=".85"/><path d="M${f1(cx+o*(ew+2))} 68.6 q${f1(o*3)} -3.4 ${f1(o*2)} -7.6 q${f1(o*3.4)} 3.4 ${f1(o*2.2)} 8Z" fill="#ffe14d" opacity=".9"/>`;
+    if(st==='fire'){const fx0=cx+o*(ew-3),fl=(w,hh)=>`M${f1(fx0)} 70.6 q${f1(o*w*.9)} ${f1(-hh*.28)} ${f1(o*w*.35)} ${f1(-hh*.62)} q${f1(o*w*.75)} ${f1(-hh*.06)} ${f1(o*w*.55)} ${f1(-hh*.38)} q${f1(o*w*.65)} ${f1(hh*.42)} ${f1(o*w*.2)} ${f1(hh*.66)} q${f1(o*w*.5)} ${f1(-hh*.1)} ${f1(o*w*.55)} ${f1(-hh*.3)} q${f1(o*w*.25)} ${f1(hh*.5)} ${f1(-o*w*.75)} ${f1(hh*.66)}Z`;
+      halo+=`<circle cx="${cx}" cy="71.2" r="${f1(ir+5.5)}" fill="#ff6a1a" opacity=".16"/><circle cx="${cx}" cy="71.2" r="${f1(ir+2.6)}" fill="#ffb02e" opacity=".22"/><path d="${fl(9.5,25)}" fill="#e8301a" opacity=".92"/><path d="${fl(7.4,19)}" fill="#ff8a1f"/><path d="${fl(4.8,12)}" fill="#ffe14d"/>`}
   });
   h+=halo;
   // obočí: zužující se tvar, muž silnější a rovnější, žena tenčí oblouk; výraz ho posouvá a naklání
@@ -3817,6 +3892,13 @@ function headSVG(L,id,skin,hc,hat,g){
   h+=mouthSVG(ex,fem,q,skin)+brd[1];
   return {h,q,full};
 }
+/* 8d: společné přechody pro měkké stínování (látka cl, stín pleti sd, odlesk hi, ruměnec bl, černý stín ks) + stín končetiny */
+function avDefs(id,skin){const sd=shade(skin,.62),bl=mix(skin,'#e2504c',.55);
+  return `<linearGradient id="cl${id}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".13"/><stop offset=".3" stop-color="#fff" stop-opacity="0"/><stop offset=".62" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".2"/></linearGradient>`
+    +`<radialGradient id="sd${id}"><stop offset="0" stop-color="${sd}" stop-opacity=".55"/><stop offset="1" stop-color="${sd}" stop-opacity="0"/></radialGradient><radialGradient id="hi${id}"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>`
+    +`<radialGradient id="bl${id}"><stop offset="0" stop-color="${bl}" stop-opacity=".6"/><stop offset="1" stop-color="${bl}" stop-opacity="0"/></radialGradient><radialGradient id="ks${id}"><stop offset="0" stop-color="#000" stop-opacity=".3"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>`}
+function limbSh(x1,y1,r1,x2,y2,r2){const dx=x2-x1,dy=y2-y1,l=Math.hypot(dx,dy)||1;let nx=-dy/l,ny=dx/l;if((nx>0)!==((x1+x2)/2<100)){nx=-nx;ny=-ny}
+  return `<path d="M${f1(x1+nx*r1*.6)} ${f1(y1+ny*r1*.6)} L${f1(x2+nx*r2*.6)} ${f1(y2+ny*r2*.6)}" stroke="#000" stroke-width="${f1(r1*.7)}" opacity=".13" stroke-linecap="round"/><path d="M${f1(x1-nx*r1*.55)} ${f1(y1-ny*r1*.55)} L${f1(x2-nx*r2*.55)} ${f1(y2-ny*r2*.55)}" stroke="#fff" stroke-width="${f1(r1*.45)}" opacity=".1" stroke-linecap="round"/>`}
 function avatarSVG(L,vb,o){
   o=o||{};
   const id=++_gid,skin=SKINS[L.skin||0]||SKINS[0],hc=hex6(L.hairC)||'#2b1a10',hc2=hex6(L.hairC2)&&hex6(L.hairC2)!==hc?hex6(L.hairC2):null,dark=shade(skin,.84),fem=L.g==='f';
@@ -3834,7 +3916,7 @@ function avatarSVG(L,vb,o){
   const eye=L.eyeC||'#5b3a1e',ec=fx&&fx.c?fx.c:eye,ist=c=>fx&&fx.st==='galaxy'?['#ff8ae0','#5b3fd6','#0d0a2e']:fx&&fx.st==='fire'?['#fff27a','#ff8a1f','#b3140c']:fx&&fx.st==='glow'?['#ffffff',c,shade(c,.8)]:[shade(c,1.5),c,shade(c,.55)];
   const grad=(n,c)=>{const t=ist(c);return `<radialGradient id="${n}" cx=".5" cy=".42" r=".6"><stop offset="0" stop-color="${t[0]}"/><stop offset=".7" stop-color="${t[1]}"/><stop offset="1" stop-color="${t[2]}"/></radialGradient>`};
   let s=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb||'0 0 200 250'}" preserveAspectRatio="xMidYMid slice">`;
-  s+=`<defs><radialGradient id="sk${id}" cx=".42" cy=".36" r=".72"><stop offset="0" stop-color="${shade(skin,1.07)}"/><stop offset=".65" stop-color="${skin}"/><stop offset="1" stop-color="${shade(skin,.86)}"/></radialGradient>`
+  s+=`<defs>${avDefs(id,skin)}<radialGradient id="sk${id}" cx=".42" cy=".36" r=".72"><stop offset="0" stop-color="${shade(skin,1.07)}"/><stop offset=".65" stop-color="${skin}"/><stop offset="1" stop-color="${shade(skin,.86)}"/></radialGradient>`
     +`<linearGradient id="fs${id}" x1="0" y1="0" x2="0" y2="1"><stop offset=".62" stop-color="${dark}" stop-opacity="0"/><stop offset="1" stop-color="${shade(skin,.7)}" stop-opacity=".42"/></linearGradient>`
     +grad('ir'+id,ec)+(fx&&fx.st==='hetero'?grad('ir'+id+'b',fx.c2):'')
     +(hc2?`<linearGradient id="hg${id}" gradientUnits="userSpaceOnUse" x1="0" y1="22" x2="0" y2="${HAIR_LONG[L.hair]?150:84}"><stop offset=".3" stop-color="${hc}"/><stop offset=".85" stop-color="${hc2}"/></linearGradient>`:'')
@@ -3878,7 +3960,7 @@ function avatarSVG(L,vb,o){
   return s+'</svg>';
 }
 const SLOT_VB={hat:'68 -1 64 56',glasses:'78 21 44 30',eyes:'86 24 28 26',mask:'73 9 54 54',shirt:'58 56 84 72',hoodie:'56 50 88 82',pants:'46 108 108 130',shoes:'64 196 72 46',neck:'76 48 48 48',bracelet:'54 116 28 28',bg:'0 0 200 250'};
-const FACE_VB='70 2 60 75',HAIR_VB='64 0 72 84',POSE_VB='-25 2 250 250';
+const BOT_VB="46 0 108 135",FACE_VB='70 2 60 75',HAIR_VB='64 0 72 84',POSE_VB='-25 2 250 250';
 
 /* =========================================================
    STAV A UKLÁDÁNÍ
@@ -4576,7 +4658,7 @@ function modal(html,cls){const o=document.createElement('div');o.className='over
   o.remove=function(){if(this.classList.contains('out'))return;this.classList.add('out');this.style.pointerEvents='none';setTimeout(()=>Element.prototype.remove.call(this),180)};return o}
 
 /* ---------- odemykání ---------- */
-const BOT_ACC=['Jacka','Emily','Ryana','Malika','Miu','Lea','Zoe','Noaha'];  // 4. pád (koho?) – anglicky jen jméno
+const BOT_ACC=['Jacka','Emily','Ryana','Malika','Miu','Lea','Zoe','Noaha','Dexe'];  // 4. pád (koho?) – anglicky jen jméno
 const botAcc=b=>tr(BOT_ACC[b],BOTS[b].name);
 function condInfo(cond){
   if(cond==='free')return{ok:true,txt:tr('Zdarma','Free'),cur:1,n:1};
@@ -4926,7 +5008,7 @@ const dayNo=()=>{const d=new Date();return Math.floor(Date.UTC(d.getFullYear(),d
 let _dailyPool=null;
 /* úloha dne: stejná pro celý den, vybraná z úloh v lekcích (mimo úplné základy) */
 function dailyPick(){
-  if(!_dailyPool){_dailyPool=[];LESSONS.forEach(l=>{if(l.cat==='basics')return;l.steps.forEach((s,i)=>{if(s.t==='puzzle'&&s.fen&&s.sol)_dailyPool.push([l.id,i])})})}
+  if(!_dailyPool){_dailyPool=[];LESSONS.forEach(l=>{if(l.cat==='basics'||l.sup)return;l.steps.forEach((s,i)=>{if(s.t==='puzzle'&&s.fen&&s.sol)_dailyPool.push([l.id,i])})})}
   if(!_dailyPool.length)return null;
   const [id,i]=_dailyPool[(dayNo()*7919+11)%_dailyPool.length],l=LESSONS.find(x=>x.id===id);
   return{l,i,st:lStep(l,i)};
@@ -4987,9 +5069,7 @@ function renderHome(){
   /* úloha dne */
   if(dp)h+=`<div class="card"><h3>🧩 ${tr('Úloha dne','Daily puzzle')}<span class="small muted" style="margin-left:auto">${S.daily&&S.daily.n?tr(`vyřešeno ${S.daily.n}`,`${S.daily.n} solved`):''}</span></h3><button class="daily ${dOk?'ok':''}" id="dailyB"><div class="dboard"><div class="boardwrap" id="dBoard"></div></div><div style="min-width:0;flex:1"><div class="dt">${esc(dailyGoal(dp.st))}</div><div class="small muted" style="margin-top:4px">${tr('Z lekce','From the lesson')}: ${esc(lT(dp.l,'title'))}</div><span class="go">${dOk?'✔ '+tr('Dnes vyřešeno','Solved today'):'▶ '+tr('Vyřešit','Solve')}</span></div></button></div>`;
   if(rec)h+=`<div class="card"><h3>${pc('b')} ${tr('Doporučená lekce','Recommended lesson')}</h3>${lessonRow(rec)}</div>`;
-  h+=`<div class="card"><h3>${pc('n')} ${tr('Zahraj si','Play a game')}</h3><div class="botcard"><div class="av">${avatarSVG(BOTS[rb.b].look)}</div><div style="flex:1;min-width:0"><b>${BOTS[rb.b].name}</b> · ${tr('úroveň','level')} ${rb.l+1}<div class="small muted">${BOTS[rb.b].levels[rb.l]} Elo – ${tr('sedí ti to','a good match for you')}</div>${eloChips(BOTS[rb.b].levels[rb.l])}<button class="btn sm" style="margin-top:10px" onclick="startGame(${rb.b},${rb.l},S.play.color)">${pc('n')} ${tr('Hrát','Play')}</button></div></div></div>`;
-  /* týdenní cíle */
-  h+=`<div class="card"><h3>🎯 ${tr('Tento týden','This week')}<span class="small muted" style="margin-left:auto">${tr('nuluje se v pondělí','resets on Monday')}</span></h3><div class="rings">${ringHTML(ws.days,5,tr('dny s lekcí','lesson days'))}${ringHTML(ws.games,5,tr('partie','games'))}${ringHTML(ws.min,60,tr('minut v apce','minutes in app'))}</div></div>`;
+  h+=`<div class="card"><h3>${pc('n')} ${tr('Zahraj si','Play a game')}</h3><div class="botcard"><div class="av bring" style="--bc:${BOTS[rb.b].col}">${avatarSVG(BOTS[rb.b].look,BOT_VB,{full:1})}</div><div style="flex:1;min-width:0"><b>${BOTS[rb.b].name}</b> · ${tr('úroveň','level')} ${rb.l+1}<div class="small muted">${BOTS[rb.b].levels[rb.l]} Elo – ${tr('sedí ti to','a good match for you')}</div>${eloChips(BOTS[rb.b].levels[rb.l])}<button class="btn sm" style="margin-top:10px" onclick="startGame(${rb.b},${rb.l},S.play.color)">${pc('n')} ${tr('Hrát','Play')}</button></div></div></div>`;
   /* Elo */
   {const H=S.eloHist||[],d=H.length>1?S.elo-H[Math.max(0,H.length-11)][1]:0,sp=eloSpark();
    h+=`<div class="card"><h3>📈 Elo<span class="small muted" style="margin-left:auto">${tr('nejlepší','best')} ${S.eloBest||S.elo}</span></h3><button class="elomini" id="eloB"><div style="flex:none"><div class="ev">${S.elo}</div><div class="small" style="margin-top:4px;font-weight:700;color:${d>=0?'var(--good)':'var(--bad)'}">${H.length>1?(d>=0?'▲ +':'▼ ')+d+' <span class="muted" style="font-weight:500">'+tr('/ 10 partií','/ 10 games')+'</span>':`<span class="muted" style="font-weight:500">${tr(rk[2],rk[3])}</span>`}</div></div>${sp||`<div class="small muted" style="flex:1">${tr('Graf se ukáže po první partii s botem.','The chart appears after your first game against a bot.')}</div>`}</button></div>`}
@@ -5090,7 +5170,7 @@ function renderLearn(){
     if(q)body=fHTML+(arr.length&&folders.length?`<div class="sechead">${pc('b')} ${tr('LEKCE','LESSONS')}</div>`:'')+arr.map(lessonRow).join('');
     else if(U.learnCat==='gambits')body=`<div class="small muted" style="margin:4px 2px 0">${tr('Každý gambit má svou složku: 3 lekce a na konci finálovou partii s botem.','Every gambit has its own folder: 3 lessons and a final game against a bot.')}</div>`+fHTML;
     else{const gi=LESSONS.filter(l=>!l.crs).findIndex(l=>l.cat==='gambits');let put=false;
-      arr.forEach(l=>{if(!put&&LESSONS.indexOf(l)>gi&&gi>=0){body+=fHTML;put=true}body+=lessonRow(l)});if(!put)body+=fHTML}
+      let sh=0;arr.forEach(l=>{if(!put&&LESSONS.indexOf(l)>gi&&gi>=0){body+=fHTML;put=true}if(l.sup&&!sh){sh=1;body+=`<div class="sechead">💀 ${tr('SUPER TĚŽKÉ ÚLOHY','SUPER HARD PUZZLES')} · ★★★★★</div>`}body+=lessonRow(l)});if(!put)body+=fHTML}
     const cnt=!arr.length&&folders.length?`${folders.length} ${plx(folders.length,'složka','složky','složek','folder','folders')} · ${tr('hotovo','done')} ${fdone}`:`${arr.length} ${plx(arr.length,'lekce','lekce','lekcí','lesson','lessons')} · ${tr('hotovo','done')} ${done}`+(folders.length?` · ${folders.length} ${plx(folders.length,'složka','složky','složek','folder','folders')}`:'');
     $('#list').innerHTML=`<div class="small muted" style="margin:6px 2px">${cnt}</div>`+(arr.length||folders.length?body:`<div class="card center muted">${tr('Nic jsem nenašel 🤔<br>Zkus jiné slovo.','Nothing found 🤔<br>Try another word.')}</div>`)
       +`<div class="card"><h3>📺 ${tr('Chceš víc?','Want more?')}</h3><div class="small muted">${tr('Šachová videa na YouTube (anglicky, potřebuješ internet):','Chess videos on YouTube (needs internet):')}</div><a href="https://www.youtube.com/@GothamChess" target="_blank" rel="noopener" class="btn sec sm" style="margin-top:10px;text-decoration:none">GothamChess – Levy Rozman ↗</a></div>`;
@@ -5261,7 +5341,7 @@ function renderPlay(){
   h+=`<div class="sechead">${pc('n')} ${tr('BOTI S ÚROVNĚMI','BOTS WITH LEVELS')}</div>`;
   BOTS.filter(b=>!b.custom).forEach(b=>{
     const open=U.openBot===b.id,beat=S.beat[b.id]||0;
-    h+=`<div class="card"><div class="botcard" data-ob="${b.id}" style="cursor:pointer"><div class="av">${avatarSVG(b.look)}</div><div style="flex:1"><h3 style="margin:0">${b.name}</h3><div class="small muted">${b.levels[0]}–${b.levels[9]} Elo</div><div class="small" style="margin-top:4px">${bD(b)}</div><div class="small muted" style="margin-top:4px">${tr('Poraženo','Beaten')}: ${beat}/10 ${tr('úrovní','levels')}</div></div><div style="flex:none;font-size:20px">${open?'▾':'▸'}</div></div>`;
+    h+=`<div class="card"><div class="botcard" data-ob="${b.id}" style="cursor:pointer"><div class="av bring" style="--bc:${b.col}">${avatarSVG(b.look,BOT_VB,{full:1})}</div><div style="flex:1"><h3 style="margin:0">${b.name}</h3><div class="small muted">${b.levels[0]}–${b.levels[9]} Elo</div><div class="small" style="margin-top:4px">${bD(b)}</div><div class="small muted" style="margin-top:4px">${tr('Poraženo','Beaten')}: ${beat}/10 ${tr('úrovní','levels')}</div></div><div style="flex:none;font-size:20px">${open?'▾':'▸'}</div></div>`;
     if(open){
       h+=`<div class="lvls">${b.levels.map((e,i)=>`<button class="lvl ${S.play.bot===b.id&&S.play.lvl===i?'on':''} ${beat>i?'won':''}" data-lv="${i}">${i+1}<small>${e}</small></button>`).join('')}</div>
        ${colChips}
@@ -5272,8 +5352,8 @@ function renderPlay(){
   });
   /* iterace 8c: boti s vlastním Elo – sílu si nastavíš před každou partií (100–3500 po 10) */
   {const CB=BOTS.filter(b=>b.custom);let sel=CB.find(b=>b.id===S.cElo.sel)||CB[0];const e=cElo(sel.id),best=S.cBeat[sel.id]||0;
-   h+=`<div class="sechead">🎚️ ${tr('VLASTNÍ ELO','CUSTOM ELO')}</div><div class="card"><div class="small muted" style="margin:0 2px 6px">${tr(`Tihle čtyři hrají tak silně, jak si nastavíš – od ${BOT_ELO_MIN} do ${BOT_ELO_MAX} Elo, po 10.`,`These four play as strong as you set them – from ${BOT_ELO_MIN} to ${BOT_ELO_MAX} Elo, in steps of 10.`)}</div>
-    <div class="cbots">${CB.map(b=>`<button class="cbot ${b.id===sel.id?'on':''}" data-cb="${b.id}"><div class="av">${avatarSVG(b.look,FACE_VB)}</div>${b.name}<small>${cElo(b.id)} Elo</small></button>`).join('')}</div>
+   h+=`<div class="sechead">🎚️ ${tr('VLASTNÍ ELO','CUSTOM ELO')}</div><div class="card"><div class="small muted" style="margin:0 2px 6px">${tr(`Tihle hrají tak silně, jak si nastavíš – od ${BOT_ELO_MIN} do ${BOT_ELO_MAX} Elo, po 10.`,`These bots play as strong as you set them – from ${BOT_ELO_MIN} to ${BOT_ELO_MAX} Elo, in steps of 10.`)}</div>
+    <div class="cbots">${CB.map(b=>`<button class="cbot ${b.id===sel.id?'on':''}" data-cb="${b.id}" style="--bc:${b.col}"><div class="av bring">${avatarSVG(b.look,FACE_VB)}</div>${b.name}<small>${cElo(b.id)} Elo</small></button>`).join('')}</div>
     <div class="small" style="margin-top:12px">${bD(sel)}</div>
     <div class="small muted" style="margin-top:4px">${best?tr(`Nejvyšší poražené Elo: <b style="color:var(--good)">${best}</b>`,`Highest Elo beaten: <b style="color:var(--good)">${best}</b>`):tr('Zatím neporažen' + (sel.look.g==='f'?'a':'') + '.','Not beaten yet.')}</div>
     <div class="cset"><div class="small muted">${tr('SÍLA SOUPEŘE (ELO)','OPPONENT STRENGTH (ELO)')}</div>
@@ -5322,7 +5402,7 @@ function startGame(bot,lvl,color,elo){
 }
 function renderGame(){
   const b=BOTS[G.bot];
-  let h=`<div class="top"><button class="iconbtn" id="xg">✕</button><div class="row botrow" style="flex:1;margin-left:10px;gap:10px"><div class="avatarbox" style="flex:none;width:44px;height:54px;border-radius:10px">${avatarSVG(b.look,FACE_VB)}</div><div><b>${b.name}</b> <span class="small muted">· ${b.custom?tr('vlastní Elo','custom Elo'):tr('úroveň','level')+' '+(G.lvl+1)} · ${G.elo} Elo</span><div class="small" style="color:var(--acc);min-height:18px">${G.thinking?tr('přemýšlí…','thinking…'):''}</div></div>${bubbleHTML()}</div></div>`;
+  let h=`<div class="top"><button class="iconbtn" id="xg">✕</button><div class="row botrow" style="flex:1;margin-left:10px;gap:10px"><div class="avatarbox bring" style="flex:none;--bc:${b.col}">${avatarSVG(b.look,FACE_VB)}</div><div><b>${b.name}</b> <span class="small muted">· ${b.custom?tr('vlastní Elo','custom Elo'):tr('úroveň','level')+' '+(G.lvl+1)} · ${G.elo} Elo</span><div class="small" style="color:var(--acc);min-height:18px">${G.thinking?tr('přemýšlí…','thinking…'):''}</div></div>${bubbleHTML()}</div></div>`;
   if(G.course)h+=gambitBanner();
   h+=`<div class="boardwrap" id="bw"></div>`;
   h+=`<div class="row" style="gap:10px;margin-top:4px"><div class="avatarbox" style="flex:none;width:44px;height:54px;border-radius:10px">${avatarSVG(S.look,FACE_VB)}</div><div><b>${esc(S.name)}</b> <span class="small muted">· ${G.me==='w'?tr('bílé','white'):tr('černé','black')} · ${S.elo} Elo</span>${titleHTML()}<div class="small" id="gstat" style="min-height:18px;color:var(--muted)">${G.status||(G.g.turn===G.me?tr('Jsi na tahu','Your move'):'')}</div></div></div>`;
@@ -5330,7 +5410,7 @@ function renderGame(){
   h+=`<div class="row"><button class="btn sec sm" id="hintG">💡 ${tr('Nápověda','Hint')}</button><button class="btn sec sm" id="undoG">↶ ${tr('Zpět','Undo')}</button><button class="btn sec sm" id="resG">🏳️ ${tr('Vzdát','Resign')}</button></div>`;
   app.innerHTML=h;
   G.ctl=boardCtl($("#bw"),{g:G.g,flip:G.me==="b",last:G.last,hint:G.hint,wrong:G.wrong,drawn:G.over&&G.res==="draw",mySide:()=>(!G.over&&!G.thinking)?G.me:null,onMove:userGameMove});
-  const ml=$('#ml');ml.scrollTop=ml.scrollHeight;
+  slowWatch();const ml=$('#ml');ml.scrollTop=ml.scrollHeight;
   $('#xg').onclick=()=>{if(G.over||G.sans.length<2){G=null;U.screen=null;render();return}
     const o=modal(`<h2>${tr('Odejít z partie?','Leave the game?')}</h2><p class="muted">${tr('Partie se bude počítat jako prohra.','The game will count as a loss.')}</p><div class="row"><button class="btn sec" id="n">${tr('Hrát dál','Keep playing')}</button><button class="btn" id="y">${tr('Odejít','Leave')}</button></div>`);
     o.querySelector('#n').onclick=()=>o.remove();o.querySelector('#y').onclick=()=>{o.remove();endGame('loss',tr('Vzdal jsi partii.','You resigned.'),true)}};
@@ -5544,18 +5624,157 @@ const CHAT=[
   idle:[['Šachy jsou jako surf. Čekáš na správnou vlnu.','Chess is like surfing. You wait for the right wave.'],['Někdy je nejlepší tah ten klidný.','Sometimes the best move is the calm one.'],['Dobrá partie, fakt.','Good game, really.']],
   win:[['Hezká partie. Dáme ještě jednu?','Nice game. One more?'],['Vyhrál jsem? No vida. Díky za hru.','I won? Look at that. Thanks for the game.']],
   lose:[['Gratuluju, to bylo zasloužený.','Congrats, well earned.'],['Dobrá práce. Příště mi dej víc Elo, ať je sranda.','Good job. Give me more Elo next time, for fun.']],
-  draw:[['Remíza. Všichni v pohodě.','A draw. Everybody\'s happy.']]}
+  draw:[['Remíza. Všichni v pohodě.','A draw. Everybody\'s happy.']]},
+ { // Dex – vymyšlený šachový youtuber (iterace 8d): mluví, jako by točil video, o sobě ve 3. osobě, nejukecanější bot
+  start:[['Zdravím, šachoví přátelé! Dnes tu máme soupeře, o kterém se bude mluvit!',"Welcome, chess friends! Today we have an opponent people will be talking about!"],['Kamera jede? Jede! Vítejte u dalšího dílu, dneska to bude jízda!',"Camera rolling? Rolling! Welcome to another episode, today will be a ride!"],['Čau lidi, tady Dex! Dnešní výzva: neprohrát před kamerou.',"Hey everyone, Dex here! Today's challenge: don't lose on camera."],['Než začneme: lajk, odběr a zvoneček. Tak, a teď šachy!',"Before we start: like, subscribe and hit the bell. Right, now chess!"]],
+  botCap:[['Dex bere figuru! Tohle bude v náhledu videa!',"Dex takes a piece! That's going in the thumbnail!"],['A je to doma! Střihači, sem dej zpomalený záběr.',"Got it! Editor, slow motion right here."],['Braní! Chat šílí!',"Capture! Chat is going crazy!"]],
+  plCap:[['Au! Tohle ze sestřihu vystřihneme.',"Ouch! We're cutting that from the highlights."],['Dex přišel o figuru. Diváci, zachovejte klid!',"Dex has lost a piece. Viewers, stay calm!"],['Počkat, to šlo vzít?! Proč mi to chat nenapsal?',"Wait, that could be taken?! Why didn't chat tell me?"]],
+  check:[['ŠACH! A to není clickbait!',"CHECK! And that's not clickbait!"],['Šach, přátelé! Král soupeře se dává na útěk!',"Check, friends! The enemy king is on the run!"]],
+  checked:[['Šach na Dexe?! Tohle ve scénáři nebylo!',"Check on Dex?! That wasn't in the script!"],['Dexův král utíká. Zůstaňte u obrazovek!',"Dex's king is running. Stay tuned!"]],
+  blunder:[['CO TO BYLO?! Přátelé, tohle si přetočte!',"WHAT WAS THAT?! Friends, rewind that!"],['Hrubka! Název videa: „Soupeř mi DAROVAL partii“.',"A blunder! Video title: “My opponent GIFTED me the game”."],['Ne, ne, ne… vlastně ano, ano, ano! Děkuju!',"No, no, no… actually yes, yes, yes! Thank you!"],['Dex nevěří vlastním očím. Je to dárek, nebo past?',"Dex can't believe his eyes. Is it a gift or a trap?"]],
+  strong:[['NEUVĚŘITELNÉ! Tenhle tah Dex vůbec neviděl!',"UNBELIEVABLE! Dex did not see that move at all!"],['Tak tohle byl tah na náhledovku. Klobouk dolů!',"Now that was a thumbnail move. Hats off!"],['Chat píše „génius“. A nemyslí mě.',"Chat is typing “genius”. And they don't mean me."],['Počkat, počkat… ten tah je fakt dobrý. Kdo tě trénuje?',"Wait, wait… that move is really good. Who's coaching you?"]],
+  sac:[['OBĚŤ?! Přátelé, tady se obětuje! Šokující záběry!',"A SACRIFICE?! Friends, we have a sacrifice! Shocking footage!"],['Dex vzal figuru… a začíná toho litovat. Drama!',"Dex took the piece… and is starting to regret it. Drama!"]],
+  hang:[['Figura zadarmo! Dex bere a děkuje, lajk za dárek!',"A free piece! Dex takes it and says thanks, like for the gift!"],['Ta figura tam visela jako zvoneček pod videem. Cink!',"That piece was hanging there like the bell under the video. Ding!"]],
+  castle:[['Rošáda! Král jde do zákulisí.',"Castling! The king heads backstage."],['Malá rošáda, velký obsah!',"Small castle, big content!"]],
+  promoMe:[['Nová dáma?! Tohle video asi nezveřejním.',"A new queen?! I might not upload this one."],['Proměna! Dex potřebuje reklamní pauzu.',"Promotion! Dex needs an ad break."]],
+  promoBot:[['DÁMA! Dexův pěšec to dotáhl do konce, palec nahoru!',"QUEEN! Dex's pawn made it all the way, thumbs up!"],['Z pěšce hvězda! Příběh, který musíte vidět!',"From pawn to star! A story you have to see!"]],
+  winning:[['Dex má navrch. Ale žádné předčasné oslavy, to známe!',"Dex is on top. But no early celebrations, we know how that goes!"],['Vypadá to dobře, přátelé. Náhledovka: „Drtivá výhra?“',"Looking good, friends. Thumbnail: “Crushing win?”"]],
+  losing:[['Dex je v problémech. Název videa: „Jak jsem (skoro) prohrál“.',"Dex is in trouble. Video title: “How I (almost) lost”."],['Tohle se nevyvíjí podle scénáře. Střih? Ne? Dobře.',"This isn't going to script. Cut? No? Okay."]],
+  think:[['Dex přemýšlí… mezitím dejte odběr.',"Dex is thinking… subscribe in the meantime."],['Moment, tohle si musím spočítat. Nepřepínejte!',"Hold on, I need to calculate this. Don't click away!"]],
+  idle:[['Napište do komentářů, jaký tah byste zahráli vy!',"Write in the comments what move you would play!"],['Dex si prohlíží pozici. Je to hezká pozice. Dex je spokojený.',"Dex looks at the position. It's a nice position. Dex is pleased."],['Malá vsuvka: sponzorem dnešního videa není nikdo. Ozvěte se!',"Quick note: today's video is sponsored by nobody. Call me!"],['Tohle bude díl s milionem zhlédnutí. Nebo aspoň se sedmi.',"This episode will get a million views. Or at least seven."]],
+  opening:[['A máme tu: {o}! Kdo to tipoval v komentářích, má bod.',"And we have: {o}! Whoever guessed it in the comments gets a point."],['{o}, přátelé! O tom mám video. Odkaz… někde.',"{o}, friends! I have a video on it. Link… somewhere."]],
+  firstCap:[['První braní partie! Chat, tipujte, kdo vyhraje!',"First capture of the game! Chat, guess who wins!"]],
+  qTrade:[['Dámy jsou pryč! Sledovanost klesá, ale Dex bojuje dál!',"The queens are gone! Views are dropping, but Dex fights on!"],['Výměna dam. Název dílu: „Život bez dámy“.',"Queen trade. Episode title: “Life without a queen”."]],
+  push:[['Ten pěšec se žene vpřed! Tohle NEDOPADNE dobře… pro mě!',"That pawn is charging ahead! This will NOT end well… for me!"],['Pěšec na cestě za slávou. Dex je nervózní, kamera to vidí.',"A pawn on its way to glory. Dex is nervous, the camera sees it."]],
+  silence:[['Ticho ve studiu. Dex se soustředí. Dramatická hudba!',"Silence in the studio. Dex is focusing. Dramatic music!"],['Jste tam ještě? Napište „ahoj“ do chatu!',"Still there? Type “hi” in the chat!"]],
+  slow:[['Soupeř přemýšlí už věčnost. Tohle sestříhám.',"My opponent has been thinking forever. I'll edit this part out."],['Zatímco čekáme: už jste dali lajk? Ne? Tak šup!',"While we wait: have you hit like yet? No? Go on!"]],
+  endgame:[['Koncovka, přátelé! Tady se z videí stávají legendy.',"The endgame, friends! This is where videos become legends."]],
+  time:[['Tohle bude dlouhý díl. Popcorn si doplňte teď!',"This is going to be a long episode. Refill your popcorn now!"]],
+  nice:[['Hezký tah! Dex uznale kývá do kamery.',"Nice move! Dex nods approvingly at the camera."],['Hraješ tak dobře, že bys měl{a} mít vlastní kanál!',"You play so well you should have your own channel!"]],
+  taunt:[['Dex má plán. Dex ho neprozradí. Dex se usmívá.',"Dex has a plan. Dex won't reveal it. Dex is smiling."],['Tohle bude náhledovka s červenou šipkou a mým vykuleným obličejem!',"This will be a thumbnail with a red arrow and my shocked face!"]],
+  win:[['A to je konec, přátelé! Dex vítězí! Lajk, odběr a u dalšího dílu čau!',"And that's the game, friends! Dex wins! Like, subscribe and see you next episode!"],['Výhra! Díky za partii, byl{a} jsi skvěl{y} host dnešního dílu.',"A win! Thanks for the game, you were a great guest on today's episode."],['Dex to dotáhl! Napište do komentářů, kde se partie zlomila.',"Dex pulled it off! Tell me in the comments where the game turned."]],
+  lose:[['Dex prohrál… Tenhle díl se bude jmenovat „Porazil mě divák!“ Gratuluju!',"Dex lost… This episode will be called “A viewer beat me!” Congrats!"],['Šach mat a konec dílu. Zasloužená výhra – tomuhle hráči dejte odběr!',"Checkmate and end of episode. A deserved win – go subscribe to this player!"],['To bylo skvělé! Prohra bolí, ale obsah je obsah. Čau u dalšího videa!',"That was great! Losing hurts, but content is content. See you in the next video!"]],
+  draw:[['Remíza! Náhledovka: „NIKDO nevyhrál?!“ Díky za hru a nezapomeňte na lajk.',"A draw! Thumbnail: “NOBODY won?!” Thanks for the game and don't forget to like."],['Dělba bodů, přátelé. U dalšího dílu čau!',"Points shared, friends. See you next episode!"]]}
 ];
-const CHAT_MS=3600;
+/* iterace 8d: další hlášky (nové spouštěče) – přidají se k CHAT[bot][klíč]; {o} = název zahájení */
+const CHAT_ADD=[
+ {opening:[['Tohle má jméno? {o}? Já myslel, že prostě táhnu figurkama!',"This has a name? {o}? I thought I was just moving pieces!"]],
+  firstCap:[['První figurka je pryč! Už se to rozjíždí!',"First piece off the board! Now it's getting real!"]],
+  qTrade:[['Obě dámy pryč? Tak teď už fakt nevím, čím útočit.',"Both queens gone? Now I really don't know what to attack with."]],
+  push:[['Hej, ten pěšec jde nějak daleko! Stůj!',"Hey, that pawn is going awfully far! Stop!"]],
+  hang:[['Ta figurka tam stála úplně sama, tak jsem si ji vzal. Nevadí?',"That piece was standing there all alone, so I took it. Is that okay?"]],
+  silence:[['Nějak je tu ticho. Chceš slyšet vtip o koni? Já ho taky neznám.',"It's quiet in here. Want to hear a knight joke? I don't know one either."],['Baví mě to! I když netuším, kdo vede.',"I'm having fun! Even though I have no idea who's winning."]],
+  slow:[['Ty přemýšlíš dlouho… já bych už dávno něco pokazil.',"You're thinking for so long… I'd have messed something up by now."],['V klidu, já si zatím spočítám svoje figurky.',"Take your time, I'll count my pieces meanwhile."]],
+  endgame:[['Skoro nic tu nezbylo. To je ta koncovka, že jo?',"There's almost nothing left. This is the endgame, right?"]],
+  time:[['Už hrajeme pěkně dlouho. Máma mě brzo zavolá na večeři!',"We've been playing a long time. Mom will call me for dinner soon!"]],
+  nice:[['Hraješ fakt hezky, učím se od tebe!',"You play really nicely, I'm learning from you!"],['Tenhle tah si zapamatuju. Dobrý!',"I'll remember that move. Good one!"]],
+  taunt:[['Pozor, dneska jsem nebezpečný! Asi.',"Careful, I'm dangerous today! Probably."],['Mám plán! Jen jsem ho zapomněl.',"I have a plan! I just forgot it."]]},
+ {opening:[['{o}! To jsme minulý týden probírali v kroužku.',"{o}! We covered this at the club last week."]],
+  firstCap:[['První výměna. Teď se ukáže, kdo má lepší plán.',"First trade. Now we'll see who has the better plan."]],
+  qTrade:[['Dámy jsou pryč – teď rozhodne technika.',"Queens are off – now technique decides."]],
+  push:[['Ten pěšec je už daleko. Musím ho hlídat!',"That pawn has come far. I need to watch it!"]],
+  hang:[['Pozor na nekryté figurky – tahle byla zadarmo.',"Watch out for unprotected pieces – that one was free."]],
+  silence:[['Soustředíš se, to je dobře. Tak se hraje.',"You're focused, that's good. That's how it's done."],['Líbí se mi tahle pozice. Je v ní spousta nápadů.',"I like this position. It's full of ideas."]],
+  slow:[['Klidně si to promysli. Zkus najít šachy, braní a hrozby.',"Take your time. Look for checks, captures and threats."],['Dlouhé přemýšlení je dobrý zvyk. Jen tak dál.',"Thinking long is a good habit. Keep it up."]],
+  endgame:[['Koncovka! Král teď musí do středu.',"Endgame! The king belongs in the centre now."]],
+  time:[['Hrajeme už pěknou chvíli. Poctivá partie!',"We've been at it for a while. A proper game!"]],
+  nice:[['Hezky rozvíjíš figurky, pochvala!',"Nice piece development, well done!"],['Tenhle tah by se líbil i našemu trenérovi.',"Our coach would like that move too."]],
+  taunt:[['Nechci tě strašit, ale moje figurky stojí moc hezky.',"Not to scare you, but my pieces are placed very nicely."],['Uvidíme, jestli najdeš, co chystám.',"Let's see if you spot what I'm preparing."]]},
+ {opening:[['{o}? To hraju v parku se zavázanýma očima.',"{o}? I play this blindfolded in the park."]],
+  firstCap:[['První výměna. Tak se mi to líbí.',"The first trade. That's how I like it."]],
+  qTrade:[['Bez dam? Nevadí, vyhrávám i koncovky.',"No queens? Fine, I win endgames too."]],
+  push:[['Pěšec se ti nějak rozběhl. Daleko nedojde.',"Your pawn is on the run. It won't get far."]],
+  hang:[['Figurka zadarmo? V parku by ti to neprošlo – a tady taky ne.',"A free piece? You wouldn't get away with that in the park – or here."]],
+  silence:[['Ticho před bouří. Ta bouře jsem já.',"The calm before the storm. I'm the storm."],['Vidím sedm tahů dopředu. No dobře, pět.',"I see seven moves ahead. Okay, five."]],
+  slow:[['Klidně přemýšlej. Stejně mám odpověď připravenou.',"Go ahead and think. I've got my answer ready anyway."],['Tik, tak… v parku by ti už spadl praporek.',"Tick, tock… in the park your flag would have fallen by now."]],
+  endgame:[['Koncovka. Tady se pozná mistr.',"Endgame. This is where masters show."]],
+  time:[['Dlouhá partie. Vydržíš víc než většina.',"A long game. You last longer than most."]],
+  nice:[['Dobrý tah. Skoro jako bych ho zahrál já.',"Good move. Almost like one of mine."],['Uznávám, hraješ slušně.',"I admit it, you play well."]],
+  taunt:[['Chceš radu? Nedám. Ale držím palce.',"Want a tip? No. But good luck."],['Tuhle pozici mám rád. Ty ji mít rád nebudeš.',"I like this position. You won't."]]},
+ {opening:[['{o}. Stará, dobrá cesta.',"{o}. An old, good path."]],
+  firstCap:[['První výměna. Rovnováha trvá.',"The first trade. Balance holds."]],
+  qTrade:[['Bez dam je šachovnice tišší.',"Without queens the board grows quiet."]],
+  push:[['Pěšec jde vpřed. Vidím ho.',"The pawn marches on. I see it."]],
+  hang:[['Nekrytá figura se neodpouští.',"An unguarded piece is never forgiven."]],
+  silence:[['Ticho je součást hry.',"Silence is part of the game."],['Hory učí trpělivosti. Šachy také.',"Mountains teach patience. So does chess."]],
+  slow:[['Dobře. Nespěchej.',"Good. Do not hurry."],['Kdo přemýšlí, ten roste.',"Those who think, grow."]],
+  endgame:[['Koncovka. Každý tah teď váží dvojnásob.',"The endgame. Every move weighs double now."]],
+  time:[['Dlouhý boj. Vážím si toho.',"A long fight. I respect that."]],
+  nice:[['Čistý tah.',"A clean move."],['Hraješ s rozvahou.',"You play with care."]],
+  taunt:[['Krok za krokem. Tak padají pevnosti.',"Step by step. That is how fortresses fall."],['Trpělivost. I hory se jednou pohnou.',"Patience. Even mountains move one day."]]},
+ {opening:[['{o}! Chat, piš jedničku, jestli to znáš!',"{o}! Chat, type 1 if you know it!"]],
+  firstCap:[['První braní, jedeme! Smajlíky do chatu!',"First capture, here we go! Emotes in chat!"]],
+  qTrade:[['Dámy šly spát. Tak bleskovka bez dam!',"The queens went to bed. Queenless blitz it is!"]],
+  push:[['Ten pěšec sprintuje! Kdo ho zastaví? Já? Snad!',"That pawn is sprinting! Who stops it? Me? Hopefully!"]],
+  hang:[['Figurka zadarmo? To je jako dárek od diváka, díky!',"A free piece? That's like a gift from a viewer, thanks!"]],
+  silence:[['Halóó, jsme ještě online?',"Hellooo, are we still live?"],['Mezitím zdravím všechny, co se právě připojili!',"Meanwhile, hi to everyone who just joined!"]],
+  slow:[['Přemýšlíš tak dlouho, že mi mezitím vystydl čaj.',"You're thinking so long my tea went cold."],['V bleskovce by ti už došel čas, ale tady v pohodě!',"In blitz you'd be out of time, but here it's fine!"]],
+  endgame:[['Koncovka! Tady se to láme, držte si klobouky!',"Endgame! This is where it gets decided, hold on to your hats!"]],
+  time:[['Tohle je nejdelší partie dnešního streamu!',"This is the longest game of today's stream!"]],
+  nice:[['Hezký tah! Ten si dám do sestřihu.',"Nice move! I'm clipping that."],['Ty jo, hraješ fakt dobře!',"Whoa, you play really well!"]],
+  taunt:[['Pozor, zapínám turbo režim!',"Careful, I'm switching to turbo mode!"],['Ještě tři tahy a budeš koukat. Možná.',"Three more moves and you'll be amazed. Maybe."]]},
+ {opening:[['Pokud se nepletu, tohle je {o}. Zapisuji si.',"If I'm not mistaken, this is: {o}. Noting it down."]],
+  firstCap:[['První výměna zapsána. Materiál je vyrovnaný… myslím.',"First trade noted. Material is equal… I think."]],
+  qTrade:[['Výměna dam. Podle knihy teď záleží na pěšcích.',"Queens traded. According to the book, pawns matter now."]],
+  push:[['Ten pěšec postoupil velmi daleko. To je znepokojivé.',"That pawn has advanced very far. That is worrying."]],
+  hang:[['Promiň, ale ta figura nebyla krytá. Musel jsem.',"I'm sorry, but that piece was unprotected. I had to."]],
+  silence:[['Přepočítávám varianty. Už jsem u třetí.',"Recalculating the lines. I'm on the third one."],['Zajímavá pěšcová struktura, že?',"An interesting pawn structure, isn't it?"]],
+  slow:[['Jen klidně počítej, já si zatím ořežu tužku.',"Take your time calculating, I'll sharpen my pencil."],['Dlouhé přemýšlení schvaluji. Píše se to i v knihách.',"I approve of long thinking. The books say so too."]],
+  endgame:[['Koncovka. Kapitola dvanáct, tu mám rád.',"The endgame. Chapter twelve, my favourite."]],
+  time:[['Hrajeme už dlouho. Dochází mi stránky v zápisníku.',"We've been playing a long time. I'm running out of notebook pages."]],
+  nice:[['Výborný tah, dovolím si ho podtrhnout.',"An excellent move, allow me to underline it."],['Velmi přesná hra. Gratuluji.',"Very accurate play. Congratulations."]],
+  taunt:[['Nerad to říkám, ale tuhle pozici znám z knihy.',"I hate to say it, but I know this position from a book."],['Dovolím si malou past. Najdeš ji?',"Allow me a small trap. Will you find it?"]]},
+ {opening:[['{o}! Dobrá rozcvička, jedeme!',"{o}! Good warm-up, let's go!"]],
+  firstCap:[['První zásah! Zápas začal!',"First hit! The match is on!"]],
+  qTrade:[['Dámy střídají. Teď rozhodne kondice!',"Queens subbed off. Now it's all about stamina!"]],
+  push:[['Tvůj pěšec běží na branku! Bránit!',"Your pawn is running for the goal! Defend!"]],
+  hang:[['Nekrytá figura? To je jako nechat prázdnou bránu!',"An unprotected piece? That's like leaving the goal empty!"]],
+  silence:[['Žádný oddechový čas, hrajeme dál!',"No time-outs, we keep playing!"],['Dýchej, soustřeď se, bojuj. Jako na tréninku.',"Breathe, focus, fight. Just like practice."]],
+  slow:[['Tak co, střídáš? Táhni!',"So, calling a sub? Make your move!"],['Rozmysli si to, ale rozhodčí už kouká na hodinky!',"Think it over, but the ref is checking the watch!"]],
+  endgame:[['Koncovka – poslední kolo, plný plyn!',"Endgame – final lap, full speed!"]],
+  time:[['Tohle je maraton! Kdo vydrží déle?',"This is a marathon! Who lasts longer?"]],
+  nice:[['Parádní tah! Takhle se bojuje!',"Great move! That's how you fight!"],['Dobrá forma, fakt. Respekt.',"You're in good shape. Respect."]],
+  taunt:[['Ještě se ani nepotím!',"I'm not even sweating yet!"],['Přidej, tohle je teprve rozcvička!',"Step it up, this is just the warm-up!"]]},
+ {opening:[['{o}… příjemné, jako odpoledne na pláži.',"{o}… pleasant, like an afternoon at the beach."]],
+  firstCap:[['První výměna. Vlny se začínají zvedat.',"First trade. The waves are picking up."]],
+  qTrade:[['Dámy odpluly. Moře je klidnější.',"The queens have sailed away. Calmer seas."]],
+  push:[['Tvůj pěšec pluje daleko. Hezká plavba.',"Your pawn is sailing far. Nice voyage."]],
+  hang:[['Tu figurku odnesl příliv. Promiň.',"The tide took that piece. Sorry."]],
+  silence:[['Slyšíš? Racci. Nebo se mi to zdá.',"Hear that? Seagulls. Or I'm imagining it."],['Krásná pozice. Skoro jako západ slunce.',"Lovely position. Almost like a sunset."]],
+  slow:[['V klidu. Já si zatím lehnu do sítě.',"No rush. I'll lie in the hammock meanwhile."],['Dobrý tah přijde sám, jako vlna.',"A good move comes on its own, like a wave."]],
+  endgame:[['Koncovka. Odliv – zbylo jen to důležité.',"Endgame. Low tide – only what matters is left."]],
+  time:[['Hrajeme tak dlouho, že už je skoro odliv.',"We've played so long the tide is almost out."]],
+  nice:[['Hezký tah. Takový… uvolněný.',"Nice move. So… relaxed."],['Hraješ v pohodě, to se cení.',"You play it cool, I like that."]],
+  taunt:[['Nespěchám. Ta vlna tě stejně dožene.',"I'm in no hurry. The wave will catch you anyway."],['Vypadám, že spím, co? Nespím.',"I look asleep, huh? I'm not."]]}
+];
+CHAT_ADD.forEach((A,i)=>{for(const k in A)CHAT[i][k]=(CHAT[i][k]||[]).concat(A[k])});
+/* názvy zahájení pro hlášku „opening“ (nejdelší shoda začátku partie) */
+const OPEN_NAMES=[
+ ['e4 e5 Nf3 Nc6 Bb5','Španělská hra','the Ruy Lopez'],['e4 e5 Nf3 Nc6 Bc4 Nf6','Obrana dvou jezdců','the Two Knights Defence'],['e4 e5 Nf3 Nc6 Bc4','Italská hra','the Italian Game'],
+ ['e4 e5 Nf3 Nc6 d4','Skotská hra','the Scotch Game'],['e4 e5 Nf3 Nc6 Nc3 Nf6','Hra čtyř jezdců','the Four Knights Game'],['e4 e5 Nf3 Nf6','Ruská obrana','the Petrov Defence'],
+ ['e4 e5 Nf3 d6','Philidorova obrana','the Philidor Defence'],['e4 e5 f4','Královský gambit','the King\'s Gambit'],['e4 e5 Nc3','Vídeňská hra','the Vienna Game'],['e4 e5 d4 exd4 c3','Dánský gambit','the Danish Gambit'],
+ ['e4 c5 b4','Křídelní gambit','the Wing Gambit'],['e4 c5 d4 cxd4 c3','Smith-Morrův gambit','the Smith-Morra Gambit'],['e4 c5','Sicilská obrana','the Sicilian Defence'],['e4 e6','Francouzská obrana','the French Defence'],
+ ['e4 c6','Caro-Kann','the Caro-Kann'],['e4 d5','Skandinávská obrana','the Scandinavian Defence'],['e4 d6','Pircova obrana','the Pirc Defence'],['e4 Nf6','Aljechinova obrana','the Alekhine Defence'],['e4 g6','Moderní obrana','the Modern Defence'],
+ ['d4 d5 c4 dxc4','Přijatý dámský gambit','the Queen\'s Gambit Accepted'],['d4 d5 c4 c6','Slovanská obrana','the Slav Defence'],['d4 d5 c4 e6','Odmítnutý dámský gambit','the Queen\'s Gambit Declined'],['d4 d5 c4','Dámský gambit','the Queen\'s Gambit'],
+ ['d4 d5 Bf4','Londýnský systém','the London System'],['d4 Nf6 Bf4','Londýnský systém','the London System'],['d4 d5 Nf3 Nf6 Bf4','Londýnský systém','the London System'],
+ ['d4 Nf6 c4 g6 Nc3 d5','Grünfeldova obrana','the Grünfeld Defence'],['d4 Nf6 c4 g6','Královská indická','the King\'s Indian Defence'],['d4 Nf6 c4 e6 Nc3 Bb4','Nimcovičova indická','the Nimzo-Indian Defence'],
+ ['d4 Nf6 c4 c5','Benoni','the Benoni'],['d4 f5','Holandská obrana','the Dutch Defence'],['d4 e5','Englundův gambit','the Englund Gambit'],['c4','Anglická hra','the English Opening'],
+ ['Nf3 d5 c4','Rétiho hra','the Réti Opening'],['f4','Birdova hra','the Bird Opening'],['b3','Larsenovo zahájení','the Larsen Opening'],['g4','Grobův útok','the Grob Attack']
+].map(o=>[o[0]+' ',o[1],o[2]]).sort((a,b)=>b[0].length-a[0].length);
+function openName(sans){const s=sans.map(x=>x.replace(/[+#]/g,'')).join(' ')+' ';const o=OPEN_NAMES.find(o=>s.startsWith(o[0]));return o?tr(o[1],o[2]):''}
+const CHAT_MS=4600;
 const chatOn=()=>S.botChat!==false;
-function chatLine(bot,k){const P=(CHAT[bot]||{})[k];if(!P||!P.length)return '';const f=S.look.g==='f';
-  let i=Math.floor(Math.random()*P.length);if(P.length>1&&G&&G.chatLast===k+i)i=(i+1)%P.length;if(G)G.chatLast=k+i;
-  return tr(P[i][0],P[i][1]).replace(/\{a\}/g,f?'a':'').replace(/\{y\}/g,f?'á':'ý')}
-/* force = start/konec (bez limitu); jinak max 1 bublina za 4 půltahy */
+/* rep = smí se opakovat (start/konec); jinak se stejná hláška v jedné partii nezopakuje (G.chatUsed) */
+function chatLine(bot,k,rep){const P=(CHAT[bot]||{})[k];if(!P||!P.length)return '';const f=S.look.g==='f';
+  const used=(G&&G.chatUsed)||{};let ix=P.map((_,i)=>i).filter(i=>!used[k+i]);
+  if(!ix.length){if(!rep)return '';ix=P.map((_,i)=>i)}
+  const i=ix[Math.floor(Math.random()*ix.length)];if(G){G.chatUsed=used;used[k+i]=1;G.chatLast=k+i}
+  return tr(P[i][0],P[i][1]).replace(/\{a\}/g,f?'a':'').replace(/\{y\}/g,f?'á':'ý').replace(/\{o\}/g,(G&&G.openName)||tr('tohle zahájení','this opening'))}
+/* force = start/konec/dlouhé čekání (bez limitu); jinak max 1 bublina za 2 půltahy (iterace 8d, dřív 4) */
 function botSay(k,force){
   if(!G||!chatOn())return false;const ply=G.sans.length;
-  if(!force&&G.chatPly!=null&&ply-G.chatPly<4)return false;
-  const t=chatLine(G.bot,k);if(!t)return false;
+  if(!force&&G.chatPly!=null&&ply-G.chatPly<2)return false;
+  const t=chatLine(G.bot,k,k==='start');if(!t)return false;
   G.chat={t,at:Date.now(),k};G.chatPly=ply;
   const el=document.getElementById('botBubble');if(el)el.outerHTML=bubbleHTML();
   return true;
@@ -5565,27 +5784,51 @@ function bubbleHTML(){
   if(!c||el>=CHAT_MS)return '<div id="botBubble" class="bbl off"></div>';
   return `<div id="botBubble" class="bbl" style="animation-delay:-${el}ms"><span>${esc(c.t)}</span></div>`;
 }
+/* hráč přemýšlí déle než 20 s → bot něco řekne (max 3× za partii); volá renderGame */
+function slowWatch(){
+  if(!G||G.over||G.thinking||G.g.turn!==G.me||G.slowPly===G.sans.length)return;
+  const g0=G,ply=G.sans.length;G.slowPly=ply;clearTimeout(G.slowTm);
+  G.slowTm=setTimeout(()=>{if(G!==g0||G.over||G.sans.length!==ply||U.screen!=='game'||(G.slowN||0)>=3)return;if(botSay('slow',true))G.slowN=(G.slowN||0)+1},20000+Math.random()*6000);
+}
 /* vybere komentář po tahu bota: pm = tah hráče, bm = tah bota, ev = hodnocení bota (cp z jeho pohledu) */
 function botChatAfter(pm,bm,ev,prev){
   if(!G||!chatOn()||G.over)return;
-  const C=[];const add=(k,pr,p)=>{if(Math.random()<(p??1))C.push([pr,k])};
-  if(ev!=null&&prev!=null&&Math.abs(prev)<3000){const sw=Math.max(-2000,Math.min(2000,ev))-prev;
+  const talk=G.bot===8?1.6:1,ply=G.sans.length,F=G.chatFlags|0;if(!G.chatT0)G.chatT0=Date.now();
+  const C=[];const add=(k,pr,p)=>{if(Math.random()<(p??1)*talk)C.push([pr,k])};
+  const pv=c=>c?({p:1,n:3,b:3,r:5,q:9})[c.toLowerCase()]||0:0;
+  let sw=null;
+  if(ev!=null&&prev!=null&&Math.abs(prev)<3000){sw=Math.max(-2000,Math.min(2000,ev))-prev;
+    if(bm&&pv(bm.cap)>=3&&sw<=-100)add('sac',9.6);
+    if(bm&&pv(bm.cap)>=3&&sw>=150)add('hang',9.5);
     if(sw>=220)add('blunder',9);else if(sw<=-160)add('strong',8)}
   if(pm&&pm.promo)add('promoMe',7);if(bm&&bm.promo)add('promoBot',7);
-  if(ev!=null&&ev<=-500&&!(G.chatFlags&1)){add('losing',6);}
-  if(ev!=null&&ev>=450&&!(G.chatFlags&2)){add('winning',6);}
+  if(!(F&4)&&ply>=5&&ply<=14){const o=openName(G.sans);if(o){G.openName=o;add('opening',6.5)}}
+  if(ev!=null&&ev<=-500&&!(F&1)){add('losing',6);}
+  if(ev!=null&&ev>=450&&!(F&2)){add('winning',6);}
+  /* materiál na šachovnici: výměna dam, koncovka */
+  let q=0,mat=0;for(let s=0;s<128;s++){if(s&0x88)continue;const p=G.g.b[s];if(!p)continue;const v=pv(p);if(v===9)q++;if(v>1)mat+=v}
+  if(!(F&32)&&q===0&&(pv(pm&&pm.cap)===9||pv(bm&&bm.cap)===9))add('qTrade',6.2);
+  if(!(F&64)&&ply>20&&mat<=14)add('endgame',5.6);
+  if(!(F&8)&&((pm&&pm.cap)||(bm&&bm.cap)))add('firstCap',5.4);
+  if(pm&&!pm.promo&&((pm.p==='P'&&(pm.to>>4)<=2)||(pm.p==='p'&&(pm.to>>4)>=5)))add('push',5.2,.85);
+  if(!(F&16)&&Date.now()-G.chatT0>6*60000)add('time',5.1);
   if(G.g.inCheck())add('check',5,.8);           // bot dal šach (hráč je na tahu)
   else if(G.wasChecked)add('checked',5,.7);
   if(bm&&bm.cap)add('botCap',4,.55);if(pm&&pm.cap)add('plCap',4,.6);
   if((pm&&(pm.flag==='K'||pm.flag==='Q'))||(bm&&(bm.flag==='K'||bm.flag==='Q')))add('castle',3,.7);
-  add('idle',1,.12);
+  if(G.chatPly!=null&&ply-G.chatPly>=8)add('silence',2.5,.7);
+  if(ply>10&&ev!=null&&ev<250&&(sw==null||(sw>-150&&sw<60)))add('nice',2,.22);
+  if(ply>8&&ev!=null&&ev>=80)add('taunt',2,.22);
+  add('idle',1,.2);
   C.sort((a,b)=>b[0]-a[0]);
-  for(const [pr,k] of C){const lim=pr>=8?2:4;if(G.chatPly!=null&&G.sans.length-G.chatPly<lim)continue;
-    const keep=G.chatPly;G.chatPly=null;if(botSay(k)){if(k==='losing')G.chatFlags|=1;if(k==='winning')G.chatFlags|=2;return}G.chatPly=keep;}
+  const bit={losing:1,winning:2,opening:4,firstCap:8,time:16,qTrade:32,endgame:64};
+  for(const [pr,k] of C){const lim=pr>=8?1:2;if(G.chatPly!=null&&ply-G.chatPly<lim)continue;
+    const keep=G.chatPly;G.chatPly=null;if(botSay(k)){if(bit[k])G.chatFlags|=bit[k];if(k==='opening'||ply>14)G.chatFlags|=4;if(pm&&pm.cap||bm&&bm.cap)G.chatFlags|=8;return}G.chatPly=keep;}
+  if((pm&&pm.cap)||(bm&&bm.cap))G.chatFlags|=8;
 }
 function botEndHTML(res){
-  if(!G||!chatOn())return '';const k=res==='win'?'lose':res==='draw'?'draw':'win',t=chatLine(G.bot,k);if(!t)return '';
-  return `<div class="endsay"><div class="avatarbox">${avatarSVG(BOTS[G.bot].look,FACE_VB)}</div><div class="bbl end"><span>${esc(t)}</span></div></div>`;
+  if(!G||!chatOn())return '';const k=res==='win'?'lose':res==='draw'?'draw':'win',t=chatLine(G.bot,k,1);if(!t)return '';
+  return `<div class="endsay"><div class="avatarbox bring" style="--bc:${BOTS[G.bot].col}">${avatarSVG(BOTS[G.bot].look,FACE_VB)}</div><div class="bbl end"><span>${esc(t)}</span></div></div>`;
 }
 /* Elo: K = 40 pro prvních 10 partií (prozatímní), pak 24; očekávaná změna před partií; historie S.eloHist [[datum, elo]] */
 const eloK=()=>S.st.games<10?40:24;
@@ -5923,7 +6166,7 @@ function renderProfile(){
   let h=topbar(pc('k')+tr('Profil','Profile'));
   // karta hráče
   h+=`<div class="card phero"><div class="pav" id="pAv">${avatarSVG(S.look)}</div>
-    <h2 style="overflow-wrap:anywhere">${esc(S.name)}</h2>${titleHTML()||`<div class="small muted">${tr('Titul si vyber v Šatníku → Tituly','Pick a title in Wardrobe → Titles')}</div>`}
+    <h2 style="overflow-wrap:anywhere">${esc(S.name)}</h2>${titleHTML()}
     <div class="prow"><span class="rank"><i>${pc(rk[1])}</i>${S.elo} <small>Elo · ${tr(rk[2],rk[3])}</small></span><span class="rank"><i>🔥</i>${curStreak()} <small>${tr('série','streak')}</small></span></div>
     ${nx?`<div class="small muted" style="margin-top:12px">${tr('Další hodnost','Next rank')}: <b style="color:#f3cd6b">${tr(nx[2],nx[3])}</b> ${tr('od','at')} ${nx[0]} Elo</div>`:`<div class="small muted" style="margin-top:12px">${tr('Nejvyšší hodnost! 👑','Highest rank! 👑')}</div>`}</div>`;
   // Elo – vývoj
@@ -5946,7 +6189,7 @@ function renderProfile(){
     <div class="legs">${ACHS.filter(a=>a.leg).map(a=>{const ok=!!S.ach[a.id],p=a.p?a.p(S):[ok?1:0,1],c=Math.min(Math.floor(p[0]),p[1]),pct=ok?100:Math.min(100,c/p[1]*100);return `<button class="lgb ${ok?'on':'locked'}" data-ach="${a.id}"><div class="bi">${a.ic}</div><div class="lgt"><b>${esc(nN(a))}</b><span class="small muted">${esc(aD(a))}</span><div class="lgbar"><i style="width:${pct.toFixed(1)}%"></i></div><span class="small lgn">${ok?'✅ '+tr('Získáno','Earned'):c+' / '+p[1]}</span></div></button>`}).join('')}</div>
     <div class="small muted center" style="margin-top:12px">${tr('Klepni na odznak a uvidíš, jak ho získat.','Tap a badge to see how to earn it.')}</div></div>`;
   // boti
-  h+=`<div class="card"><h3>${pc('n')} ${tr('Boti','Bots')}</h3>${BOTS.map(b=>{if(b.custom){const e=S.cBeat[b.id]||0;return `<div class="botp"><div class="fa">${avatarSVG(b.look,FACE_VB)}</div><div style="flex:1"><div class="row" style="justify-content:space-between"><b style="flex:none">${b.name} <span class="small muted" style="font-weight:600">· ${tr('vlastní Elo','custom Elo')}</span></b><span class="small muted" style="flex:none">${e?tr('poraženo až','beaten up to')+' '+e:tr('neporaženo','not beaten')}</span></div>${bar('bot'+b.id,e?(e-BOT_ELO_MIN)/(BOT_ELO_MAX-BOT_ELO_MIN)*100:0,'margin-top:6px')}</div></div>`}const n=S.beat[b.id]||0;return `<div class="botp"><div class="fa">${avatarSVG(b.look,FACE_VB)}</div><div style="flex:1"><div class="row" style="justify-content:space-between"><b style="flex:none">${b.name}</b><span class="small muted" style="flex:none">${tr('poraženo','beaten')} ${n}/10</span></div>${bar('bot'+b.id,n*10,'margin-top:6px')}</div></div>`}).join('')}</div>`;
+  h+=`<div class="card"><h3>${pc('n')} ${tr('Boti','Bots')}</h3>${BOTS.map(b=>{if(b.custom){const e=S.cBeat[b.id]||0;return `<div class="botp"><div class="fa bring" style="--bc:${b.col}">${avatarSVG(b.look,FACE_VB)}</div><div style="flex:1"><div class="row" style="justify-content:space-between"><b style="flex:none">${b.name} <span class="small muted" style="font-weight:600">· ${tr('vlastní Elo','custom Elo')}</span></b><span class="small muted" style="flex:none">${e?tr('poraženo až','beaten up to')+' '+e:tr('neporaženo','not beaten')}</span></div>${bar('bot'+b.id,e?(e-BOT_ELO_MIN)/(BOT_ELO_MAX-BOT_ELO_MIN)*100:0,'margin-top:6px')}</div></div>`}const n=S.beat[b.id]||0;return `<div class="botp"><div class="fa bring" style="--bc:${b.col}">${avatarSVG(b.look,FACE_VB)}</div><div style="flex:1"><div class="row" style="justify-content:space-between"><b style="flex:none">${b.name}</b><span class="small muted" style="flex:none">${tr('poraženo','beaten')} ${n}/10</span></div>${bar('bot'+b.id,n*10,'margin-top:6px')}</div></div>`}).join('')}</div>`;
   // nastavení – skupiny
   h+=`<div class="card"><h3>${pc('p')} ${tr('Nastavení','Settings')}</h3>
     <div class="sect">${tr('Vzhled a jazyk','Look & language')}</div>
@@ -6040,7 +6283,7 @@ function setAppIcons(){
 }
 
 /* ---------- start ---------- */
-window.__app={get S(){return S},cElo,MATS,BOARD_MAT,sfxKnock,sfxMove,sfxEnd,sfxNote,sfxOffline,musWin,musLose,musDraw,musStop,curMat,tmParts,tmShort,tmBreakHTML,tmGet,tmFmt,CHAT,botSay,logGame,tN,condInfo,XST,renderPlay,botTurn,userGameMove,checkEnd,setRisky,get RISKY(){return RISKY},IDB,quickBackupBar,restoreModal,COURSES,COURSE_LESSONS,COURSE_OF,startCourseGame,courseState,endGame,U,render,botCfg,searchRoot,evaluate,DESIGNS,BOARDS,PIECESETS,ACHS,TITLES,RANKS,setDesign,applyTheme,eloDelta,rankUpModal,Chess,LESSONS,LESSONS_EN,ITEMS,BOTS,botMove,bestMove,parseLine,startLesson,startGame,checkRewards,lStep,lT,setLang,STORE_OK,get G(){return G},get LS(){return LS}};
+window.__app={avatarSVG,FACE_VB,POSE_VB,mateFind,mateDefFails,mateDefense,isMated,botChatAfter,openName,chatLine,renderHome,renderProfile,get S(){return S},cElo,MATS,BOARD_MAT,sfxKnock,sfxMove,sfxEnd,sfxNote,sfxOffline,musWin,musLose,musDraw,musStop,curMat,tmParts,tmShort,tmBreakHTML,tmGet,tmFmt,CHAT,botSay,logGame,tN,condInfo,XST,renderPlay,botTurn,userGameMove,checkEnd,setRisky,get RISKY(){return RISKY},IDB,quickBackupBar,restoreModal,COURSES,COURSE_LESSONS,COURSE_OF,startCourseGame,courseState,endGame,U,render,botCfg,searchRoot,evaluate,DESIGNS,BOARDS,PIECESETS,ACHS,TITLES,RANKS,setDesign,applyTheme,eloDelta,rankUpModal,Chess,LESSONS,LESSONS_EN,ITEMS,BOTS,botMove,bestMove,parseLine,startLesson,startGame,checkRewards,lStep,lT,setLang,STORE_OK,get G(){return G},get LS(){return LS}};
 document.body.insertAdjacentHTML('beforeend',PIECE_DEFS);
 setAppIcons();
 render();
