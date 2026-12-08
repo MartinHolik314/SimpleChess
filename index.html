@@ -762,7 +762,60 @@ body.light .btn{text-shadow:none}
 .bbl.end span{-webkit-line-clamp:5;font-size:13px}
 .endsay .avatarbox{width:52px;height:65px;border-radius:16px}
 .botp .fa{width:50px;height:62px;border-radius:15px}
+/* =====================================================================
+   ITERACE 9a – plynulost + šachové hodiny
+   ===================================================================== */
+/* pozadí stránky: dřív dva přechody s background-attachment:fixed (při každém posunu se překreslila celá obrazovka);
+   teď jedna pevná vrstva pod obsahem, kterou si prohlížeč nakreslí jednou */
+body{background:var(--bg)}
+body:before{content:"";position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;z-index:-1;pointer-events:none;transform:translateZ(0);
+  background:radial-gradient(130% 55% at 50% -12%,var(--glow),transparent 62%),radial-gradient(90% 45% at 100% 108%,rgba(var(--accRGB),.06),transparent 70%),var(--bg)}
+/* dlouhé seznamy: co není na obrazovce, se nepočítá ani nekreslí */
+.lesson{content-visibility:auto;contain-intrinsic-size:auto 76px}
+.trow{content-visibility:auto;contain-intrinsic-size:auto 50px}
+.lgb{content-visibility:auto;contain-intrinsic-size:auto 96px}
+.badges{content-visibility:auto;contain-intrinsic-size:auto 900px;padding:2px 0 14px}
+.item:not(.on){content-visibility:auto}
+.lz{display:block;width:100%;height:100%}
+.item.cosm .lz{height:auto;aspect-ratio:1}
+.pc.mv{will-change:transform}
+/* v partii se zlatý titul nepřelévá (běžel by pořád a překresloval řádek při každém snímku) */
+.gme .ptitle.leg{animation:none}
+/* hodiny */
+.clk{flex:none;min-width:70px;text-align:center;font-variant-numeric:tabular-nums;font-weight:800;font-size:19px;letter-spacing:-.01em;padding:8px 10px;border-radius:15px;background:var(--surf2);color:var(--muted)}
+.clk.on{background:var(--acc);color:var(--accT)}
+.clk.low{color:var(--bad)}
+.clk.on.low{background:var(--bad);color:#fff}
+.clk.out{opacity:.75}
+.botrow.hc .bbl{right:80px}
+.btn.off{opacity:.45}
+.tcpick .chips{flex-wrap:wrap;overflow:visible;padding-bottom:0}
+.tccust{display:flex;gap:10px;margin-top:12px}
+.tccust label{flex:1;min-width:0;font-size:12px;color:var(--muted);display:flex;flex-direction:column;justify-content:flex-end;gap:5px}
+.tccust input{font:inherit;font-size:22px;font-weight:800;text-align:center;color:var(--text);background:var(--surf2);border:0;border-radius:14px;padding:8px 4px;width:100%;box-sizing:border-box;-moz-appearance:textfield;appearance:textfield}
+.tccust input::-webkit-outer-spin-button,.tccust input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.tccust input:focus{outline:2px solid var(--acc)}
+/* ---------- úsporný režim (body.perf): bez rozmazání, září, najíždění sekcí, nekonečných animací a textur ---------- */
+body.perf .top,body.perf .nav .in,body.perf .overlay{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+body.perf .top{background:var(--bg)}
+body.perf .top:after{display:none}
+body.perf .nav .in{background:var(--card);box-shadow:0 4px 12px rgba(0,0,0,.35),inset 0 0 0 1px var(--hair)}
+body.perf .overlay{background:rgba(6,6,12,.8)}
+body.perf .modal{box-shadow:0 8px 24px rgba(0,0,0,.5)}
+body.perf .toast,body.perf .qbk{box-shadow:0 6px 16px rgba(0,0,0,.45),inset 0 0 0 1.5px rgba(var(--accRGB),.5)}
+body.perf #app.vin,body.perf #app.vin>*:not(.top),body.perf .item{animation:none}
+body.perf .legh,body.perf .lgb,body.perf .ptitle.leg,body.perf .sq.chk:before{animation:none}
+body.perf .bring{box-shadow:0 0 0 2.5px var(--bc,var(--acc))!important}
+body.perf .lgb .bi{box-shadow:0 0 0 2px #ffe08a}
+body.perf .chip.on,body.perf .badge .bi{box-shadow:none}
+body.perf .item.locked svg{filter:none;opacity:.3}
+body.perf .item.cosm.locked .board{filter:none;opacity:.4}
+body.perf .badge.locked .bi{filter:none}
+body.perf .appico,body.perf .icprev,body.perf .pc.s,body.perf .pc.s svg{filter:none!important}
+body.perf [data-bs] .sq{background-image:none!important}
+body.perf.themefx,body.perf.themefx *{transition:none!important}
 </style>
+
 </head>
 <body>
 <div id="app"></div>
@@ -1043,6 +1096,11 @@ const pc=(k,cls)=>`<svg class="pi ${cls||''}" viewBox="0 0 64 64" aria-hidden="t
 /* hodnost podle Elo (odznak v profilu) */
 const RANKS=[[0,'p','Pěšec','Pawn'],[600,'n','Jezdec','Knight'],[900,'b','Střelec','Bishop'],[1200,'r','Věž','Rook'],[1500,'q','Dáma','Queen'],[1900,'k','Král','King'],[2300,'k','Mistr','Master'],[2600,'k','Velmistr','Grandmaster'],[3000,'k','Legenda','Legend']];
 const rankOf=e=>{let r=RANKS[0];for(const x of RANKS)if(e>=x[0])r=x;return r};
+</script>
+<!-- ŠACHOVÝ MOTOR ve vlastním <script id="engSrc">: stejný text běží na stránce i ve Web Workeru (iterace 9a, viz engWorker()).
+     Nesmí používat document/window ani nic z ostatních skriptů. -->
+<script id="engSrc">
+"use strict";
 /* =========================================================
    ŠACHOVÝ MOTOR – pravidla (0x88 šachovnice), SAN zápis
    řádek 0 = 8. řada (nahoře), pole = řádek*16 + sloupec
@@ -1381,6 +1439,65 @@ function botMove(g,elo,opt){
 }
 /* nejlepší tah pro nápovědu / soupeře v lekcích */
 function bestMove(g,ms){const sc=searchRoot(g,{depth:64,noise:0,qmax:8,time:ms||900});return sc.length?sc[0].m:null}
+function perft(g,d){if(d<=0)return 1;let n=0;for(const m of g.moves()){g.make(m);n+=perft(g,d-1);g.undo()}return n}
+/* ---- běh ve Web Workeru: stránka pošle {id,op,fen,moves,…}, worker přehraje tahy (kvůli opakování pozic) a vrátí výsledek ---- */
+if(typeof document==='undefined'&&typeof self!=='undefined'&&typeof self.postMessage==='function'){
+  self.onmessage=e=>{const q=e.data,r={id:q.id};
+    try{const g=new Chess(q.fen);for(const m of q.moves||[])g.make(m);
+      if(q.op==='bot'){r.m=botMove(g,q.elo,q.opt);r.last=BOT_LAST}
+      else if(q.op==='search')r.sc=searchRoot(g,q.cfg);
+      else if(q.op==='perft')r.n=perft(g,q.d);
+    }catch(err){r.err=String(err)}
+    self.postMessage(r)};
+}
+</script>
+<script>
+"use strict";
+/* ---------- motor mimo hlavní vlákno (iterace 9a) ----------
+   engWorker() vyrobí Web Worker z textu <script id="engSrc"> (Blob URL). Když to nejde (file://, sandbox, CSP v iframe) nebo worker
+   neodpoví, použije se původní výpočet na hlavním vlákně (stejná funkce, stejné botCfg). Volání: botMoveA / bestMoveA / searchRootA → Promise. */
+const ENG={w:null,ok:null,dead:false,q:new Map(),id:0,noWorker:false};
+function engWorker(){
+  if(ENG.dead||ENG.noWorker)return null;if(ENG.w)return ENG.w;
+  try{
+    const src=document.getElementById('engSrc').textContent;
+    if(!ENG.url)ENG.url=URL.createObjectURL(new Blob([src],{type:'text/javascript'}));
+    const w=new Worker(ENG.url);
+    w.onmessage=e=>{const d=e.data||{},p=ENG.q.get(d.id);if(!p)return;ENG.q.delete(d.id);clearTimeout(p.t);ENG.ok=true;if(d.err)p.fb();else p.res(d)};
+    w.onerror=e=>{try{e.preventDefault()}catch(_){}engFail()};
+    ENG.w=w;return w;
+  }catch(e){ENG.dead=true;return null}
+}
+function engDrain(fn){const ps=[...ENG.q.values()];ENG.q.clear();ps.forEach(p=>{clearTimeout(p.t);fn(p)})}
+function engFail(){ENG.dead=true;try{if(ENG.w)ENG.w.terminate()}catch(e){}ENG.w=null;engDrain(p=>p.fb())}
+/* zahodit rozpočítané hledání (konec partie, odchod z obrazovky) – čekající volání dostanou null */
+function engCancel(){if(!ENG.q.size)return;try{if(ENG.w)ENG.w.terminate()}catch(e){}ENG.w=null;engDrain(p=>p.res(null))}
+function engPos(g){const ms=g.hist.map(h=>h.m),n=ms.length;for(let i=0;i<n;i++)g.undo();const fen=g.fen();for(const m of ms)g.make(m);
+  return{fen,moves:ms.map(m=>({from:m.from,to:m.to,p:m.p,cap:m.cap,promo:m.promo,flag:m.flag}))}}
+function engRun(op,g,arg,syncFn,maxMs){
+  return new Promise(res=>{
+    const fb=()=>setTimeout(()=>{let r=null;try{r=syncFn()}catch(e){console.warn(e)}res(r)},0);
+    const w=engWorker();if(!w)return fb();
+    const id=++ENG.id;
+    const t=setTimeout(()=>{if(!ENG.q.has(id))return;ENG.q.delete(id);   // worker mlčí → zpět na hlavní vlákno
+      if(!ENG.ok)ENG.dead=true;try{if(ENG.w)ENG.w.terminate()}catch(e){}ENG.w=null;engDrain(p=>p.fb());fb()},(maxMs||1000)+(ENG.ok?6000:3500));
+    ENG.q.set(id,{res,fb,t});
+    try{w.postMessage(Object.assign({id,op},engPos(g),arg))}catch(e){ENG.q.delete(id);clearTimeout(t);engFail();fb()}
+  });
+}
+function engMatch(L,m){return m?L.find(x=>x.from===m.from&&x.to===m.to&&(x.promo||'')===(m.promo||''))||null:null}
+function botMoveA(g,elo,opt){
+  return engRun('bot',g,{elo,opt:opt||null},()=>{const m=botMove(g,elo,opt);return{m,last:BOT_LAST}},(opt&&opt.time)||botCfg(elo).time)
+    .then(r=>{if(!r)return null;BOT_LAST=r.last||null;return engMatch(g.moves(),r.m)});
+}
+function searchRootA(g,cfg){
+  return engRun('search',g,{cfg},()=>({sc:searchRoot(g,cfg)}),cfg.time)
+    .then(r=>{if(!r||!r.sc)return[];const L=g.moves();return r.sc.map(x=>({m:engMatch(L,x.m),s:x.s})).filter(x=>x.m)});
+}
+function bestMoveA(g,ms){return searchRootA(g,{depth:64,noise:0,qmax:8,time:ms||900}).then(sc=>sc.length?sc[0].m:null)}
+function perftA(fen,d){const g=new Chess(fen);return engRun('perft',g,{d},()=>({n:perft(g,d)}),20000).then(r=>r?r.n:null)}
+/* worker si připravíme chvíli po startu, ať první tah bota nečeká na jeho načtení */
+setTimeout(()=>{try{engWorker()}catch(e){}},1500);
 
 const BOTS=[
   {id:0,name:'Jack',desc:'Veselý kamarád ze sousedství. Hraje pro radost, pořád se něčemu diví a občas něco přehlédne.',descEn:'A cheerful friend from next door. Plays for fun, is always surprised and sometimes misses things.',levels:[200,250,300,350,400,450,500,550,600,650],
@@ -3081,6 +3198,11 @@ const ACHS=[
  {id:'cust3000',ic:'☄️',n:'Posuvník na doraz',d:'Poraz bota s vlastním Elo nastaveného na 3000 nebo víc',en:'Slider to the max',dEn:'Beat a custom-Elo bot set to 3000 or more',f:s=>(s.st.cBest||0)>=3000},
  {id:'cust_all',ic:'🎛️',n:'Čtyři na míru',d:'Poraz Miu, Lea, Zoe i Noaha',en:'All four custom bots',dEn:'Beat Mia, Leo, Zoe and Noah',f:s=>[4,5,6,7].every(i=>((s.cBeat||{})[i]||0)>0)},
  {id:'dex1',ic:'🎬',n:'Hvězda dílu',d:'Poraz youtubera Dexe',en:'Star of the episode',dEn:'Beat Dex the YouTuber',f:s=>((s.cBeat||{})[8]||0)>0},
+ /* iterace 9a: šachové hodiny */
+ {id:'clk_bullet',ic:'⚡',n:'Bleskař',d:'Vyhraj partii na 1 minutu',en:'Bullet winner',dEn:'Win a 1-minute game',f:s=>(s.st.bulletWins||0)>=1},
+ {id:'clk_flag',ic:'⏱️',n:'Spadlý praporek',d:'Vyhraj na čas – botovi dojdou hodiny',en:'Flag fall',dEn:'Win on time – the bot runs out of clock',f:s=>(s.st.timeWins||0)>=1},
+ {id:'clk_clutch',ic:'😅',n:'O chlup',d:'Vyhraj partii na čas, když ti zbývá méně než 5 sekund',en:'By a whisker',dEn:'Win a timed game with under 5 seconds left',f:s=>(s.st.clutch||0)>=1},
+
  {id:'L_all',leg:1,ic:'🌟',n:'Sběratel všeho',d:'Získej všechny ostatní odznaky',en:'Completionist',dEn:'Earn every other badge',p:s=>[ACHS.filter(a=>a.id!=='L_all'&&s.ach[a.id]).length,ACHS.length-1],f:s=>ACHS.every(a=>a.id==='L_all'||s.ach[a.id])}
 ];
 function coursesDone(s){return COURSES.filter(c=>s.courses&&s.courses[c.id]&&s.courses[c.id].done).length}
@@ -3185,6 +3307,8 @@ const TITLES=[
  {id:'t_c3000',t:'Na maximum',en:'Maxed Out',cond:'x:cBest:3000'},
  {id:'t_dex',t:'Hvězda videa',en:'Content Crusher',cond:'a:dex1'},
  {id:'t_cwins',t:'Pán posuvníku',en:'Slider Master',cond:'x:cWins:10'},
+ {id:'t_bullet',t:'Bleskový hráč',en:'Bullet Master',cond:'a:clk_bullet'},
+ {id:'t_clutch',t:'Na poslední chvíli',en:'Clutch King',cond:'a:clk_clutch'},
  /* ---- Legendární tituly (leg:1 = zlatý vzhled) ---- */
  {id:'t_rook',leg:1,t:'He sacrifices THE ROOK!',en:'He sacrifices THE ROOK!',cond:'x:rookSacWins:25'},
  {id:'t_veteran',leg:1,t:'Šachový veterán',en:'Chess Veteran',cond:'s365'},
@@ -3995,7 +4119,14 @@ let idbSaveOk=false;
 function curTitle(){const t=TITLES.find(x=>x.id===S.title);return t&&unlocked(t)?t:null}
 function titleHTML(cls){const t=curTitle();return t?`<div class="ptitle ${t.leg?"leg":""} ${cls||""}">${esc(tN(t))}</div>`:""}
 let saveOk=STORE_OK;
-function save(){S._ts=Date.now();const txt=JSON.stringify(S);try{localStorage.setItem(KEY,txt);saveOk=true}catch(e){saveOk=false}if(IDB.db){IDB.put(txt);idbSaveOk=true}}
+/* iterace 9a: save() jen označí „je co uložit“ a zapíše nejdřív za 1,2 s (víc změn = jeden zápis); saveNow() zapíše hned
+   (schování stránky, konec partie/lekce). Zápis se přeskočí, když se od posledního nic nezměnilo. Dřív: JSON celého stavu +
+   localStorage + IndexedDB po každém klepnutí a klávese. */
+let _saveTm=0,_saveLast='';
+function saveNow(){clearTimeout(_saveTm);_saveTm=0;const ts=S._ts;let txt;delete S._ts;try{txt=JSON.stringify(S)}catch(e){S._ts=ts;return}
+  if(txt===_saveLast&&saveOk){S._ts=ts;return}_saveLast=txt;S._ts=Date.now();txt=txt.slice(0,-1)+(txt.length>2?',':'')+'"_ts":'+S._ts+'}';
+  try{localStorage.setItem(KEY,txt);saveOk=true}catch(e){saveOk=false}if(IDB.db){IDB.put(txt);idbSaveOk=true}}
+function save(){if(!_saveTm)_saveTm=setTimeout(saveNow,1200)}
 /* start: otevřít IndexedDB, porovnat s localStorage, požádat o trvalé úložiště */
 let IDB_LOADED=false;
 (async()=>{
@@ -4009,10 +4140,10 @@ let IDB_LOADED=false;
   }else if(S.onb)save();   // zrcadlit do IndexedDB
 })();
 /* uložit i při zavření / přepnutí aplikace (telefon apku často „zabije“ na pozadí) */
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')save()});
-window.addEventListener('pagehide',save);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')saveNow()});
+window.addEventListener('pagehide',saveNow);
 // pojistka: po každém doteku/kliknutí/klávese se stav uloží (save() se volá i hned po každé změně)
-{let _st=0;const later=()=>{clearTimeout(_st);_st=setTimeout(save,250)};['pointerup','keyup','change'].forEach(e=>document.addEventListener(e,later,true))}
+{['pointerup','change'].forEach(e=>document.addEventListener(e,save,{capture:true,passive:true}))}
 /* běží apka uvnitř claude.ai (artifact = iframe na doméně Claude)? tam nejde stahovat soubory → jen záloha textem */
 const IN_CLAUDE=(()=>{try{if(/claude\.ai$|claudeusercontent\.com$|anthropic\.com$/.test(location.hostname))return true;return window.self!==window.top}catch(e){return true}})();
 /* „rizikový“ režim: apka otevřená jako soubor (content:/file:) nebo bez funkčního úložiště → Chrome v telefonu může postup zapomenout.
@@ -4619,9 +4750,20 @@ function boardMini(bid,set,p3){
 const _rgb=h=>{const n=parseInt(h.slice(1),16);return[(n>>16)&255,(n>>8)&255,n&255]};
 const _mix=(a,b,t)=>{const x=_rgb(a),y=_rgb(b);return '#'+x.map((v,i)=>Math.round(v+(y[i]-v)*t).toString(16).padStart(2,'0')).join('')};
 function designPal(id,mode){const D=DESIGNS.find(x=>x.id===(id||S.design))||DESIGNS[0];return D[(mode||S.theme)==='light'?'l':'d']}
+/* iterace 9a – úsporný režim: S.perf true/false = volba hráče, jinak automaticky podle telefonu (≤ 4 jádra nebo ≤ 4 GB paměti) */
+const PERF_AUTO=(()=>{try{return (navigator.hardwareConcurrency||8)<=4||(navigator.deviceMemory||8)<=4}catch(e){return false}})();
+function perfOn(){return S.perf===true||S.perf===false?S.perf:PERF_AUTO}
+/* líné náhledy v dlouhých mřížkách: dlaždice mimo obrazovku dostane obsah, až když se k ní doroluje */
+const LZ={io:null,fn:new Map(),n:0};
+function lazyReset(){LZ.fn.clear();if(LZ.io)LZ.io.disconnect()}
+function lazyHTML(fn,eager){if(eager||!('IntersectionObserver' in window))return fn();const k='z'+(++LZ.n);LZ.fn.set(k,fn);return `<i class="lz" data-lz="${k}"></i>`}
+function lazyBind(root){const els=root.querySelectorAll('.lz');if(!els.length)return;
+  if(!LZ.io)LZ.io=new IntersectionObserver(es=>{for(const e of es){if(!e.isIntersecting)continue;const el=e.target,fn=LZ.fn.get(el.dataset.lz);LZ.io.unobserve(el);LZ.fn.delete(el.dataset.lz);if(fn&&el.isConnected)el.outerHTML=fn()}},{rootMargin:'160px 0px'});
+  els.forEach(el=>LZ.io.observe(el))}
 function applyTheme(){
+
   const light=S.theme==='light',P=designPal(),bs=document.body.style;
-  document.body.classList.toggle('light',light);
+  document.body.classList.toggle('light',light);document.body.classList.toggle('perf',perfOn());
   const B=BOARDS.find(x=>x.id===S.boardSet);const useB=B&&B.l;
   const v={bg:P.bg,bg2:P.bg2,card:P.card,card2:P.card2,line:P.line,text:P.text,muted:P.muted,acc:P.acc,acc2:P.acc2,accHi:P.accHi,accT:P.accT,
     hero1:P.hero1,hero2:P.hero2,sqL:useB?B.l:P.sqL,sqD:useB?B.d:P.sqD,fr1:useB?B.fr1:P.fr1,fr2:useB?B.fr2:P.fr2,
@@ -4710,8 +4852,24 @@ function drawBoard(el,ctl){
   if(end&&end.type==='mate'){const lo=g.turn,wi=lo==='w'?'b':'w';KB[g.k[lo]]='mate';KB[g.k[wi]]='win'}
   else if(end){KB[g.k.w]='draw';KB[g.k.b]='draw'}
   const tg={};ctl.targets.forEach(m=>tg[m.to]=m.cap?'cap':'dot');
-  for(let dr=0;dr<8;dr++)for(let dc=0;dc<8;dc++){
-    const r=flip?7-dr:dr,c=flip?7-dc:dc,sq=r*16+c,p=g.b[sq];
+  /* iterace 9a: 64 polí se postaví jen jednou; při dalším kreslení se přepíše jen to, co se změnilo (třída pole / figura).
+     Dřív se při každém klepnutí zahodilo a znovu vykreslilo všech 64 polí s texturami a 32 SVG figurek. */
+  const bs=S.boardSet||'theme',ps=S.pieceSet||'classic';let bd=el._bd;
+  if(!bd||bd.root.parentNode!==el||bd.flip!==flip||bd.ps!==ps){
+    for(let dr=0;dr<8;dr++)for(let dc=0;dc<8;dc++){
+      const r=flip?7-dr:dr,c=flip?7-dc:dc,sq=r*16+c;
+      h+=`<div class="sq ${(r+c)%2?'d':'l'}" data-sq="${sq}">`;
+      if(dc===0)h+=`<span class="coord r">${8-r}</span>`;
+      if(dr===7)h+=`<span class="coord f">${'abcdefgh'[c]}</span>`;
+      h+='</div>';
+    }
+    el.innerHTML=`<div class="board">${h}</div>`;
+    bd=el._bd={root:el.firstChild,flip,ps,sq:{},cl:{},pk:{},ar:''};
+    bd.root.querySelectorAll('.sq').forEach(d=>{bd.sq[d.dataset.sq]=d});
+  }
+  if(el.dataset.bs!==bs)el.dataset.bs=bs;
+  for(let r=0;r<8;r++)for(let c=0;c<8;c++){
+    const sq=r*16+c,p=g.b[sq];
     let cl='sq '+((r+c)%2?'d':'l');
     if(o.last&&(o.last.from===sq||o.last.to===sq))cl+=' last';
     if(ctl.sel===sq)cl+=' sel';
@@ -4719,11 +4877,13 @@ function drawBoard(el,ctl){
     if(o.wrong===sq)cl+=' wrong';
     if(sq===chk)cl+=' chk';if(KB[sq]==='mate')cl+=' mated';
     if(tg[sq])cl+=' '+tg[sq];
-    h+=`<div class="${cl}" data-sq="${sq}">`;
-    if(dc===0)h+=`<span class="coord r">${8-r}</span>`;
-    if(dr===7)h+=`<span class="coord f">${'abcdefgh'[c]}</span>`;
-    if(p)h+=pieceHTML(p);if(KB[sq])h+=KB_SVG[KB[sq]];
-    h+='</div>';
+    const d=bd.sq[sq],pk=(p||'')+(KB[sq]||'');
+    if(bd.cl[sq]!==cl){d.className=cl;bd.cl[sq]=cl}
+    if(bd.pk[sq]!==pk){
+      for(let x=d.lastChild;x;){const pv=x.previousSibling;if(!x.classList||!x.classList.contains('coord'))d.removeChild(x);x=pv}
+      if(p||KB[sq])d.insertAdjacentHTML('beforeend',(p?pieceHTML(p):'')+(KB[sq]?KB_SVG[KB[sq]]:''));
+      bd.pk[sq]=pk;
+    }
   }
   let ar='';
   if(o.arrows&&o.arrows.length){
@@ -4734,10 +4894,10 @@ function drawBoard(el,ctl){
       ar+=`<line x1="${x1}" y1="${y1}" x2="${ex}" y2="${ey}" stroke="#2fb36a" stroke-width=".17" stroke-linecap="round" opacity=".85" marker-end="url(#ah)"/>`}
     ar+='</svg>';
   }
-  el.dataset.bs=S.boardSet||'theme';
-  el.innerHTML=`<div class="board">${h}</div>${ar}`;
+  if(ar!==bd.ar){const oa=el.querySelector('.arrowlayer');if(oa)oa.remove();if(ar)el.insertAdjacentHTML('beforeend',ar);bd.ar=ar}
   animLast(el,o);
 }
+
 /* animace posledního tahu (FLIP): figura „dojede“ ze starého pole na nové; každý tah jen jednou (klíč = tah + délka historie) */
 const REDUCED=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 let _animKey=null;
@@ -4897,6 +5057,7 @@ function renderOnb(){
 const AV_SL=[['bh','Výška','Height'],['bw','Šířka','Build'],['bs','Ramena','Shoulders'],['bc','Hrudník','Chest'],['bp','Boky','Hips']];
 function skinRow(){return `<div class="swrow">${SKIN_ORDER.map(i=>`<button class="sw big ${(S.look.skin||0)===i?'on':''}" data-skin="${i}" style="background:${SKINS[i]}" aria-label="${tr('Pleť','Skin')} ${i+1}"></button>`).join('')}</div>`}
 function bodyEditor(el,onChange){
+  {const oc=onChange;let rq=0;onChange=()=>{if(rq)return;rq=requestAnimationFrame(()=>{rq=0;oc()})}}   // posuvník: náhled nejvýš 1× za snímek
   const tabs=[['body','🧍',tr('Tělo','Body')],['face','🙂',tr('Obličej','Face')],['hair','💇',tr('Vlasy','Hair')],['beard','🧔',tr('Vousy','Beard')]];
   const mini=(o)=>avatarSVG(Object.assign({g:S.look.g,skin:S.look.skin,hair:S.look.hair,hairC:S.look.hairC,hairC2:S.look.hairC2,eyeC:S.look.eyeC,face:S.look.face,expr:S.look.expr,beard:S.look.beard,eyes:S.look.eyes,bg:'bg_default'},o),HAIR_VB);
   const lab=(t,m)=>`<div class="small muted" style="margin:${m||12}px 0 6px">${t}</div>`;
@@ -5147,7 +5308,9 @@ function renderCourse(c){
   app.innerHTML=h;
   $('#cBack').onclick=()=>{U.course=null;render();window.scrollTo(0,0)};
   app.querySelectorAll('[data-lesson]').forEach(b=>b.onclick=()=>startLesson(b.dataset.lesson));
-  if($('#cFinal'))$('#cFinal').onclick=()=>startCourseGame(c.id);
+  if($('#cFinal')){$('#cFinal').onclick=()=>startCourseGame(c.id);
+    $('#cFinal').insertAdjacentHTML('beforebegin',`<div class="small muted" style="margin:12px 0 6px">⏱ ${tr('ČAS NA PARTII','TIME CONTROL')}</div><div id="tcCard">${tcPickHTML()}</div>`);
+    const tcB=()=>{const x=$('#tcCard');x.innerHTML=tcPickHTML();bindTcPick(x,tcB)};bindTcPick($('#tcCard'),tcB)}
 }
 function renderLearn(){
   const crs=U.course&&courseById(U.course);if(crs)return renderCourse(crs);
@@ -5242,7 +5405,7 @@ function autoPlay(){
 }
 function lsHint(){
   const st=LS.st;
-  if(st.t==='play'){LS.busy=true;renderLesson();setTimeout(()=>{const m=bestMove(LS.g,700);LS.busy=false;LS.hint=m?[m.from,m.to]:null;renderLesson()},30);return}
+  if(st.t==='play'){const L0=LS,n0=LS.g.hist.length;LS.busy=true;renderLesson();bestMoveA(LS.g,700).then(m=>{if(LS!==L0||LS.g.hist.length!==n0)return;LS.busy=false;LS.hint=m?[m.from,m.to]:null;renderLesson()});return}
   const m=LS.g.findSan(LS.moves[LS.p].san);if(m)LS.hint=[m.from,m.to];renderLesson();
 }
 function lsMove(m){
@@ -5299,10 +5462,11 @@ function playStepMove(m){
   if(r){endPlayStep(r);return}
   if(LS.userMoves>=st.limit){LS.msg=tr(`⏰ Došel limit ${st.limit} tahů. Zkus to znovu – zmenšuj krabici!`,`⏰ You used up all ${st.limit} moves. Try again – shrink the box!`);LS.mt='bad';LS.busy=true;renderLesson();return}
   LS.busy=true;LS.msg='…';LS.mt='';renderLesson();
-  setTimeout(()=>{if(!LS)return;const bm=bestMove(g,500);g.make(bm);sfxMove(g,bm);LS.last=bm;LS.busy=false;
+  const L0=LS,n0=g.hist.length;
+  setTimeout(()=>bestMoveA(g,500).then(bm=>{if(LS!==L0||g.hist.length!==n0)return;if(!bm)bm=bestMove(g,300);if(!bm)return;g.make(bm);sfxMove(g,bm);LS.last=bm;LS.busy=false;
     const r2=checkEnd(g);if(r2){endPlayStep(r2);return}
     if(st.goal==='promote'&&!g.material()[LS.side].includes('p')){LS.msg=tr('😬 Přišel jsi o pěšce. Zkus to znovu.','😬 You lost the pawn. Try again.');LS.mt='bad';LS.busy=true;renderLesson();return}
-    LS.msg=`${tr('Tah','Move')} ${LS.userMoves}/${st.limit}`;LS.mt='';renderLesson()},250);
+    LS.msg=`${tr('Tah','Move')} ${LS.userMoves}/${st.limit}`;LS.mt='';renderLesson()}),200);
 }
 function endPlayStep(r){sfxEnd(r.type==='mate'&&r.winner===LS.side?'win':'lose');
   if(r.type==='mate'&&r.winner===LS.side){LS.ok=true;LS.msg=tr(`🎉 Mat za ${LS.userMoves} ${pl(LS.userMoves,'tah','tahy','tahů')}! Paráda.`,`🎉 Checkmate in ${LS.userMoves} ${LS.userMoves===1?'move':'moves'}! Great job.`);LS.mt='good'}
@@ -5338,10 +5502,12 @@ function renderPlay(){
   h+=`<div class="small muted" style="margin:0 2px 4px">${tr('Tvoje Elo','Your Elo')}: <b style="color:var(--text)">${S.elo}</b> · ${tr('Vyber soupeře a úroveň, nebo si dole nastav vlastní Elo.','Pick an opponent and a level, or set your own Elo below.')}</div>`;
   const colChips=`<div class="small muted" style="margin:12px 0 6px">${tr('HRAJEŠ ZA','YOU PLAY AS')}</div>
        <div class="chips">${[['w',tr('⚪ Bílé','⚪ White')],['r',tr('🎲 Náhodně','🎲 Random')],['b',tr('⚫ Černé','⚫ Black')]].map(([k,n])=>`<button class="chip ${S.play.color===k?'on':''}" data-col="${k}">${n}</button>`).join('')}</div>`;
+  h+=`<div class="sechead">⏱ ${tr('ČAS NA PARTII','TIME CONTROL')}</div><div class="card" id="tcCard">${tcPickHTML()}</div>`;
   h+=`<div class="sechead">${pc('n')} ${tr('BOTI S ÚROVNĚMI','BOTS WITH LEVELS')}</div>`;
-  BOTS.filter(b=>!b.custom).forEach(b=>{
+  lazyReset();
+  BOTS.filter(b=>!b.custom).forEach((b,bi)=>{
     const open=U.openBot===b.id,beat=S.beat[b.id]||0;
-    h+=`<div class="card"><div class="botcard" data-ob="${b.id}" style="cursor:pointer"><div class="av bring" style="--bc:${b.col}">${avatarSVG(b.look,BOT_VB,{full:1})}</div><div style="flex:1"><h3 style="margin:0">${b.name}</h3><div class="small muted">${b.levels[0]}–${b.levels[9]} Elo</div><div class="small" style="margin-top:4px">${bD(b)}</div><div class="small muted" style="margin-top:4px">${tr('Poraženo','Beaten')}: ${beat}/10 ${tr('úrovní','levels')}</div></div><div style="flex:none;font-size:20px">${open?'▾':'▸'}</div></div>`;
+    h+=`<div class="card"><div class="botcard" data-ob="${b.id}" style="cursor:pointer"><div class="av bring" style="--bc:${b.col}">${lazyHTML(()=>avatarSVG(b.look,BOT_VB,{full:1}),bi<2)}</div><div style="flex:1"><h3 style="margin:0">${b.name}</h3><div class="small muted">${b.levels[0]}–${b.levels[9]} Elo</div><div class="small" style="margin-top:4px">${bD(b)}</div><div class="small muted" style="margin-top:4px">${tr('Poraženo','Beaten')}: ${beat}/10 ${tr('úrovní','levels')}</div></div><div style="flex:none;font-size:20px">${open?'▾':'▸'}</div></div>`;
     if(open){
       h+=`<div class="lvls">${b.levels.map((e,i)=>`<button class="lvl ${S.play.bot===b.id&&S.play.lvl===i?'on':''} ${beat>i?'won':''}" data-lv="${i}">${i+1}<small>${e}</small></button>`).join('')}</div>
        ${colChips}
@@ -5353,7 +5519,7 @@ function renderPlay(){
   /* iterace 8c: boti s vlastním Elo – sílu si nastavíš před každou partií (100–3500 po 10) */
   {const CB=BOTS.filter(b=>b.custom);let sel=CB.find(b=>b.id===S.cElo.sel)||CB[0];const e=cElo(sel.id),best=S.cBeat[sel.id]||0;
    h+=`<div class="sechead">🎚️ ${tr('VLASTNÍ ELO','CUSTOM ELO')}</div><div class="card"><div class="small muted" style="margin:0 2px 6px">${tr(`Tihle hrají tak silně, jak si nastavíš – od ${BOT_ELO_MIN} do ${BOT_ELO_MAX} Elo, po 10.`,`These bots play as strong as you set them – from ${BOT_ELO_MIN} to ${BOT_ELO_MAX} Elo, in steps of 10.`)}</div>
-    <div class="cbots">${CB.map(b=>`<button class="cbot ${b.id===sel.id?'on':''}" data-cb="${b.id}" style="--bc:${b.col}"><div class="av bring">${avatarSVG(b.look,FACE_VB)}</div>${b.name}<small>${cElo(b.id)} Elo</small></button>`).join('')}</div>
+    <div class="cbots">${CB.map(b=>`<button class="cbot ${b.id===sel.id?'on':''}" data-cb="${b.id}" style="--bc:${b.col}"><div class="av bring">${lazyHTML(()=>avatarSVG(b.look,FACE_VB))}</div>${b.name}<small>${cElo(b.id)} Elo</small></button>`).join('')}</div>
     <div class="small" style="margin-top:12px">${bD(sel)}</div>
     <div class="small muted" style="margin-top:4px">${best?tr(`Nejvyšší poražené Elo: <b style="color:var(--good)">${best}</b>`,`Highest Elo beaten: <b style="color:var(--good)">${best}</b>`):tr('Zatím neporažen' + (sel.look.g==='f'?'a':'') + '.','Not beaten yet.')}</div>
     <div class="cset"><div class="small muted">${tr('SÍLA SOUPEŘE (ELO)','OPPONENT STRENGTH (ELO)')}</div>
@@ -5366,8 +5532,9 @@ function renderPlay(){
     <button class="btn" style="margin-top:10px" id="startC"></button></div>`;
    U._cSel=sel.id}
   h+=gameLogCard();
-  app.innerHTML=h;
+  app.innerHTML=h;lazyBind(app);
   app.querySelectorAll('[data-glog]').forEach(e=>e.onclick=()=>openReview(S.gameLog[+e.dataset.glog]));
+  {const tcB=()=>{const c=$('#tcCard');c.innerHTML=tcPickHTML();bindTcPick(c,tcB)};bindTcPick($('#tcCard'),tcB)}
   app.querySelectorAll('[data-ob]').forEach(e=>e.onclick=()=>{const id=+e.dataset.ob;U.openBot=U.openBot===id?null:id;if(S.play.bot!==id){S.play.bot=id;S.play.lvl=0}renderPlay()});
   app.querySelectorAll('[data-lv]').forEach(e=>e.onclick=()=>{S.play.lvl=+e.dataset.lv;save();renderPlay()});
   app.querySelectorAll('[data-col]').forEach(e=>e.onclick=()=>{S.play.color=e.dataset.col;save();renderPlay()});
@@ -5396,34 +5563,116 @@ function startGame(bot,lvl,color,elo){
   else{S.play.bot=bot;S.play.lvl=lvl;S.play.color=color;save();elo=BOTS[bot].levels[lvl]}
   const me=color==='r'?(Math.random()<.5?'w':'b'):color;
   G={g:new Chess(),bot,lvl,elo,me,sans:[],keys:[],over:false,last:null,thinking:false,hint:null,undos:0};
-  G.keys.push(G.g.key());
+  G.keys.push(G.g.key());engCancel();clkInit();
   U.screen='game';render();window.scrollTo(0,0);G.chatFlags=0;setTimeout(()=>botSay('start',true),350);
   if(me==='b')setTimeout(botTurn,600);
 }
+/* iterace 9a: obrazovka partie se postaví jednou (kostra) a pak se přepisují jen malé kousky (stav, bublina, seznam tahů, hodiny);
+   šachovnice zůstává v DOM a drawBoard mění jen pole, která se změnila. Dřív každý tah = celá obrazovka znovu (2 postavičky + 64 polí). */
 function renderGame(){
   const b=BOTS[G.bot];
-  let h=`<div class="top"><button class="iconbtn" id="xg">✕</button><div class="row botrow" style="flex:1;margin-left:10px;gap:10px"><div class="avatarbox bring" style="flex:none;--bc:${b.col}">${avatarSVG(b.look,FACE_VB)}</div><div><b>${b.name}</b> <span class="small muted">· ${b.custom?tr('vlastní Elo','custom Elo'):tr('úroveň','level')+' '+(G.lvl+1)} · ${G.elo} Elo</span><div class="small" style="color:var(--acc);min-height:18px">${G.thinking?tr('přemýšlí…','thinking…'):''}</div></div>${bubbleHTML()}</div></div>`;
-  if(G.course)h+=gambitBanner();
-  h+=`<div class="boardwrap" id="bw"></div>`;
-  h+=`<div class="row" style="gap:10px;margin-top:4px"><div class="avatarbox" style="flex:none;width:44px;height:54px;border-radius:10px">${avatarSVG(S.look,FACE_VB)}</div><div><b>${esc(S.name)}</b> <span class="small muted">· ${G.me==='w'?tr('bílé','white'):tr('černé','black')} · ${S.elo} Elo</span>${titleHTML()}<div class="small" id="gstat" style="min-height:18px;color:var(--muted)">${G.status||(G.g.turn===G.me?tr('Jsi na tahu','Your move'):'')}</div></div></div>`;
-  h+=`<div class="movelist" id="ml">${G.sans.map((s,i)=>(i%2===0?`<b>${i/2+1}.</b> `:'')+s).join(' ')}</div>`;
-  h+=`<div class="row"><button class="btn sec sm" id="hintG">💡 ${tr('Nápověda','Hint')}</button><button class="btn sec sm" id="undoG">↶ ${tr('Zpět','Undo')}</button><button class="btn sec sm" id="resG">🏳️ ${tr('Vzdát','Resign')}</button></div>`;
-  app.innerHTML=h;
-  G.ctl=boardCtl($("#bw"),{g:G.g,flip:G.me==="b",last:G.last,hint:G.hint,wrong:G.wrong,drawn:G.over&&G.res==="draw",mySide:()=>(!G.over&&!G.thinking)?G.me:null,onMove:userGameMove});
-  slowWatch();const ml=$('#ml');ml.scrollTop=ml.scrollHeight;
-  $('#xg').onclick=()=>{if(G.over||G.sans.length<2){G=null;U.screen=null;render();return}
+  if(app._g!==G||!$('#bw')||!$('#gstat')){
+    const clk=G.clk,cb=sd=>clk?`<div class="clk" id="${sd}">${clkFmt(clk.m*60000)}</div>`:'';
+    let h=`<div class="top"><button class="iconbtn" id="xg">✕</button><div class="row botrow ${clk?'hc':''}" style="flex:1;margin-left:10px;gap:10px"><div class="avatarbox bring" style="flex:none;--bc:${b.col}">${avatarSVG(b.look,FACE_VB)}</div><div style="flex:1;min-width:0"><b>${b.name}</b> <span class="small muted">· ${b.custom?tr('vlastní Elo','custom Elo'):tr('úroveň','level')+' '+(G.lvl+1)} · ${G.elo} Elo</span><div class="small" id="gThink" style="color:var(--acc);min-height:18px"></div></div>${cb('clkB')}${bubbleHTML()}</div></div>`;
+    h+=`<div id="gBan"></div>`;
+    h+=`<div class="boardwrap" id="bw"></div>`;
+    h+=`<div class="row gme" style="gap:10px;margin-top:4px"><div class="avatarbox" style="flex:none;width:44px;height:54px;border-radius:10px">${avatarSVG(S.look,FACE_VB)}</div><div style="flex:1;min-width:0"><b>${esc(S.name)}</b> <span class="small muted">· ${G.me==='w'?tr('bílé','white'):tr('černé','black')} · ${S.elo} Elo</span>${titleHTML()}<div class="small" id="gstat" style="min-height:18px;color:var(--muted)"></div></div>${cb('clkP')}</div>`;
+    h+=`<div class="movelist" id="ml"></div>`;
+    h+=`<div class="row"><button class="btn sec sm ${clk?'off':''}" id="hintG">💡 ${tr('Nápověda','Hint')}</button><button class="btn sec sm ${clk?'off':''}" id="undoG">↶ ${tr('Zpět','Undo')}</button><button class="btn sec sm" id="resG">🏳️ ${tr('Vzdát','Resign')}</button></div>`;
+    if(clk)h+=`<div class="small muted center" style="margin-top:8px">⏱ ${tcLabel(clk)} · ${tr('v partii na čas nejde nápověda ani vracení tahů','no hints or undo in timed games')}</div>`;
+    app.innerHTML=h;app._g=G;app._ck=G.chat?G.chat.at:0;app._mlN=-1;
+    G.ctl=boardCtl($("#bw"),{g:G.g,flip:G.me==="b",last:G.last,hint:G.hint,wrong:G.wrong,drawn:G.over&&G.res==="draw",mySide:()=>(G&&!G.over&&!G.thinking)?G.me:null,onMove:userGameMove});
+    bindGame();
+  }else{
+    const o=G.ctl.o;o.last=G.last;o.hint=G.hint;o.wrong=G.wrong;o.drawn=G.over&&G.res==="draw";G.ctl.clear();G.ctl.draw();
+    const ck=G.chat?G.chat.at:0;if(ck!==app._ck){app._ck=ck;const bb=$('#botBubble');if(bb)bb.outerHTML=bubbleHTML()}
+  }
+  const set=(id,v)=>{const e=$(id);if(e&&e._h!==v){e._h=v;e.innerHTML=v}};
+  set('#gThink',G.thinking?tr('přemýšlí…','thinking…'):'');
+  set('#gstat',G.status||(G.g.turn===G.me&&!G.over?tr('Jsi na tahu','Your move'):''));
+  if(G.course)set('#gBan',gambitBanner());
+  if(app._mlN!==G.sans.length){app._mlN=G.sans.length;const ml=$('#ml');ml.innerHTML=G.sans.map((s,i)=>(i%2===0?`<b>${i/2+1}.</b> `:'')+s).join(' ');ml.scrollTop=ml.scrollHeight}
+  clkPaint();slowWatch();
+}
+function bindGame(){
+  $('#xg').onclick=()=>{if(G.over||G.sans.length<2){engCancel();clkStop();G=null;U.screen=null;render();return}
     const o=modal(`<h2>${tr('Odejít z partie?','Leave the game?')}</h2><p class="muted">${tr('Partie se bude počítat jako prohra.','The game will count as a loss.')}</p><div class="row"><button class="btn sec" id="n">${tr('Hrát dál','Keep playing')}</button><button class="btn" id="y">${tr('Odejít','Leave')}</button></div>`);
-    o.querySelector('#n').onclick=()=>o.remove();o.querySelector('#y').onclick=()=>{o.remove();endGame('loss',tr('Vzdal jsi partii.','You resigned.'),true)}};
-  $('#hintG').onclick=()=>{if(G.over||G.thinking||G.g.turn!==G.me)return;
+    o.querySelector('#n').onclick=()=>o.remove();o.querySelector('#y').onclick=()=>{o.remove();if(G&&!G.over)endGame('loss',tr('Vzdal jsi partii.','You resigned.'),true)}};
+  const noClk=()=>{if(!G.clk)return false;toast('⏱ '+tr('V partii na čas nejde nápověda ani vracení tahů.','No hints or undo in timed games.'));return true};
+  $('#hintG').onclick=()=>{if(G.over||noClk()||G.thinking||G.g.turn!==G.me)return;
     if(inGambit()){const exp=G.course.moves[G.sans.length],e=G.g.findSan(exp);G.hint=e?[e.from,e.to]:null;G.status=tr(`💡 Tah gambitu: <b>${esc(exp)}</b>`,`💡 Gambit move: <b>${esc(exp)}</b>`);renderGame();return}
-    G.thinking=true;G.status=tr('Hledám nejlepší tah…','Looking for the best move…');renderGame();
-    setTimeout(()=>{const m=bestMove(G.g,800);G.thinking=false;G.hint=m?[m.from,m.to]:null;G.status=tr('Zeleně je dobrý tah.','A good move is shown in green.');renderGame()},30)};
-  $('#undoG').onclick=()=>{if(G.over||G.thinking)return;let n=G.g.turn===G.me?2:1;if(G.sans.length<n)return;
+    const g0=G,ply=G.sans.length;G.thinking=true;G.status=tr('Hledám nejlepší tah…','Looking for the best move…');renderGame();
+    bestMoveA(G.g,800).then(m=>{if(G!==g0||G.over||G.sans.length!==ply)return;G.thinking=false;G.hint=m?[m.from,m.to]:null;G.status=tr('Zeleně je dobrý tah.','A good move is shown in green.');renderGame()})};
+  $('#undoG').onclick=()=>{if(G.over||noClk()||G.thinking)return;let n=G.g.turn===G.me?2:1;if(G.sans.length<n)return;
     for(let i=0;i<n;i++){G.g.undo();G.sans.pop();G.keys.pop()}G.undos++;G.bPrev=null;if(G.chatPly>G.sans.length)G.chatPly=G.sans.length;G.hint=null;G.last=G.g.hist.length?G.g.hist[G.g.hist.length-1].m:null;skipAnim(G.g,G.last);G.status=tr('Tah vrácen.','Move undone.');renderGame()};
   $('#resG').onclick=()=>{if(G.over)return;const o=modal(`<h2>${tr('Vzdát partii?','Resign the game?')}</h2><div class="row"><button class="btn sec" id="n">${tr('Ne','No')}</button><button class="btn" id="y">${tr('Vzdát','Resign')}</button></div>`);
-    o.querySelector('#n').onclick=()=>o.remove();o.querySelector('#y').onclick=()=>{o.remove();endGame('loss',tr('Vzdal jsi partii.','You resigned.'))}};
+    o.querySelector('#n').onclick=()=>o.remove();o.querySelector('#y').onclick=()=>{o.remove();if(G&&!G.over)endGame('loss',tr('Vzdal jsi partii.','You resigned.'))}};
 }
-function playGameMove(m){const san=G.g.san(m);trackMove(G.g,m);G.g.make(m);sfxMove(G.g,m);G.minMat=Math.min(G.minMat||0,matDiff(G.g,G.me));G.sans.push(san);G.keys.push(G.g.key());G.last=m;G.hint=null;
+/* =========================================================
+   ŠACHOVÉ HODINY (iterace 9a)
+   S.tc = {on, m, i, cu, cm, ci}: on = hraje se na čas, m minuty, i přídavek v s, cu = vybráno „Vlastní“ (cm/ci).
+   G.clk = {m,i,w,b (ms), run ('w'|'b'|null), t0}; čas se počítá z Date.now(), takže ho nerozhodí uspané/zpomalené časovače.
+   ========================================================= */
+const TC_PRESETS=[[1,0],[3,0],[3,2],[5,0],[5,3],[10,0],[15,10],[30,0]];
+function tcNorm(){let t=S.tc;if(!t||typeof t!=='object')t=S.tc={on:0,m:5,i:0,cu:0,cm:10,ci:5};
+  const cl=(v,a,b,d)=>{v=Math.round(+v);return isFinite(v)?Math.max(a,Math.min(b,v)):d};
+  t.m=cl(t.m,1,180,5);t.i=cl(t.i,0,60,0);t.cm=cl(t.cm,1,180,10);t.ci=cl(t.ci,0,60,5);t.on=t.on?1:0;t.cu=t.cu?1:0;return t}
+function tcCur(){const t=tcNorm();return t.on?(t.cu?{m:t.cm,i:t.ci}:{m:t.m,i:t.i}):null}
+function tcLabel(tc){if(Array.isArray(tc))tc={m:tc[0],i:tc[1]};return tc&&tc.m?(tc.i?tc.m+'|'+tc.i:tc.m+' min'):tr('bez hodin','no clock')}
+function tcNote(tc){return tc?tr(`⏱ Každý má <b>${tc.m} min</b>${tc.i?` + <b>${tc.i} s</b> za každý tah`:''}. Hodiny se rozběhnou po prvním tahu bílého. Komu dojde čas, prohrál. Nápověda a vracení tahů jsou v partii na čas vypnuté.`,
+  `⏱ Each side gets <b>${tc.m} min</b>${tc.i?` + <b>${tc.i} s</b> per move`:''}. The clock starts after White's first move. If your time runs out, you lose. Hints and undo are off in timed games.`)
+  :tr('Bez časového limitu – s nápovědou a vracením tahů, jako dřív.','No time limit – with hints and undo, as before.')}
+function tcPickHTML(){
+  const t=tcNorm(),cur=!t.on?'0':t.cu?'c':t.m+'|'+t.i,tc=tcCur();
+  return `<div class="tcpick"><div class="chips">${`<button class="chip ${cur==='0'?'on':''}" data-tc="0">∞ ${tr('Bez hodin','No clock')}</button>`+TC_PRESETS.map(([m,i])=>`<button class="chip ${cur===m+'|'+i?'on':''}" data-tc="${m}|${i}">${i?m+'|'+i:m+' min'}</button>`).join('')+`<button class="chip ${cur==='c'?'on':''}" data-tc="c">✏️ ${tr('Vlastní','Custom')}</button>`}</div>
+    ${cur==='c'?`<div class="tccust"><label>${tr('Minuty (1–180)','Minutes (1–180)')}<input type="number" id="tcM" inputmode="numeric" min="1" max="180" step="1" value="${t.cm}"></label><label>${tr('Přídavek za tah v s (0–60)','Increment per move in s (0–60)')}<input type="number" id="tcI" inputmode="numeric" min="0" max="60" step="1" value="${t.ci}"></label></div>`:''}
+    <div class="small muted" id="tcNote" style="margin-top:8px">${tcNote(tc)}</div></div>`;
+}
+function bindTcPick(root,rerender){
+  root.querySelectorAll('[data-tc]').forEach(b=>b.onclick=()=>{const v=b.dataset.tc,t=tcNorm();
+    if(v==='0')t.on=0;else if(v==='c'){t.on=1;t.cu=1}else{const [m,i]=v.split('|');t.on=1;t.cu=0;t.m=+m;t.i=+i}
+    save();rerender()});
+  const M=root.querySelector('#tcM'),I=root.querySelector('#tcI');
+  const upd=()=>{const t=S.tc;if(M.value!=='')t.cm=M.value;if(I.value!=='')t.ci=I.value;tcNorm();const n=root.querySelector('#tcNote');if(n)n.innerHTML=tcNote(tcCur())};
+  if(M&&I){M.oninput=I.oninput=upd;M.onchange=I.onchange=()=>{upd();M.value=S.tc.cm;I.value=S.tc.ci;save()}}
+}
+function clkFmt(ms){ms=Math.max(0,ms);
+  if(ms<10000){const t=Math.floor(ms/100);return '0:0'+Math.floor(t/10)+'.'+(t%10)}
+  const s=Math.ceil(ms/1000),h=Math.floor(s/3600),m=Math.floor(s/60)%60,p=n=>String(n).padStart(2,'0');
+  return h?h+':'+p(m)+':'+p(s%60):m+':'+p(s%60)}
+function clkInit(){const tc=tcCur();G.clk=tc?{m:tc.m,i:tc.i,w:tc.m*60000,b:tc.m*60000,run:null,t0:0}:null}
+function clkLeft(sd){const c=G.clk;return c.run===sd?c[sd]-(Date.now()-c.t0):c[sd]}
+/* sd právě zahrál tah: odečte se mu uplynulý čas, přičte přídavek a rozběhnou se hodiny soupeře */
+function clkPress(sd){const c=G&&G.clk;if(!c||G.over)return;const now=Date.now();
+  if(c.run===sd)c[sd]=Math.max(0,c[sd]-(now-c.t0))+c.i*1000;
+  c.run=sd==='w'?'b':'w';c.t0=now;c.tick=0;clkStart();clkPaint()}
+function clkFreeze(){const c=G&&G.clk;if(c&&c.run){c[c.run]=Math.max(0,clkLeft(c.run));c.run=null}}
+function clkPaint(){const c=G&&G.clk;if(!c)return;
+  for(const sd of ['w','b']){const el=document.getElementById(sd===G.me?'clkP':'clkB');if(!el)continue;
+    const v=clkLeft(sd),t=clkFmt(v);if(el.textContent!==t)el.textContent=t;
+    const cls='clk'+(c.run===sd&&!G.over?' on':'')+(v<10000?' low':'')+(v<=0?' out':'');if(el.className!==cls)el.className=cls}}
+let _clkTm=0;
+function clkStart(){if(!_clkTm)_clkTm=setInterval(clkTick,100)}
+function clkStop(){clearInterval(_clkTm);_clkTm=0}
+function clkTick(){
+  if(!G||!G.clk||G.over||U.screen!=='game'){clkStop();return}
+  const c=G.clk;if(!c.run){clkPaint();return}
+  const v=clkLeft(c.run);
+  if(v<=0){clkFlag(c.run);return}
+  if(c.run===G.me&&v<10000&&document.visibilityState==='visible'){const s=Math.ceil(v/1000);if(s!==c.tick){c.tick=s;sfxNote({f:s<=3?1500:1150,d:.045,v:.05,perc:1,a:.002})}}
+  clkPaint();
+}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&_clkTm)clkTick()});
+const lacksMate=(g,sd)=>{const m=g.material()[sd];return m.length===0||(m.length===1&&(m[0]==='n'||m[0]==='b'))};
+/* sd došel čas: prohra na čas; když soupeř nemá čím dát mat (jen král / král + lehká figura), je to remíza */
+function clkFlag(sd){
+  const c=G.clk;c[sd]=0;c.run=null;clkStop();engCancel();G.flag=sd;const opp=sd==='w'?'b':'w',mine=sd===G.me;
+  document.querySelectorAll('.overlay').forEach(o=>o.remove());clkPaint();
+  if(lacksMate(G.g,opp))endGame('draw',mine?tr('Došel ti čas, ale bot už nemá čím dát mat – remíza. ⏱','Your time ran out, but the bot cannot checkmate – draw. ⏱'):tr('Botovi došel čas, ale ty už nemáš čím dát mat – remíza. ⏱','The bot ran out of time, but you cannot checkmate – draw. ⏱'));
+  else if(mine)endGame('loss',tr('Prohra na čas – došel ti čas. ⏱','Lost on time – your clock ran out. ⏱'));
+  else endGame('win',tr('Výhra na čas – botovi došel čas! ⏱','Won on time – the bot ran out of time! ⏱'));
+}
+function playGameMove(m){const san=G.g.san(m);trackMove(G.g,m);G.g.make(m);sfxMove(G.g,m);if(G.clk)clkPress(G.g.turn==='w'?'b':'w');G.minMat=Math.min(G.minMat||0,matDiff(G.g,G.me));G.sans.push(san);G.keys.push(G.g.key());G.last=m;G.hint=null;
   if(G.course&&!G.course.ok&&G.sans.length>=G.course.moves.length){G.course.ok=true;G.course.msg=1}}
 /* finále složky: partie s botem, kde nejdřív musíš zahrát tahy gambitu (G.course) */
 const sanCl=s=>s.replace(/[+#!?]/g,'');
@@ -5432,7 +5681,7 @@ function startCourseGame(cid){
   const c=courseById(cid);if(!c)return;const cb=courseBot();
   G={g:new Chess(),bot:cb.b,lvl:cb.l,elo:BOTS[cb.b].levels[cb.l],me:c.final.side,sans:[],keys:[],over:false,last:null,thinking:false,hint:null,undos:0,
     course:{id:c.id,moves:parseLine(c.final.moves).map(x=>x.san),ok:false,wrongs:0}};
-  G.keys.push(G.g.key());
+  G.keys.push(G.g.key());engCancel();clkInit();
   U.screen='game';U.course=c.id;render();window.scrollTo(0,0);G.chatFlags=0;setTimeout(()=>botSay('start',true),350);
   if(G.me==='b')setTimeout(botTurn,700);
 }
@@ -5454,6 +5703,8 @@ function gameEndCheck(){
   return true;
 }
 function userGameMove(m){
+  if(!G||G.over||!m)return;
+  if(G.clk&&G.clk.run===G.me&&clkLeft(G.me)<=0){clkFlag(G.me);return}
   if(inGambit()){const exp=G.course.moves[G.sans.length];
     if(sanCl(G.g.san(m))!==sanCl(exp)){  // špatný tah = nezahraje se
       G.course.wrongs++;vib();G.wrong=m.to;
@@ -5466,18 +5717,25 @@ function userGameMove(m){
   playGameMove(m);G.status='';
   if(G.course&&G.course.msg){G.course.msg=0;G.status=tr('✅ Gambit zahrán! Teď hraj sám.','✅ Gambit played! Now you are on your own.')}
   if(gameEndCheck())return;
-  G.thinking=true;renderGame();setTimeout(botTurn,250);
+  G.thinking=true;renderGame();setTimeout(botTurn,G.clk?60:250);
 }
 function botTurn(){
   if(!G||G.over)return;G.thinking=true;renderGame();
+  const g0=G,ply=G.sans.length;
   const gam=inGambit(),hist=G.g.hist,pm=hist.length?hist[hist.length-1].m:null,wasChk=G.g.inCheck();
   // dlouhé přemýšlení (silní boti): bublina ještě před výpočtem, ať se stihne vykreslit
   const longT=!gam&&botCfg(G.elo).time>=1.5&&Math.random()<.3&&botSay('think');
-  setTimeout(()=>{if(!G||G.over)return;const t0=Date.now();const gm=gam&&G.g.findSan(G.course.moves[G.sans.length]);const m=gm||botMove(G.g,G.elo);
-    const ev=gm?null:(BOT_LAST?BOT_LAST.best:null),prev=G.bPrev;G.bPrev=gm||!BOT_LAST?null:Math.max(-2000,Math.min(2000,BOT_LAST.pick));
-    const wait=Math.max(0,450-(Date.now()-t0));
-    setTimeout(()=>{if(!G||G.over)return;G.thinking=false;if(m)playGameMove(m);G.status='';if(G.course&&G.course.msg){G.course.msg=0;G.status=tr('✅ Gambit zahrán! Teď hraj sám.','✅ Gambit played! Now you are on your own.')}
-      G.wasChecked=wasChk;if(!gameEndCheck()){if(!longT)botChatAfter(pm,m,ev,prev);renderGame()}},wait)},longT?120:40);
+  /* partie na čas: bot přemýšlí ze svého času – nejvýš tolik co bez hodin, ale ne víc než zbytek/30 + většina přídavku (v bleskovkách hraje rychle) */
+  let opt=null,pad=450;
+  if(G.clk){const rem=Math.max(0,clkLeft(G.g.turn));opt={time:Math.round(Math.max(40,Math.min(botCfg(G.elo).time,rem/30+G.clk.i*800,rem*.5)))};pad=Math.min(450,rem/100)}
+  setTimeout(()=>{if(G!==g0||G.over)return;const t0=Date.now();const gm=gam&&G.g.findSan(G.course.moves[G.sans.length]);
+    (gm?Promise.resolve(gm):botMoveA(G.g,G.elo,opt)).then(m=>{
+      if(G!==g0||G.over||G.sans.length!==ply)return;
+      if(!m)m=botMove(G.g,G.elo,opt);   // worker nic nevrátil → spočítat tady
+      const ev=gm?null:(BOT_LAST?BOT_LAST.best:null),prev=G.bPrev;G.bPrev=gm||!BOT_LAST?null:Math.max(-2000,Math.min(2000,BOT_LAST.pick));
+      const wait=Math.max(0,pad-(Date.now()-t0));
+      setTimeout(()=>{if(G!==g0||G.over)return;G.thinking=false;if(m)playGameMove(m);G.status='';if(G.course&&G.course.msg){G.course.msg=0;G.status=tr('✅ Gambit zahrán! Teď hraj sám.','✅ Gambit played! Now you are on your own.')}
+        G.wasChecked=wasChk;if(!gameEndCheck()){if(!longT)botChatAfter(pm,m,ev,prev);renderGame()}},wait)})},longT?120:G.clk?0:40);
 }
 /* Komentáře botů (bubliny): CHAT[bot][spouštěč] = [[cs,en],…]; {a} = ženský tvar hráče („přišel{a}“), {y} = ý/á */
 const CHAT=[
@@ -5776,7 +6034,7 @@ function botSay(k,force){
   if(!force&&G.chatPly!=null&&ply-G.chatPly<2)return false;
   const t=chatLine(G.bot,k,k==='start');if(!t)return false;
   G.chat={t,at:Date.now(),k};G.chatPly=ply;
-  const el=document.getElementById('botBubble');if(el)el.outerHTML=bubbleHTML();
+  const el=document.getElementById('botBubble');if(el){el.outerHTML=bubbleHTML();app._ck=G.chat.at}
   return true;
 }
 function bubbleHTML(){
@@ -5885,6 +6143,7 @@ function bookSet(){
 function logGame(res){
   if(!G||G.sans.length<2)return null;
   const rec={id:Date.now(),d:today(),me:G.me,bot:G.bot,lvl:G.lvl,elo:G.elo,res,sans:G.sans.slice(),course:G.course?G.course.id:null};
+  if(G.clk){rec.tc=[G.clk.m,G.clk.i];if(G.flag)rec.end='time'}
   S.gameLog=(S.gameLog||[]);S.gameLog.unshift(rec);if(S.gameLog.length>10)S.gameLog.length=10;
   return rec;
 }
@@ -5910,12 +6169,13 @@ function analyzeGame(){
   const g=new Chess();const moves=[];
   for(let k=0;k<N;k++){const m=g.findSan(rec.sans[k]);if(!m)break;moves.push(m);g.make(m)}
   const n=moves.length;let i=0;const me=RV;
-  const step=()=>{
+  const step=async()=>{
     if(RV!==me||me.cancel){if(RV===me)me.busy=false;return}
     const gg=new Chess();for(let k=0;k<i;k++)gg.make(moves[k]);
     const end=checkEnd(gg);let raw,best=null;
     if(end)raw=end.type==='mate'?-MATE+0:0;
-    else{const sc=searchRoot(gg,{depth:6,noise:0,qmax:6,time:budget});raw=sc.length?sc[0].s:0;best=sc.length?sc[0].m:null}
+    else{const sc=await searchRootA(gg,{depth:6,noise:0,qmax:6,time:budget});raw=sc.length?sc[0].s:0;best=sc.length?sc[0].m:null;
+      if(RV!==me||me.cancel){if(RV===me)me.busy=false;return}}
     const turn=gg.turn,cap=rvCap(raw);
     pos.push({raw,s:cap,w:turn==='w'?cap:-cap,best:best?gg.san(best):null,bf:best?best.from:-1,bt:best?best.to:-1});
     i++;me.prog=i/(n+1);
@@ -5995,7 +6255,7 @@ function rvGraph(an,cur){
 function renderReview(){
   if(!RV){U.screen=null;return render()}
   const rec=RV.rec,an=RV.an,N=rec.sans.length,i=RV.i,b=BOTS[rec.bot]||BOTS[0];
-  let h=`<div class="top"><button class="iconbtn" id="rvx">✕</button><div style="flex:1;margin-left:10px"><b>🔍 ${tr('Rozbor partie','Game review')}</b><div class="small muted">${tr('ty','you')} (${rec.me==='w'?tr('bílé','white'):tr('černé','black')}) vs ${b.name} ${rec.elo} · ${rec.res==='win'?tr('výhra','win'):rec.res==='draw'?tr('remíza','draw'):tr('prohra','loss')}</div></div></div>`;
+  let h=`<div class="top"><button class="iconbtn" id="rvx">✕</button><div style="flex:1;margin-left:10px"><b>🔍 ${tr('Rozbor partie','Game review')}</b><div class="small muted">${tr('ty','you')} (${rec.me==='w'?tr('bílé','white'):tr('černé','black')}) vs ${b.name} ${rec.elo} · ${rec.res==='win'?tr('výhra','win'):rec.res==='draw'?tr('remíza','draw'):tr('prohra','loss')}${rec.end==='time'?' '+tr('na čas','on time'):''}${rec.tc?' · ⏱ '+tcLabel(rec.tc):''}</div></div></div>`;
   if(RV.busy||!an){
     h+=`<div class="card center"><div style="font-size:30px">🔍</div><b>${tr('Počítač prochází partii…','The engine is going through the game…')}</b><div class="small muted" style="margin:4px 0 10px">${N} ${plx(N,'půltah','půltahy','půltahů','ply','plies')} · ${tr('může to chvilku trvat','this may take a moment')}</div>
       <div class="prog"><i id="rvprog" style="width:${Math.round(RV.prog*100)}%;transition:width .2s"></i></div><div class="small muted" id="rvpt" style="margin-top:6px">${Math.round(RV.prog*100)} %</div></div>`;
@@ -6046,10 +6306,11 @@ function gameLogCard(){
   const L=S.gameLog||[];if(!L.length)return '';
   return `<div class="sechead">🔍 ${tr('ROZBOR POSLEDNÍCH PARTIÍ','REVIEW RECENT GAMES')}</div><div class="card" style="padding:8px 12px">`+L.map((r,k)=>{const b=BOTS[r.bot]||BOTS[0];const ic=r.res==='win'?'🏆':r.res==='draw'?'🤝':'😤';
     const acc=r.an?` · ${(r.me==='w'?r.an.w:r.an.b).acc.toFixed(0)} %`:'';
-    return `<button class="trow" data-glog="${k}" style="width:100%"><span style="flex:1;text-align:left">${ic} ${b.name} ${r.elo} · ${Math.ceil(r.sans.length/2)} ${plx(Math.ceil(r.sans.length/2),'tah','tahy','tahů','move','moves')}${acc}<div class="small muted">${r.d}${r.course?' · 📂':''}</div></span><span>🔍</span></button>`}).join('')+'</div>';
+    return `<button class="trow" data-glog="${k}" style="width:100%"><span style="flex:1;text-align:left">${ic} ${b.name} ${r.elo} · ${Math.ceil(r.sans.length/2)} ${plx(Math.ceil(r.sans.length/2),'tah','tahy','tahů','move','moves')}${acc}<div class="small muted">${r.d}${r.course?' · 📂':''}${r.tc?' · ⏱ '+tcLabel(r.tc)+(r.end==='time'?' · '+tr('na čas','on time'):''):''}</div></span><span>🔍</span></button>`}).join('')+'</div>';
 }
 
 function endGame(res,txt,leave){
+  clkFreeze();clkStop();engCancel();
   const gB=G.bot,gL=G.lvl,gE=G.elo,gC=!!BOTS[G.bot].custom;
   {const ce0=checkEnd(G.g);sfxEnd(res==='win'?'win':res==='draw'?'draw':'lose','game',!!(ce0&&ce0.type==='mate'))}G.over=true;G.thinking=false;G.res=res;G.status='🏁 '+(res==='win'?tr('Výhra','Victory'):res==='draw'?tr('Remíza','Draw'):tr('Prohra','Defeat'))+' – '+txt;
   const crs=G.course;let cDone=false;
@@ -6063,13 +6324,14 @@ function endGame(res,txt,leave){
   {const ce=checkEnd(G.g);if(ce&&ce.type==='stalemate')S.st.stalemates=(S.st.stalemates||0)+1;
    if(ce&&ce.type==='mate'&&ce.winner===G.me){const h=G.g.hist,lm=h.length?h[h.length-1].m:null,pt=lm?lm.p.toLowerCase():'';if(pt==='p')S.st.pawnMate=(S.st.pawnMate||0)+1;if(pt==='n')S.st.knightMate=(S.st.knightMate||0)+1;if(moves<=15)S.st.mate15=(S.st.mate15||0)+1}
    if(res==='win'&&moves>60)S.st.longWin=(S.st.longWin||0)+1;if(res==='win'&&G.rookSac)S.st.rookSacWins=(S.st.rookSacWins||0)+1}
-  S.st.games++;if(res==='win'){S.st.wins++;if(gC){S.cBeat[gB]=Math.max(S.cBeat[gB]||0,gE);S.st.cBest=Math.max(S.st.cBest||0,gE);S.st.cWins=(S.st.cWins||0)+1}else S.beat[G.bot]=Math.max(S.beat[G.bot]||0,G.lvl+1);if(G.me==='b')S.st.winBlack++;if(moves<=25)S.st.quick++;if(moves<20)S.st.fast20=(S.st.fast20||0)+1;
+  S.st.games++;if(G.clk){S.st.clkGames=(S.st.clkGames||0)+1;if(res==='win'){S.st.clkWins=(S.st.clkWins||0)+1;if(G.flag)S.st.timeWins=(S.st.timeWins||0)+1;if(G.clk.m<=1)S.st.bulletWins=(S.st.bulletWins||0)+1;if(G.clk[G.me]<5000)S.st.clutch=(S.st.clutch||0)+1}}
+  if(res==='win'){S.st.wins++;if(gC){S.cBeat[gB]=Math.max(S.cBeat[gB]||0,gE);S.st.cBest=Math.max(S.st.cBest||0,gE);S.st.cWins=(S.st.cWins||0)+1}else S.beat[G.bot]=Math.max(S.beat[G.bot]||0,G.lvl+1);if(G.me==='b')S.st.winBlack++;if(moves<=25)S.st.quick++;if(moves<20)S.st.fast20=(S.st.fast20||0)+1;
     S.st.winStreak=(S.st.winStreak||0)+1;S.st.bestWinStreak=Math.max(S.st.bestWinStreak||0,S.st.winStreak)}
   else{S.st.winStreak=0;if(res==='loss')S.st.losses++;else S.st.draws++}
   /* finále složky: gambit zahrán + výhra/remíza = složka hotová */
   if(crs&&crs.ok&&res!=='loss'){const prev=S.courses[crs.id]||{};S.courses[crs.id]={done:true,res:prev.res==='win'?'win':res,date:prev.date||today(),last:today(),elo:Math.max(prev.elo||0,G.elo),tries:(prev.tries||0)+1};cDone=true}
   else if(crs){const prev=S.courses[crs.id]||{};S.courses[crs.id]=Object.assign({},prev,{tries:(prev.tries||0)+1})}
-  save();const r=checkRewards();setTimeout(quickBackupBar,700);
+  saveNow();const r=checkRewards();setTimeout(quickBackupBar,700);
   const rOld=RANKS.indexOf(rankOf(old)),rNew=RANKS.indexOf(rankOf(S.elo));
   const bsay=leave?'':botEndHTML(res);if(G)G.chat=null;
   if(leave){G=null;U.screen=null;render()}else renderGame();
@@ -6135,10 +6397,12 @@ function renderWardrobe(){
     return;
   }
   if(U.slot==='pieces'||U.slot==='board'){
+    lazyReset();
     const isP=U.slot==='pieces',L=isP?PIECESETS:BOARDS,cur=isP?(S.pieceSet||'classic'):(S.boardSet||'theme');
     box.innerHTML=`<div class="small muted" style="margin:2px 2px 8px">${isP?tr('Vyber si vzhled figurek na šachovnici.','Choose how the pieces look.'):tr('Vyber si šachovnici. „Podle designu“ mění barvy s designem aplikace.','Choose your board. "Match design" follows the app design.')}</div><div class="items" style="grid-template-columns:repeat(3,1fr)">`+
-      L.map(x=>{const c=condInfo(x.cond);return `<button class="item cosm ${cur===x.id?'on':''} ${c.ok?'':'locked'}" data-cs="${x.id}">${isP?boardMini(S.boardSet,x.id,1):boardMini(x.id,S.pieceSet)}${c.ok?'':'<div class="lock">🔒</div>'}<div class="nm">${esc(nN(x))}</div></button>`}).join('')+
+      L.map((x,k)=>{const c=condInfo(x.cond);return `<button class="item cosm ${cur===x.id?'on':''} ${c.ok?'':'locked'}" data-cs="${x.id}">${lazyHTML(()=>isP?boardMini(S.boardSet,x.id,1):boardMini(x.id,S.pieceSet),k<6)}${c.ok?'':'<div class="lock">🔒</div>'}<div class="nm">${esc(nN(x))}</div></button>`}).join('')+
       `</div><div class="small muted center" style="margin:14px 0">${tr('🔒 Další styly odemkneš za odznaky, sérii, výhry a Elo.','🔒 Unlock more styles with badges, streaks, wins and Elo.')}</div>`;
+    lazyBind(box);
     box.querySelectorAll('[data-cs]').forEach(b=>b.onclick=()=>{const x=L.find(y=>y.id===b.dataset.cs),c=condInfo(x.cond);if(!isP)sfxKnock(curMat(x.id),{vol:.7});
       if(!c.ok){toast(`🔒 ${esc(nN(x))}<br><span class="small muted">${c.txt} (${c.cur}/${c.n})</span>`,3200);return}
       if(isP)S.pieceSet=x.id;else S.boardSet=x.id;S.tried[isP?'P':'B'][x.id]=1;save();applyTheme();renderWardrobe();rewardToast()});
@@ -6147,13 +6411,17 @@ function renderWardrobe(){
   const list=ITEMS.filter(i=>i.slot===U.slot);
   let g='<div class="items">';
   if(OPTIONAL[U.slot])g+=`<button class="item ${!S.look[U.slot]?'on':''}" data-it=""><div style="display:grid;place-items:center;height:100%;font-size:26px">🚫</div><div class="nm">${tr('Nic','None')}</div></button>`;
-  list.forEach(it=>{const ok=unlocked(it);g+=`<button class="item ${S.look[U.slot]===it.id?'on':''} ${ok?'':'locked'}" data-it="${it.id}">${itemThumb(it)}${ok?'':'<div class="lock">🔒</div>'}<div class="nm">${esc(iN(it))}</div></button>`});
+  lazyReset();
+  list.forEach((it,k)=>{const ok=unlocked(it);g+=`<button class="item ${S.look[U.slot]===it.id?'on':''} ${ok?'':'locked'}" data-it="${it.id}">${lazyHTML(()=>itemThumb(it),k<8)}${ok?'':'<div class="lock">🔒</div>'}<div class="nm">${esc(iN(it))}</div></button>`});
   box.innerHTML=g+`</div><div class="small muted center" style="margin:14px 0">${tr('🔒 Zamčené věci získáš za sérii, lekce, partie, výhry nad boty a odznaky.','🔒 Unlock items with streaks, lessons, games, wins against bots and badges.')}</div>`;
+  lazyBind(box);
+  /* výběr věci: přepíše se jen velký náhled a zvýraznění dlaždice (dřív se znovu kreslil celý šatník) */
+  const pick=b=>{box.querySelectorAll('.item.on').forEach(x=>x.classList.remove('on'));b.classList.add('on');$('#wPrev').innerHTML=avatarSVG(S.look)};
   box.querySelectorAll('[data-it]').forEach(b=>b.onclick=()=>{
-    const id=b.dataset.it;if(!id){S.look[U.slot]=null;save();renderWardrobe();return}
+    const id=b.dataset.it;if(!id){S.look[U.slot]=null;save();pick(b);return}
     const it=IT[id],c=condInfo(it.cond);
     if(!c.ok){toast(`🔒 ${esc(iN(it))}<br><span class="small muted">${c.txt} (${c.cur}/${c.n})</span>`,3200);return}
-    S.look[U.slot]=id;S.worn[id]=1;save();renderWardrobe();rewardToast();
+    S.look[U.slot]=id;S.worn[id]=1;save();pick(b);const r=checkRewards();rewardToast(r);if(r&&((r.newI&&r.newI.length)||(r.newA&&r.newA.length)))renderWardrobe();
   });
 }
 
@@ -6161,6 +6429,7 @@ function renderWardrobe(){
    PROFIL
    ========================================================= */
 function renderProfile(){
+  lazyReset();
   const s=S.st;const achN=Object.keys(S.ach).length;const rk=rankOf(S.elo),nx=RANKS[RANKS.indexOf(rk)+1];
   const winP=s.games?Math.round(s.wins/s.games*100):0;
   let h=topbar(pc('k')+tr('Profil','Profile'));
@@ -6189,19 +6458,21 @@ function renderProfile(){
     <div class="legs">${ACHS.filter(a=>a.leg).map(a=>{const ok=!!S.ach[a.id],p=a.p?a.p(S):[ok?1:0,1],c=Math.min(Math.floor(p[0]),p[1]),pct=ok?100:Math.min(100,c/p[1]*100);return `<button class="lgb ${ok?'on':'locked'}" data-ach="${a.id}"><div class="bi">${a.ic}</div><div class="lgt"><b>${esc(nN(a))}</b><span class="small muted">${esc(aD(a))}</span><div class="lgbar"><i style="width:${pct.toFixed(1)}%"></i></div><span class="small lgn">${ok?'✅ '+tr('Získáno','Earned'):c+' / '+p[1]}</span></div></button>`}).join('')}</div>
     <div class="small muted center" style="margin-top:12px">${tr('Klepni na odznak a uvidíš, jak ho získat.','Tap a badge to see how to earn it.')}</div></div>`;
   // boti
-  h+=`<div class="card"><h3>${pc('n')} ${tr('Boti','Bots')}</h3>${BOTS.map(b=>{if(b.custom){const e=S.cBeat[b.id]||0;return `<div class="botp"><div class="fa bring" style="--bc:${b.col}">${avatarSVG(b.look,FACE_VB)}</div><div style="flex:1"><div class="row" style="justify-content:space-between"><b style="flex:none">${b.name} <span class="small muted" style="font-weight:600">· ${tr('vlastní Elo','custom Elo')}</span></b><span class="small muted" style="flex:none">${e?tr('poraženo až','beaten up to')+' '+e:tr('neporaženo','not beaten')}</span></div>${bar('bot'+b.id,e?(e-BOT_ELO_MIN)/(BOT_ELO_MAX-BOT_ELO_MIN)*100:0,'margin-top:6px')}</div></div>`}const n=S.beat[b.id]||0;return `<div class="botp"><div class="fa bring" style="--bc:${b.col}">${avatarSVG(b.look,FACE_VB)}</div><div style="flex:1"><div class="row" style="justify-content:space-between"><b style="flex:none">${b.name}</b><span class="small muted" style="flex:none">${tr('poraženo','beaten')} ${n}/10</span></div>${bar('bot'+b.id,n*10,'margin-top:6px')}</div></div>`}).join('')}</div>`;
+  h+=`<div class="card"><h3>${pc('n')} ${tr('Boti','Bots')}</h3>${BOTS.map(b=>{if(b.custom){const e=S.cBeat[b.id]||0;return `<div class="botp"><div class="fa bring" style="--bc:${b.col}">${lazyHTML(()=>avatarSVG(b.look,FACE_VB))}</div><div style="flex:1"><div class="row" style="justify-content:space-between"><b style="flex:none">${b.name} <span class="small muted" style="font-weight:600">· ${tr('vlastní Elo','custom Elo')}</span></b><span class="small muted" style="flex:none">${e?tr('poraženo až','beaten up to')+' '+e:tr('neporaženo','not beaten')}</span></div>${bar('bot'+b.id,e?(e-BOT_ELO_MIN)/(BOT_ELO_MAX-BOT_ELO_MIN)*100:0,'margin-top:6px')}</div></div>`}const n=S.beat[b.id]||0;return `<div class="botp"><div class="fa bring" style="--bc:${b.col}">${lazyHTML(()=>avatarSVG(b.look,FACE_VB))}</div><div style="flex:1"><div class="row" style="justify-content:space-between"><b style="flex:none">${b.name}</b><span class="small muted" style="flex:none">${tr('poraženo','beaten')} ${n}/10</span></div>${bar('bot'+b.id,n*10,'margin-top:6px')}</div></div>`}).join('')}</div>`;
   // nastavení – skupiny
   h+=`<div class="card"><h3>${pc('p')} ${tr('Nastavení','Settings')}</h3>
     <div class="sect">${tr('Vzhled a jazyk','Look & language')}</div>
     <div class="setrow"><span>${tr('Jazyk','Language')}</span><span class="chips" style="flex:none;padding:0"><button class="chip ${S.lang==='cs'?'on':''}" data-lang="cs">🇨🇿 Čeština</button><button class="chip ${S.lang==='en'?'on':''}" data-lang="en">🇬🇧 English</button></span></div>
     <div class="setrow"><span>${tr('Světlý režim','Light mode')}</span><button class="theme-sw" onclick="toggleTheme()" aria-label="${tr('Přepnout režim','Toggle theme')}"></button></div>
     <div class="setrow"><span>${tr('Zvuky tahů','Move sounds')}</span><button class="chip ${S.sound!==false?'on':''}" id="sndT">${S.sound!==false?tr('🔊 Zapnuto','🔊 On'):tr('🔇 Vypnuto','🔇 Off')}</button></div>
-    <div class="setrow"><span>${tr('Komentáře botů','Bot chat')}</span><button class="chip ${S.botChat!==false?'on':''}" id="chatT">${S.botChat!==false?tr('💬 Zapnuto','💬 On'):tr('🔕 Vypnuto','🔕 Off')}</button></div>
+    <div class="setrow"><span>${tr('Úsporný režim','Performance mode')}<div class="small muted" style="font-weight:400">${tr('Bez rozmazání, září, najíždění sekcí a těžkých textur – svižnější na slabším telefonu.','No blur, glows, section animations or heavy textures – smoother on a weaker phone.')}${S.perf==null?' '+tr('(Teď nastaveno automaticky.)','(Currently set automatically.)'):''}</div></span><button class="chip ${perfOn()?'on':''}" id="perfT" style="flex:none">${perfOn()?tr('⚡ Zapnuto','⚡ On'):tr('Vypnuto','Off')}</button></div>
+    <div class="setrow"><span>${tr('Komentáře botů','Bot chat')}</span>
+<button class="chip ${S.botChat!==false?'on':''}" id="chatT">${S.botChat!==false?tr('💬 Zapnuto','💬 On'):tr('🔕 Vypnuto','🔕 Off')}</button></div>
     ${reminderCard()}
     <div class="sect">${tr('Design aplikace','App design')}</div>
     <div class="dgrid">${DESIGNS.map(d=>{const p=d[S.theme==='light'?'l':'d'];return `<button class="dsw ${S.design===d.id?'on':''}" data-design="${d.id}"><i style="background:repeating-conic-gradient(rgba(255,255,255,.07) 0 25%,transparent 0 50%) 0 0/14px 14px,linear-gradient(150deg,${p.hero1},${p.hero2})"><em style="background:repeating-conic-gradient(${p.sqD} 0 25%,${p.sqL} 0 50%) 0 0/11px 11px"></em><b style="background:${p.acc}"></b></i>${tr(d.n,d.en)}</button>`}).join('')}</div>
     <div class="sect">${tr('Ikona aplikace','App icon')}</div>
-    <div class="dgrid icgrid">${APP_ICONS.map(ic=>`<button class="dsw ${(S.appIcon||'king')===ic.id?'on':''}" data-appicon="${ic.id}"><span class="icprev">${ic.svg}</span>${tr(ic.n,ic.en)}</button>`).join('')}</div>
+    <div class="dgrid icgrid">${APP_ICONS.map(ic=>`<button class="dsw ${(S.appIcon||'king')===ic.id?'on':''}" data-appicon="${ic.id}"><span class="icprev">${lazyHTML(()=>ic.svg)}</span>${tr(ic.n,ic.en)}</button>`).join('')}</div>
 <div class="setrow"><span>${tr('Figurky a šachovnice','Pieces & boards')}</span><button class="btn sec sm" onclick="U.tab='wardrobe';U.slot='pieces';render();window.scrollTo(0,0)">${tr('Vybrat','Choose')} ♞</button></div>
     <div class="sect">${tr('Hráč','Player')}</div>
     <div class="setrow"><span>${tr('Jméno','Name')}</span><button class="btn sec sm" id="ren">${esc(S.name)} ✎</button></div>
@@ -6211,10 +6482,11 @@ function renderProfile(){
     ${IN_CLAUDE?`<div class="setrow"><span class="small muted">${tr('V claude.ai nejde stahovat soubory – použij zálohu textem.','Files cannot be downloaded inside claude.ai – use the text backup.')}</span></div>`:`<div class="bkfile"><button class="btn sec sm" id="bkF">💾 ${tr('Uložit zálohu do souboru','Save backup to a file')}</button><button class="btn sec sm" id="bkL">📂 ${tr('Nahrát zálohu ze souboru','Load backup from a file')}</button><div class="small muted">${S.lastFileBak?tr(`Poslední záloha do souboru: ${S.lastFileBak}`,`Last file backup: ${S.lastFileBak}`):tr('Zatím žádná záloha do souboru.','No file backup yet.')}</div></div>`}
     <div class="setrow"><span>${tr('Začít úplně od začátku','Start over from scratch')}</span><button class="btn sec sm" id="reset" style="color:var(--bad)">${tr('Smazat','Delete')}</button></div></div>
     <div class="center small muted" style="margin:16px 0">Simple Chess · ${tr('funguje i bez internetu','works offline too')}</div>`;
-  app.innerHTML=h;
+  app.innerHTML=h;lazyBind(app);
   app.querySelectorAll('[data-design]').forEach(b=>b.onclick=()=>setDesign(b.dataset.design));
   app.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
   if($('#chatT'))$('#chatT').onclick=()=>{S.botChat=S.botChat===false;save();renderProfile()};
+  if($('#perfT'))$('#perfT').onclick=()=>{S.perf=!perfOn();save();applyTheme();renderProfile()};
   bindReminder();if($('#sndT'))$('#sndT').onclick=()=>{S.sound=S.sound===false;save();renderProfile();if(S.sound)sfxKnock(curMat(),{vol:.7})};
   app.querySelectorAll('[data-appicon]').forEach(b=>b.onclick=()=>{S.appIcon=b.dataset.appicon;save();setAppIcons();renderProfile();toast(tr('✅ Ikona změněna','✅ Icon changed'))});
   app.querySelectorAll('[data-ach]').forEach(b=>b.onclick=()=>{const a=ACHS.find(x=>x.id===b.dataset.ach);
@@ -6283,7 +6555,7 @@ function setAppIcons(){
 }
 
 /* ---------- start ---------- */
-window.__app={avatarSVG,FACE_VB,POSE_VB,mateFind,mateDefFails,mateDefense,isMated,botChatAfter,openName,chatLine,renderHome,renderProfile,get S(){return S},cElo,MATS,BOARD_MAT,sfxKnock,sfxMove,sfxEnd,sfxNote,sfxOffline,musWin,musLose,musDraw,musStop,curMat,tmParts,tmShort,tmBreakHTML,tmGet,tmFmt,CHAT,botSay,logGame,tN,condInfo,XST,renderPlay,botTurn,userGameMove,checkEnd,setRisky,get RISKY(){return RISKY},IDB,quickBackupBar,restoreModal,COURSES,COURSE_LESSONS,COURSE_OF,startCourseGame,courseState,endGame,U,render,botCfg,searchRoot,evaluate,DESIGNS,BOARDS,PIECESETS,ACHS,TITLES,RANKS,setDesign,applyTheme,eloDelta,rankUpModal,Chess,LESSONS,LESSONS_EN,ITEMS,BOTS,botMove,bestMove,parseLine,startLesson,startGame,checkRewards,lStep,lT,setLang,STORE_OK,get G(){return G},get LS(){return LS}};
+window.__app={ENG,engWorker,engCancel,botMoveA,bestMoveA,searchRootA,perftA,perft,save,saveNow,perfOn,tcCur,tcNorm,tcLabel,clkFmt,clkLeft,clkFlag,clkTick,drawBoard,renderWardrobe,renderLearn,avatarSVG,FACE_VB,POSE_VB,mateFind,mateDefFails,mateDefense,isMated,botChatAfter,openName,chatLine,renderHome,renderProfile,get S(){return S},cElo,MATS,BOARD_MAT,sfxKnock,sfxMove,sfxEnd,sfxNote,sfxOffline,musWin,musLose,musDraw,musStop,curMat,tmParts,tmShort,tmBreakHTML,tmGet,tmFmt,CHAT,botSay,logGame,tN,condInfo,XST,renderPlay,botTurn,userGameMove,checkEnd,setRisky,get RISKY(){return RISKY},IDB,quickBackupBar,restoreModal,COURSES,COURSE_LESSONS,COURSE_OF,startCourseGame,courseState,endGame,U,render,botCfg,searchRoot,evaluate,DESIGNS,BOARDS,PIECESETS,ACHS,TITLES,RANKS,setDesign,applyTheme,eloDelta,rankUpModal,Chess,LESSONS,LESSONS_EN,ITEMS,BOTS,botMove,bestMove,parseLine,startLesson,startGame,checkRewards,lStep,lT,setLang,STORE_OK,get G(){return G},get LS(){return LS}};
 document.body.insertAdjacentHTML('beforeend',PIECE_DEFS);
 setAppIcons();
 render();
