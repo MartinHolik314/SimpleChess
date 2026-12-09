@@ -715,7 +715,8 @@ body.light .nav .in{box-shadow:0 14px 30px -14px rgba(40,30,70,.35),inset 0 0 0 
 body.light .item .nm{color:#fff}body.light .item.cosm .nm{color:var(--text)}
 body.light .btn{text-shadow:none}
 @media (prefers-reduced-motion:reduce){
-  *,*:before,*:after{animation-duration:.001ms!important;animation-delay:0s!important;transition-duration:.001ms!important}
+  body:not(.animF) *,body:not(.animF) *:before,body:not(.animF) *:after{animation-duration:.001ms!important;animation-delay:0s!important;transition-duration:.001ms!important}
+  body:not(.animF) .bbl{animation-duration:4.6s!important}
 }
 /* ---------- ITERACE 8c: čas v aplikaci, boti s vlastním Elo ---------- */
 .tmbrk{display:flex;gap:0;margin:6px 0 4px}
@@ -803,7 +804,8 @@ body.perf .nav .in{background:var(--card);box-shadow:0 4px 12px rgba(0,0,0,.35),
 body.perf .overlay{background:rgba(6,6,12,.8)}
 body.perf .modal{box-shadow:0 8px 24px rgba(0,0,0,.5)}
 body.perf .toast,body.perf .qbk{box-shadow:0 6px 16px rgba(0,0,0,.45),inset 0 0 0 1.5px rgba(var(--accRGB),.5)}
-body.perf #app.vin,body.perf #app.vin>*:not(.top),body.perf .item{animation:none}
+body.perf .item{animation:none} /* 9e: krátké přechody obrazovek zůstávají i v úsporném režimu (jen bez postupného najíždění) */
+body.perf #app.vst>*{animation-delay:0s!important}
 body.perf .legh,body.perf .lgb,body.perf .ptitle.leg,body.perf .sq.chk:before{animation:none}
 body.perf .bring{box-shadow:0 0 0 2.5px var(--bc,var(--acc))!important}
 body.perf .lgb .bi{box-shadow:0 0 0 2px #ffe08a}
@@ -856,6 +858,51 @@ body.perf.themefx,body.perf.themefx *{transition:none!important}
 .mvsp span{font-size:12.5px;color:var(--muted)}
 .mvsv{flex:none;font-size:26px;font-weight:900;color:var(--acc);letter-spacing:.04em}
 body.perf .mvs{-webkit-backdrop-filter:none;backdrop-filter:none;animation:none;background:rgba(6,6,12,.8)}body.perf .mvsin{animation:none}
+/* =====================================================================
+   ITERACE 9e – animace a přechody (jen transform/opacity, ≤ 250 ms)
+   ===================================================================== */
+/* šachovnice v partii/lekci/rozboru (.board.live): textury polí jsou ve vlastní vrstvě .txl (nakreslí se jednou),
+   skutečná pole jsou průhledná → zvýraznění, tečky a figury už nepřekreslují drahé textury (dřív 100–300 ms na snímek i na PC) */
+.prog i{transform-origin:0 50%;transition:none}
+.board.live{isolation:isolate}
+.board.live>.sq[data-sq]{background:none!important;box-shadow:none!important}
+.txl{position:absolute;inset:0;z-index:-1;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:repeat(8,minmax(0,1fr));pointer-events:none;will-change:transform;border-radius:inherit;overflow:hidden}
+.board.live:after{will-change:transform} /* spáry + lesk + vnitřní stín přes celou desku: taky jen jednou */
+.board.live .pc{will-change:auto}
+/* vrstva „duchů“: figura, která právě jede přes šachovnici / mizí po braní */
+.ghl{position:absolute;inset:0;z-index:8;pointer-events:none}
+.gp{position:absolute;width:12.5%;height:12.5%;display:flex;align-items:center;justify-content:center;will-change:transform}
+.gp>.pc.s{width:88%;height:88%;flex:none}.gp>.pc:not(.s){line-height:1;max-height:100%}
+.pc.gh{opacity:0!important}
+.sq.dot:before{animation-duration:.1s}.sq.cap:before{animation-duration:.1s}
+/* okamžitá odezva na klepnutí (:active + třída .prs z pointerdown – na Androidu :active chodí pozdě) */
+:where(button,.btn,.chip,.item,.lesson,.qa,.opt,.rvm,.lvl,.cbot,.botcard,.trow,.badge){transition:transform .1s ease-out,opacity .1s ease-out}
+:where(button,.btn,.chip,.item,.lesson,.qa,.opt,.rvm,.lvl,.botcard,.trow,.badge):not(.off):not(:disabled):active,.prs:not(.off):not(:disabled){transform:scale(.97);opacity:.86}
+.chip{transition:transform .1s ease-out,opacity .1s ease-out,background-color .15s,color .15s}
+.btn{transition:transform .1s ease-out,opacity .1s ease-out}
+.btn:not(.off):active,.btn.prs:not(.off){filter:none;transform:scale(.97);opacity:.9}
+.nav button.on span svg{animation:navB .3s cubic-bezier(.3,1.6,.5,1)}
+@keyframes navB{0%{transform:scale(.72) translateY(3px)}60%{transform:scale(1.12)}100%{transform:none}}
+/* přechody obrazovek: krátké, bez dlouhého postupného najíždění; .vst = jemné najetí sekcí (Domů jen poprvé) */
+#app.vin>*:not(.top){animation:vU .2s cubic-bezier(.2,.8,.2,1) backwards}
+#app.vin>*:nth-child(n){animation-delay:0s}
+#app.vin>*:nth-child(n+8){animation:none}  /* co je pod okrajem obrazovky, se neanimuje (méně vrstev naráz) */
+#app.vin.vR>*:not(.top){animation-name:vR}#app.vin.vL>*:not(.top){animation-name:vL}#app.vin.vB>*:not(.top){animation-name:vB}
+#app.vin.vst>*:nth-child(3){animation-delay:.025s}#app.vin.vst>*:nth-child(4){animation-delay:.05s}#app.vin.vst>*:nth-child(5){animation-delay:.075s}#app.vin.vst>*:nth-child(6){animation-delay:.1s}#app.vin.vst>*:nth-child(n+7){animation-delay:.12s}
+@keyframes vU{from{opacity:0;transform:translateY(12px)}}
+@keyframes vB{from{opacity:0;transform:translateY(-10px)}}
+@keyframes vR{from{opacity:0;transform:translateX(18px)}}
+@keyframes vL{from{opacity:0;transform:translateX(-18px)}}
+@keyframes vF{from{opacity:0}}
+.pop{animation-duration:.24s}
+.overlay{animation-duration:.18s}
+/* nastavení Animace: omezené = jen prolínání, vypnuté = nic */
+body.anim1 #app.vin>*:not(.top){animation-name:vF!important;animation-delay:0s!important}
+body.anim1 .nav button.on span svg{animation:none}
+body.anim1 .prs,body.anim1 :where(button,.btn,.chip,.item,.lesson,.qa,.opt):active{transform:none}
+body.anim0 *:not(.bbl),body.anim0 *:before,body.anim0 *:after{animation-duration:.001ms!important;animation-delay:0s!important;transition-duration:.001ms!important}
+body.anim0 .bbl{animation-name:bblFade}
+body.anim0 .bbl.end{animation:none}
 </style>
 
 </head>
@@ -4816,6 +4863,7 @@ function applyTheme(){
 
   const light=S.theme==='light',P=designPal(),bs=document.body.style;
   document.body.classList.toggle('light',light);document.body.classList.toggle('perf',perfOn());
+  {const al=animLvl(),cl=document.body.classList;cl.toggle('anim0',al===0);cl.toggle('anim1',al===1);cl.toggle('animF',S.anim==='full')}
   const B=BOARDS.find(x=>x.id===S.boardSet);const useB=B&&B.l;
   const v={bg:P.bg,bg2:P.bg2,card:P.card,card2:P.card2,line:P.line,text:P.text,muted:P.muted,acc:P.acc,acc2:P.acc2,accHi:P.accHi,accT:P.accT,
     hero1:P.hero1,hero2:P.hero2,sqL:useB?B.l:P.sqL,sqD:useB?B.d:P.sqD,fr1:useB?B.fr1:P.fr1,fr2:useB?B.fr2:P.fr2,
@@ -4829,7 +4877,7 @@ function applyTheme(){
 }
 /* plynulá změna vzhledu: View Transitions (prolnutí), jinak krátké CSS přechody */
 function smoothTheme(fn){
-  if(document.startViewTransition&&!REDUCED){document.startViewTransition(()=>{fn()});return}
+  if(document.startViewTransition&&animLvl()>1&&!document.hidden){try{const t=document.startViewTransition(()=>{fn()});const q=()=>{};if(t){t.ready&&t.ready.catch(q);t.finished&&t.finished.catch(q);t.updateCallbackDone&&t.updateCallbackDone.catch(q)}return}catch(e){}}
   document.body.classList.add('themefx');fn();setTimeout(()=>document.body.classList.remove('themefx'),650);
 }
 function toggleTheme(){smoothTheme(()=>{S.theme=S.theme==='light'?'dark':'light';save();applyTheme();render()})}
@@ -4843,9 +4891,11 @@ function toast(t,ms){document.querySelectorAll('.toast').forEach(x=>x.remove());
   setTimeout(()=>{d.classList.add('out');setTimeout(()=>d.remove(),260)},ms||2600)}
 /* plynulé ukazatele: bar('klíč', procenta) – pruh doroste z minulé hodnoty (pamatuje se podle klíče) */
 const _barPrev={};
-const bar=(k,p,st)=>{p=Math.max(0,Math.min(100,p||0));return `<div class="prog"${st?` style="${st}"`:''}><i data-k="${k}" data-w="${p}" style="width:${_barPrev[k]!=null?_barPrev[k]:0}%"></i></div>`};
-new MutationObserver(()=>{const els=document.querySelectorAll('.prog i[data-w]');if(!els.length)return;
-  els.forEach(el=>{const w=el.dataset.w;el.removeAttribute('data-w');_barPrev[el.dataset.k]=+w;void el.offsetWidth;requestAnimationFrame(()=>{el.style.width=w+'%'})})
+/* 9e: pruh má hned konečnou šířku a doroste přes transform (scaleX) – dřív se kvůli animaci šířky vynucovalo rozvržení stránky (≈ 26 ms na PC při každém tahu v lekci) */
+const bar=(k,p,st)=>{p=Math.max(0,Math.min(100,p||0));const pv=_barPrev[k]==null?0:_barPrev[k];_barPrev[k]=p;
+  return `<div class="prog"${st?` style="${st}"`:''}><i data-k="${k}"${pv!==p&&p>0?` data-f="${pv/p}"`:''} style="width:${p}%"></i></div>`};
+new MutationObserver(()=>{const els=document.querySelectorAll('.prog i[data-f]');if(!els.length)return;const ok=animLvl()>0;
+  els.forEach(el=>{const f=+el.dataset.f;el.removeAttribute('data-f');if(ok&&el.animate)el.animate([{transform:`scaleX(${f})`},{transform:'none'}],{duration:250,easing:'cubic-bezier(.2,.8,.2,1)'})})
 }).observe(document.body,{childList:true,subtree:true});
 /* modal: o.remove() zavře s krátkou animací (prvek zmizí z DOM po 180 ms) */
 function modal(html,cls){const o=document.createElement('div');o.className='overlay';o.innerHTML=`<div class="modal pop ${cls||''}">${html}</div>`;document.body.appendChild(o);
@@ -4915,11 +4965,20 @@ function drawBoard(el,ctl){
       if(dr===7)h+=`<span class="coord f">${'abcdefgh'[c]}</span>`;
       h+='</div>';
     }
-    el.innerHTML=`<div class="board">${h}</div>`;
-    bd=el._bd={root:el.firstChild,flip,ps,sq:{},cl:{},pk:{},ar:''};
-    bd.root.querySelectorAll('.sq').forEach(d=>{bd.sq[d.dataset.sq]=d});
+    /* 9e: .txl = textury polí ve vlastní vrstvě (kreslí se jednou), .ghl = vrstva pro jedoucí figury */
+    /* jen šachovnice, na kterých se hraje (#bw partie/lekce, #rvb rozbor); náhledy (úloha dne) zůstávají jednoduché */
+    if(el.id==='bw'||el.id==='rvb'){let tx='';for(let i=0;i<64;i++)tx+=`<i class="sq ${((i>>3)+(i&7))%2?'d':'l'}"></i>`;
+      el.innerHTML=`<div class="board live">${h}<div class="txl">${tx}</div><div class="ghl"></div></div>`}
+    else el.innerHTML=`<div class="board">${h}</div>`;
+    if(el._bd)boardAnimStop(el._bd);
+    bd=el._bd={root:el.firstChild,flip,ps,sq:{},cl:{},pk:{},pp:{},ar:'',ga:[],fresh:1};
+    bd.root.querySelectorAll('[data-sq]').forEach(d=>{bd.sq[d.dataset.sq]=d});
   }
   if(el.dataset.bs!==bs)el.dataset.bs=bs;
+  /* 9e: s čím porovnat (animace tahu): u nové šachovnice poslední stav stejného místa (#bw, #rvb), jinak to, co je teď vidět */
+  let prev=null;
+  if(bd.fresh){const sn=el.id&&_BPREV[el.id];if(sn&&sn.flip===flip&&sn.ps===ps)prev=sn.pp}else prev=Object.assign({},bd.pp);
+  if(_skipNext){prev=null;_skipNext=false}
   for(let r=0;r<8;r++)for(let c=0;c<8;c++){
     const sq=r*16+c,p=g.b[sq];
     let cl='sq '+((r+c)%2?'d':'l');
@@ -4929,7 +4988,7 @@ function drawBoard(el,ctl){
     if(o.wrong===sq)cl+=' wrong';
     if(sq===chk)cl+=' chk';if(KB[sq]==='mate')cl+=' mated';
     if(tg[sq])cl+=' '+tg[sq];
-    const d=bd.sq[sq],pk=(p||'')+(KB[sq]||'');
+    const d=bd.sq[sq],pk=(p||'')+(KB[sq]||'');bd.pp[sq]=p||'';
     if(bd.cl[sq]!==cl){d.className=cl;bd.cl[sq]=cl}
     if(bd.pk[sq]!==pk){
       for(let x=d.lastChild;x;){const pv=x.previousSibling;if(!x.classList||!x.classList.contains('coord'))d.removeChild(x);x=pv}
@@ -4947,25 +5006,67 @@ function drawBoard(el,ctl){
     ar+='</svg>';
   }
   if(ar!==bd.ar){const oa=el.querySelector('.arrowlayer');if(oa)oa.remove();if(ar)el.insertAdjacentHTML('beforeend',ar);bd.ar=ar}
-  animLast(el,o);
+  bd.fresh=0;if(el.id)_BPREV[el.id]={pp:bd.pp,flip,ps};
+  if(prev)boardAnim(el,bd,prev,flip);
 }
 
-/* animace posledního tahu (FLIP): figura „dojede“ ze starého pole na nové; každý tah jen jednou (klíč = tah + délka historie) */
+/* =========================================================
+   ITERACE 9e – animace tahů
+   Porovná, co bylo na šachovnici vidět, s novou pozicí: zmizelá + objevená figura stejného druhu = tah (figura dojede),
+   zbylé zmizelé figury (braní, en passant) zmizí, zbylé objevené (vrácení tahu) se objeví; proměna = pěšec dojede a „vyskočí“ nová figura.
+   Funguje stejně pro hráče, bota, kamaráda, lekce, úlohy, rozbor (i krokování zpět) a vracení tahů. Jen transform/opacity,
+   jedoucí figura je „duch“ ve vrstvě .ghl (pole mají overflow:hidden, proto ne FLIP přímo na figuře), nic se neměří (posun v % pole).
+   ========================================================= */
 const REDUCED=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-let _animKey=null;
+const _BPREV={};let _skipNext=false,_lastAnim=0;
+/* úroveň animací: 2 plné, 1 omezené, 0 vypnuté (S.anim; bez volby = plné, při „omezit pohyb“ v systému omezené) */
+function animLvl(){const a=S.anim;if(a==='off')return 0;if(a==='reduced')return 1;if(a==='full')return 2;
+  return (window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)?1:2}
 const moveKey=(g,m)=>m?m.from+'-'+m.to+'-'+g.hist.length+'-'+g.fen().split(' ')[0]:null;
-function skipAnim(g,m){_animKey=moveKey(g,m)}   // např. po vrácení tahu – neanimovat znovu
-function animLast(el,o){
-  const m=o.last,g=o.g;if(!m)return;const key=moveKey(g,m);if(key===_animKey)return;_animKey=key;
-  if(REDUCED||!Element.prototype.animate)return;
-  const hm=g.hist.length&&g.hist[g.hist.length-1].m;if(!hm||hm.from!==m.from||hm.to!==m.to)return; // poslední tah musí sedět s pozicí
-  const one=(f,t)=>{const pcEl=el.querySelector(`[data-sq="${t}"] .pc`),a=el.querySelector(`[data-sq="${f}"]`),b=el.querySelector(`[data-sq="${t}"]`);
-    if(!pcEl||!a||!b)return;const ra=a.getBoundingClientRect(),rb=b.getBoundingClientRect();
-    pcEl.classList.add('mv');
-    const an=pcEl.animate([{transform:`translate(${ra.left-rb.left}px,${ra.top-rb.top}px)`},{transform:'translate(0,0)'}],{duration:190,easing:'cubic-bezier(.2,.8,.2,1)'});
-    an.onfinish=an.oncancel=()=>pcEl.classList.remove('mv')};
-  one(m.from,m.to);
-  if(m.flag==='K')one(m.from+3,m.from+1);else if(m.flag==='Q')one(m.from-4,m.from-1);
+function skipAnim(g,m){_skipNext=true}   // další překreslení šachovnice bez animace (návrat do zápasu)
+function animLast(el,o){}                  // (iterace 9e: nahrazeno boardAnim – zůstává kvůli kompatibilitě)
+/* lekce a rozbor staví obrazovku znovu po každém tahu – šachovnici (i s vrstvou textur) si ale nechají: keepBoard před innerHTML, reuseBoard po něm */
+/* Šachovnice musí zůstat připojená v DOM (po odpojení by se znovu malovaly textury) → přepíšou se jen sourozenci kolem ní.
+   setAppKeep(html, wrapSel): wrapSel = přímý potomek #app, který šachovnici obsahuje (#bw v lekci, .rvrow v rozboru). */
+function setAppKeep(h,wrapSel){
+  const old=app.querySelector(':scope>'+wrapSel),bd=old&&(old._bd||(old.querySelector('.boardwrap')||{})._bd);
+  const t=document.createElement('template');t.innerHTML=h;const ph=[...t.content.children].find(c=>c.matches(wrapSel));
+  if(!old||!bd||!ph){app.innerHTML=h;return}
+  for(const n of [...app.childNodes])if(n!==old)n.remove();
+  let seen=false;for(const n of [...t.content.childNodes]){if(n===ph){seen=true;continue}if(seen)app.appendChild(n);else app.insertBefore(n,old)}
+}
+function boardAnimStop(bd){const a=bd.ga||[];bd.ga=[];a.forEach(f=>f())}
+function boardAnim(el,bd,prev,flip){
+  const cur=bd.pp,rem=[],add=[];
+  for(const k in cur){const a=prev[k]||'',b=cur[k];if(a===b)continue;if(a)rem.push({sq:+k,p:a});if(b)add.push({sq:+k,p:b})}
+  if(!rem.length&&!add.length)return;
+  boardAnimStop(bd);
+  const lvl=animLvl();if(!lvl||!Element.prototype.animate||document.hidden)return;
+  const dist=(a,b)=>Math.abs((a>>4)-(b>>4))+Math.abs((a&7)-(b&7)),mv=[];
+  for(const ad of add){let bi=-1,bdd=99;rem.forEach((r,i)=>{if(!r.u&&r.p===ad.p){const d=dist(r.sq,ad.sq);if(d<bdd){bdd=d;bi=i}}});
+    if(bi>=0){rem[bi].u=ad.u=1;mv.push({f:rem[bi].sq,t:ad.sq,p:ad.p,np:ad.p})}}
+  let rl=rem.filter(r=>!r.u),al=add.filter(a=>!a.u);
+  /* proměna (i vrácení proměny): zbyla jedna zmizelá a jedna objevená figura stejné barvy */
+  for(const w of [true,false]){const r1=rl.filter(r=>(r.p===r.p.toUpperCase())===w),a1=al.filter(a=>(a.p===a.p.toUpperCase())===w);
+    if(r1.length===1&&a1.length===1){mv.push({f:r1[0].sq,t:a1[0].sq,p:r1[0].p,np:a1[0].p});rl=rl.filter(x=>x!==r1[0]);al=al.filter(x=>x!==a1[0])}}
+  if(mv.length>4||rl.length>2||al.length>2||!mv.length&&!rl.length)return;   // úplně jiná pozice → bez animace
+  const now=performance.now(),D=(lvl<2||now-_lastAnim<350?120:190)*(window.__animX||1);_lastAnim=now;   // __animX = ladění (zpomalení)
+  const gl=bd.root.querySelector('.ghl');if(!gl)return;
+  const xy=sq=>{let r=sq>>4,c=sq&7;if(flip){r=7-r;c=7-c}return[c,r]};
+  const ghost=(sq,p)=>{const [c,r]=xy(sq),d=document.createElement('div');d.className='gp';d.style.left=c*12.5+'%';d.style.top=r*12.5+'%';d.innerHTML=pieceHTML(p);gl.appendChild(d);return d};
+  const track=(an,done)=>{let ok=0;const f=()=>{if(ok)return;ok=1;try{an.cancel()}catch(e){}done();const i=bd.ga.indexOf(f);if(i>=0)bd.ga.splice(i,1)};an.onfinish=f;bd.ga.push(f)};
+  const realPc=sq=>{const d=bd.sq[sq];return d&&d.querySelector('.pc')};
+  /* braní / en passant: sebraná figura zmizí, když k ní jedoucí figura dojíždí */
+  for(const r of rl){const g=ghost(r.sq,r.p);
+    track(g.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.55)'}],{duration:Math.round(D*.6),delay:Math.round(D*.45),easing:'ease-in',fill:'both'}),()=>g.remove())}
+  /* tahy (rošáda = král i věž, vrácení tahu = zpět) */
+  for(const m of mv){const pe=realPc(m.t);if(pe)pe.classList.add('gh');const g=ghost(m.t,m.p);const [fc,fr]=xy(m.f),[tc,tr2]=xy(m.t);
+    track(g.animate([{transform:`translate(${(fc-tc)*100}%,${(fr-tr2)*100}%)`},{transform:'translate(0,0)'}],{duration:D,easing:'cubic-bezier(.2,.75,.25,1)'}),()=>{
+      g.remove();if(pe){pe.classList.remove('gh');
+        if(m.np!==m.p&&pe.isConnected&&lvl>1)pe.animate([{transform:'scale(.45)',opacity:.4},{transform:'scale(1.14)',opacity:1,offset:.6},{transform:'none'}],{duration:200,easing:'ease-out'})}})}
+  /* figura, která se vrátila na šachovnici (vrácení braní): objeví se */
+  for(const a of al){const pe=realPc(a.sq);if(!pe)continue;
+    pe.animate([{opacity:0,transform:'scale(.6)'},{opacity:1,transform:'none'}],{duration:D,delay:Math.round(D*.3),easing:'ease-out',fill:'backwards'})}
 }
 function boardCtl(el,o){
   const ctl={sel:-1,targets:[],o};
@@ -4999,13 +5100,36 @@ function topbar(title){
 }
 const NAV={home:['r','Domů','Home'],learn:['b','Lekce','Lessons'],play:['n','Hrát','Play'],match:['p','Zápas','Match'],wardrobe:['q','Šatník','Wardrobe'],profile:['k','Profil','Profile']};
 /* plynulý přechod obrazovek: animace jen když se změní obrazovka (klíč), ne při každém překreslení */
-let _viewKey=null;
-function enter(key){if(key===_viewKey)return;_viewKey=key;app.classList.remove('vin');void app.offsetWidth;app.classList.add('vin')}
+let _viewKey=null,_vinT=0,_homeSeen=false;
+/* 9e: směr přechodu – záložky do strany podle pořadí v liště, otevření lekce/partie/rozboru/složky nahoru, návrat zpět shora;
+   třída .vin se po doběhnutí sundá, takže překreslení na stejné obrazovce (hodiny, tahy v lekci, filtry) už nic znovu nenajíždí */
+const NAV_ORD=['home','learn','play','match','wardrobe','profile'];
+function enter(key){if(key===_viewKey)return;const pk=_viewKey;_viewKey=key;
+  clearTimeout(_vinT);app.classList.remove('vin','vR','vL','vB','vst');
+  if(!animLvl())return;
+  const pi=NAV_ORD.indexOf(pk),ni=NAV_ORD.indexOf(key),scr=k=>k&&/^(game|review|L|C)/.test(k);
+  let d='';
+  if(pi>=0&&ni>=0)d=ni>pi?'vR':'vL';
+  else if(ni>=0&&scr(pk))d='vB';
+  else if(key[0]==='C'&&pk&&pk[0]==='L')d='vB';
+  else if(key[0]==='L'&&pk&&pk[0]==='L'||/^onb/.test(key))d='vR';
+  const st=key==='home'&&!_homeSeen;if(key==='home')_homeSeen=true;
+  app.classList.add('vin');if(d)app.classList.add(d);if(st)app.classList.add('vst');
+  _vinT=setTimeout(()=>app.classList.remove('vin','vR','vL','vB','vst'),st?420:300)}
+/* 9e: krátké prolnutí jednoho bloku (filtr lekcí, kategorie v šatníku) */
+function fadeIn(el){if(!el||!el.animate)return;const l=animLvl();if(!l)return;
+  el.animate(l>1?[{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}]:[{opacity:0},{opacity:1}],{duration:160,easing:'ease-out'})}
+/* 9e: okamžitá odezva na dotyk – třída .prs hned při pointerdown (na Androidu :active naskočí se zpožděním) */
+const PRS_SEL='button,.btn,.chip,.item,.lesson,.qa,.opt,.rvm,.lvl,.cbot,.botcard,.trow,.badge';
+document.addEventListener('pointerdown',e=>{const t=e.target&&e.target.closest&&e.target.closest(PRS_SEL);if(!t||t.closest('.board'))return;
+  t.classList.add('prs');const t0=performance.now();
+  const up=()=>{document.removeEventListener('pointerup',up);document.removeEventListener('pointercancel',up);setTimeout(()=>t.classList.remove('prs'),Math.max(0,90-(performance.now()-t0)))};
+  document.addEventListener('pointerup',up);document.addEventListener('pointercancel',up)},{passive:true,capture:true});
 function render(){
   applyTheme();
   document.documentElement.lang=S.lang;
   const nav=$('#nav');
-  nav.querySelectorAll('button').forEach(b=>{const n=NAV[b.dataset.tab];b.innerHTML=`<span>${pc(n[0])}</span>${tr(n[1],n[2])}`});
+  if(nav._lang!==S.lang){nav._lang=S.lang;nav.querySelectorAll('button').forEach(b=>{const n=NAV[b.dataset.tab];b.innerHTML=`<span>${pc(n[0])}</span>${tr(n[1],n[2])}`})}
   if(!S.onb){nav.style.display='none';enter('onb'+U.onb+(U.onbStarted?1:0));return renderOnb()}
   if(U.screen==='lesson'){nav.style.display='none';return renderLesson()}
   if(U.screen==='game'){nav.style.display='none';enter('game');return G&&G.friend?renderMGame():renderGame()}
@@ -5394,8 +5518,8 @@ function renderLearn(){
   };
   list();
   $('#q').oninput=e=>{U.learnQ=e.target.value;list()};
-  app.querySelectorAll('[data-cat]').forEach(b=>b.onclick=()=>{U.learnCat=b.dataset.cat;renderLearn()});
-  app.querySelectorAll('[data-len]').forEach(b=>b.onclick=()=>{S.lenPref=b.dataset.len;save();renderLearn()});
+  app.querySelectorAll('[data-cat]').forEach(b=>b.onclick=()=>{U.learnCat=b.dataset.cat;renderLearn();fadeIn($('#list'))});
+  app.querySelectorAll('[data-len]').forEach(b=>b.onclick=()=>{S.lenPref=b.dataset.len;save();renderLearn();fadeIn($('#list'))});
 }
 
 /* =========================================================
@@ -5431,7 +5555,7 @@ function renderLesson(){
   if(!LS.ok&&st.t==='play')h+=`<button class="btn sec" id="rstB">↺ ${tr('Znovu','Retry')}</button>`;
   if(LS.ok)h+=`<button class="btn pop" id="nextB">${LS.i===n-1?(l.daily?tr("Hotovo 🎉","Done 🎉"):tr("Dokončit lekci 🎉","Finish lesson 🎉")):tr('Pokračovat →','Continue →')}</button>`;
   h+='</div>';
-  app.innerHTML=h;
+  setAppKeep(h,'#bw');
   $('#xl').onclick=()=>{LS=null;U.screen=null;render()};
   if(LS.g){
     const flip=(LS.side||LS.g.turn)==='b';
@@ -5643,7 +5767,7 @@ function renderGame(){
   set('#gThink',G.thinking?tr('přemýšlí…','thinking…'):'');
   set('#gstat',G.status||(G.g.turn===G.me&&!G.over?tr('Jsi na tahu','Your move'):''));
   if(G.course)set('#gBan',gambitBanner());
-  if(app._mlN!==G.sans.length){app._mlN=G.sans.length;const ml=$('#ml');ml.innerHTML=G.sans.map((s,i)=>(i%2===0?`<b>${i/2+1}.</b> `:'')+s).join(' ');ml.scrollTop=ml.scrollHeight}
+  if(app._mlN!==G.sans.length){app._mlN=G.sans.length;const ml=$('#ml');ml.innerHTML=G.sans.map((s,i)=>(i%2===0?`<b>${i/2+1}.</b> `:'')+s).join(' ');requestAnimationFrame(()=>{ml.scrollTop=ml.scrollHeight})}
   clkPaint();slowWatch();
 }
 function bindGame(){
@@ -5656,7 +5780,7 @@ function bindGame(){
     const g0=G,ply=G.sans.length;G.thinking=true;G.status=tr('Hledám nejlepší tah…','Looking for the best move…');renderGame();
     bestMoveA(G.g,800).then(m=>{if(G!==g0||G.over||G.sans.length!==ply)return;G.thinking=false;G.hint=m?[m.from,m.to]:null;G.status=tr('Zeleně je dobrý tah.','A good move is shown in green.');renderGame()})};
   $('#undoG').onclick=()=>{if(G.over||noClk()||G.thinking)return;let n=G.g.turn===G.me?2:1;if(G.sans.length<n)return;
-    for(let i=0;i<n;i++){G.g.undo();G.sans.pop();G.keys.pop()}G.undos++;G.bPrev=null;if(G.chatPly>G.sans.length)G.chatPly=G.sans.length;G.hint=null;G.last=G.g.hist.length?G.g.hist[G.g.hist.length-1].m:null;skipAnim(G.g,G.last);G.status=tr('Tah vrácen.','Move undone.');renderGame()};
+    for(let i=0;i<n;i++){G.g.undo();G.sans.pop();G.keys.pop()}G.undos++;G.bPrev=null;if(G.chatPly>G.sans.length)G.chatPly=G.sans.length;G.hint=null;G.last=G.g.hist.length?G.g.hist[G.g.hist.length-1].m:null;G.status=tr('Tah vrácen.','Move undone.');renderGame()};
   {const db=$('#drawB');if(db)db.onclick=botDrawOffer}
   $('#resG').onclick=()=>{if(G.over)return;const o=modal(`<h2>${tr('Vzdát partii?','Resign the game?')}</h2><div class="row"><button class="btn sec" id="n">${tr('Ne','No')}</button><button class="btn" id="y">${tr('Vzdát','Resign')}</button></div>`);
     o.querySelector('#n').onclick=()=>o.remove();o.querySelector('#y').onclick=()=>{o.remove();if(G&&!G.over)endGame('loss',tr('Vzdal jsi partii.','You resigned.'))}};
@@ -6329,7 +6453,8 @@ function renderReview(){
   h+=`<div class="row rvnav"><button class="btn sec sm" data-rv="0">⏮</button><button class="btn sec sm" data-rv="-1">◀</button><button class="btn sec sm" data-rv="1">▶</button><button class="btn sec sm" data-rv="9999">⏭</button></div>`;
   let ml='';for(let k=0;k<N;k++){if(k%2===0)ml+=`<span class="rvno">${k/2+1}.</span>`;const c=an.moves[k];ml+=`<button class="rvm ${k+1===i?'on':''}" data-ply="${k+1}">${c?rvBadge(c.cls):''}${esc(rec.sans[k])}</button>`}
   h+=`<div class="card rvlist">${ml}</div>`;
-  app.innerHTML=h;
+  app.querySelectorAll('#rvb .rvcorner').forEach(x=>x.remove());
+  setAppKeep(h,'.rvrow');
   /* šachovnice v pozici i + šipka nejlepšího tahu + odznak na cílovém poli */
   const g=rvGame(rec,i),last=g.hist.length?g.hist[g.hist.length-1].m:null;
   const arrows=x&&x.best&&x.bf>=0&&!['best','brilliant','great','book'].includes(x.cls)?[sqName(x.bf)+sqName(x.bt)]:[];
@@ -6435,7 +6560,7 @@ function renderWardrobe(){
    <div class="center small muted" style="margin-bottom:8px">${tr(`Máš ${own} z ${ITEMS.length} věcí`,`You have ${own} of ${ITEMS.length} items`)}</div>
    <div class="slots">${SLOTS.map(s=>`<button class="chip ${U.slot===s.id?'on':''}" data-slot="${s.id}">${s.ic} ${nN(s)}</button>`).join('')}</div><div id="wItems"></div>`;
   app.innerHTML=h;
-  app.querySelectorAll('[data-slot]').forEach(b=>b.onclick=()=>{U.slot=b.dataset.slot;renderWardrobe()});
+  app.querySelectorAll('[data-slot]').forEach(b=>b.onclick=()=>{U.slot=b.dataset.slot;renderWardrobe();fadeIn($('#wItems'))});
   const box=$('#wItems');
   if(U.slot==='body'){bodyEditor(box,()=>{$('#wPrev').innerHTML=avatarSVG(S.look)});return}
   if(U.slot==='pose'){
@@ -6520,7 +6645,8 @@ function renderProfile(){
     <div class="setrow"><span>${tr('Jazyk','Language')}</span><span class="chips" style="flex:none;padding:0"><button class="chip ${S.lang==='cs'?'on':''}" data-lang="cs">🇨🇿 Čeština</button><button class="chip ${S.lang==='en'?'on':''}" data-lang="en">🇬🇧 English</button></span></div>
     <div class="setrow"><span>${tr('Světlý režim','Light mode')}</span><button class="theme-sw" onclick="toggleTheme()" aria-label="${tr('Přepnout režim','Toggle theme')}"></button></div>
     <div class="setrow"><span>${tr('Zvuky tahů','Move sounds')}</span><button class="chip ${S.sound!==false?'on':''}" id="sndT">${S.sound!==false?tr('🔊 Zapnuto','🔊 On'):tr('🔇 Vypnuto','🔇 Off')}</button></div>
-    <div class="setrow"><span>${tr('Úsporný režim','Performance mode')}<div class="small muted" style="font-weight:400">${tr('Bez rozmazání, září, najíždění sekcí a těžkých textur – svižnější na slabším telefonu.','No blur, glows, section animations or heavy textures – smoother on a weaker phone.')}${S.perf==null?' '+tr('(Teď nastaveno automaticky.)','(Currently set automatically.)'):''}</div></span><button class="chip ${perfOn()?'on':''}" id="perfT" style="flex:none">${perfOn()?tr('⚡ Zapnuto','⚡ On'):tr('Vypnuto','Off')}</button></div>
+    <div class="setrow"><span>${tr('Úsporný režim','Performance mode')}<div class="small muted" style="font-weight:400">${tr('Bez rozmazání, září, velkých stínů, těžkých textur a nekonečných animací – svižnější na slabším telefonu. Krátké animace (posun figur, odezva tlačítek, přechody) zůstanou.','No blur, glows, big shadows, heavy textures or looping animations – smoother on a weaker phone. Short animations (moving pieces, button feedback, transitions) stay.')}${S.perf==null?' '+tr('(Teď nastaveno automaticky.)','(Currently set automatically.)'):''}</div></span><button class="chip ${perfOn()?'on':''}" id="perfT" style="flex:none">${perfOn()?tr('⚡ Zapnuto','⚡ On'):tr('Vypnuto','Off')}</button></div>
+    <div class="setrow" style="flex-wrap:wrap"><span>${tr('Animace','Animations')}<div class="small muted" style="font-weight:400">${tr('Plné = figury jezdí po šachovnici, obrazovky se plynule přepínají. Omezené = rychlejší posun figur a jen prolínání. Vypnuté = vše hned.','Full = pieces glide across the board, screens switch smoothly. Reduced = faster piece moves and fades only. Off = everything instantly.')}${S.anim==null&&animLvl()<2?' '+tr('(Omezené podle nastavení telefonu.)','(Reduced because of your phone settings.)'):''}</div></span><div class="chips" id="animT" style="flex:none;margin-top:6px">${[['full',tr('Plné','Full')],['reduced',tr('Omezené','Reduced')],['off',tr('Vypnuté','Off')]].map(([k,n])=>`<button class="chip ${(['off','reduced','full'][animLvl()])===k?'on':''}" data-anim="${k}">${n}</button>`).join('')}</div></div>
     <div class="setrow"><span>${tr('Komentáře botů','Bot chat')}</span>
 <button class="chip ${S.botChat!==false?'on':''}" id="chatT">${S.botChat!==false?tr('💬 Zapnuto','💬 On'):tr('🔕 Vypnuto','🔕 Off')}</button></div>
     ${reminderCard()}
@@ -6542,6 +6668,7 @@ function renderProfile(){
   app.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
   if($('#chatT'))$('#chatT').onclick=()=>{S.botChat=S.botChat===false;save();renderProfile()};
   if($('#perfT'))$('#perfT').onclick=()=>{S.perf=!perfOn();save();applyTheme();renderProfile()};
+  app.querySelectorAll('[data-anim]').forEach(b=>b.onclick=()=>{S.anim=b.dataset.anim;save();applyTheme();renderProfile()});
   bindReminder();if($('#sndT'))$('#sndT').onclick=()=>{S.sound=S.sound===false;save();renderProfile();if(S.sound)sfxKnock(curMat(),{vol:.7})};
   app.querySelectorAll('[data-appicon]').forEach(b=>b.onclick=()=>{S.appIcon=b.dataset.appicon;save();setAppIcons();renderProfile();toast(tr('✅ Ikona změněna','✅ Icon changed'))});
   app.querySelectorAll('[data-ach]').forEach(b=>b.onclick=()=>{const a=ACHS.find(x=>x.id===b.dataset.ach);
@@ -7011,7 +7138,7 @@ function renderMGame(){
   }
   const set=(id,v)=>{const e=$(id);if(e&&e._h!==v){e._h=v;e.innerHTML=v}};
   set('#gstat',G.status||(G.over?'':G.g.turn===G.me?tr('Jsi na tahu','Your move'):tr('Soupeř přemýšlí…','Opponent is thinking…')));
-  if(app._mlN!==G.sans.length){app._mlN=G.sans.length;const ml=$('#ml');ml.innerHTML=G.sans.map((s,i)=>(i%2===0?`<b>${i/2+1}.</b> `:'')+s).join(' ');ml.scrollTop=ml.scrollHeight}
+  if(app._mlN!==G.sans.length){app._mlN=G.sans.length;const ml=$('#ml');ml.innerHTML=G.sans.map((s,i)=>(i%2===0?`<b>${i/2+1}.</b> `:'')+s).join(' ');requestAnimationFrame(()=>{ml.scrollTop=ml.scrollHeight})}
   clkPaint();mtPaint()}
 /* ---- lobby (záložka Zápas) ---- */
 function mtStatHTML(){const s=MT.st,nm=MT.opp?esc(MT.opp.name):'',dot=(c,t)=>`<i style="background:${c}"></i><span>${t}</span>`;
