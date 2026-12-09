@@ -814,6 +814,48 @@ body.perf .badge.locked .bi{filter:none}
 body.perf .appico,body.perf .icprev,body.perf .pc.s,body.perf .pc.s svg{filter:none!important}
 body.perf [data-bs] .sq{background-image:none!important}
 body.perf.themefx,body.perf.themefx *{transition:none!important}
+/* =====================================================================
+   ITERACE 9b – zápasy s kamarády (záložka Zápas, 6 záložek v liště)
+   ===================================================================== */
+.nav button{min-width:0;white-space:nowrap}
+@media (max-width:430px){.nav .in{padding:5px;gap:0}.nav button{font-size:10px;letter-spacing:0}}
+.mstat{display:flex;align-items:flex-start;gap:10px;margin:12px 0 4px;padding:12px 14px;border-radius:18px;background:var(--surf);font-size:14px;line-height:1.4}
+.mstat i{flex:none;width:10px;height:10px;border-radius:50%;margin-top:5px}
+.mstat span{flex:1;min-width:0}
+.mcode{font-size:38px;font-weight:900;letter-spacing:.1em;text-align:center;padding:16px 8px;border-radius:22px;background:var(--surf);font-variant-numeric:tabular-nums;color:var(--text);user-select:all;-webkit-user-select:all}
+.mjoin{display:flex;gap:8px}
+.mjoin input{flex:1;min-width:0;font:inherit;font-size:22px;font-weight:800;letter-spacing:.08em;text-align:center;text-transform:uppercase;color:var(--text);background:var(--surf2);border:0;border-radius:16px;padding:10px 6px;box-sizing:border-box}
+.mjoin input::placeholder{color:var(--muted);opacity:.5;font-weight:700}
+.mjoin input:focus{outline:2px solid var(--acc)}
+.mjoin .btn{flex:none;width:auto;padding-left:18px;padding-right:18px}
+.msteps{margin:0;padding-left:22px;line-height:1.5;font-size:14px}
+.msteps li{margin:5px 0}
+.mpeer{background:var(--surf);border-radius:22px;padding:14px!important;margin-top:10px}
+.mfrow{display:flex;align-items:center;gap:10px;padding:9px 2px;box-shadow:inset 0 -1px 0 var(--hair)}
+.mfrow b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mfs{font-weight:800;font-variant-numeric:tabular-nums}.mfs i{font-style:normal}
+.mclaim{display:inline-block;margin-left:6px;padding:3px 10px;border-radius:99px;background:var(--surf2);color:var(--text);font-weight:700;font-size:12px}
+.clog{max-height:34vh;min-height:90px;overflow-y:auto;display:flex;flex-direction:column;gap:6px;padding:10px;border-radius:14px;background:var(--surf2);margin-top:10px}
+.cmsg{display:flex}.cmsg span{max-width:82%;padding:7px 11px;border-radius:14px 14px 14px 4px;background:var(--surf);font-size:14px;line-height:1.3;overflow-wrap:anywhere}
+.cmsg.me{justify-content:flex-end}.cmsg.me span{background:rgba(var(--accRGB),.28);border-radius:14px 14px 4px 14px}
+.cin{flex:1;min-width:0;height:42px;border-radius:14px;border:1px solid var(--hair);background:var(--surf2);color:var(--text);padding:0 12px;font-size:16px;outline:none}
+.cdot{display:none;width:8px;height:8px;border-radius:50%;background:var(--bad);margin-left:6px;vertical-align:middle}
+.mchat{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:10px}
+.mchat button{padding:10px 8px;border-radius:14px;background:var(--surf2);color:var(--text);font-weight:600;font-size:13.5px;line-height:1.2}
+.mchat button:active{transform:scale(.96)}
+.mchat.emo{grid-template-columns:repeat(8,1fr)}.mchat.emo button{padding:8px 0;font-size:20px}
+.say a{color:var(--acc);word-break:break-all}
+.mcode{white-space:nowrap}
+#mLink{display:flex;flex-wrap:wrap;align-items:center;gap:3px 6px}#mLink .mclaim{margin-left:0}
+@media (max-width:400px){.mcode{font-size:31px;letter-spacing:.06em}.mjoin input{font-size:18px;letter-spacing:.04em}.mjoin .btn{padding-left:13px;padding-right:13px}}
+.mvs{position:fixed;inset:0;z-index:55;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(6,6,12,.6);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);animation:fade .22s}
+.mvsin{display:flex;align-items:center;gap:12px;width:100%;max-width:380px;padding:22px 14px;border-radius:28px;background:var(--card);box-shadow:var(--shadow);animation:pop .32s var(--ease)}
+.mvsp{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center}
+.mvsp .avatarbox{width:84px;height:104px;border-radius:24px}
+.mvsp b{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:16px}
+.mvsp span{font-size:12.5px;color:var(--muted)}
+.mvsv{flex:none;font-size:26px;font-weight:900;color:var(--acc);letter-spacing:.04em}
+body.perf .mvs{-webkit-backdrop-filter:none;backdrop-filter:none;animation:none;background:rgba(6,6,12,.8)}body.perf .mvsin{animation:none}
 </style>
 
 </head>
@@ -823,6 +865,7 @@ body.perf.themefx,body.perf.themefx *{transition:none!important}
   <button data-tab="home"><span></span>Domů</button>
   <button data-tab="learn"><span></span>Lekce</button>
   <button data-tab="play"><span></span>Hrát</button>
+  <button data-tab="match"><span></span>Zápas</button>
   <button data-tab="wardrobe"><span></span>Šatník</button>
   <button data-tab="profile"><span></span>Profil</button>
 </div></nav>
@@ -3202,6 +3245,10 @@ const ACHS=[
  {id:'clk_bullet',ic:'⚡',n:'Bleskař',d:'Vyhraj partii na 1 minutu',en:'Bullet winner',dEn:'Win a 1-minute game',f:s=>(s.st.bulletWins||0)>=1},
  {id:'clk_flag',ic:'⏱️',n:'Spadlý praporek',d:'Vyhraj na čas – botovi dojdou hodiny',en:'Flag fall',dEn:'Win on time – the bot runs out of clock',f:s=>(s.st.timeWins||0)>=1},
  {id:'clk_clutch',ic:'😅',n:'O chlup',d:'Vyhraj partii na čas, když ti zbývá méně než 5 sekund',en:'By a whisker',dEn:'Win a timed game with under 5 seconds left',f:s=>(s.st.clutch||0)>=1},
+ /* iterace 9b: zápasy s kamarády */
+ {id:'friend1',ic:'👥',n:'Parťák',d:'Odehraj první zápas s kamarádem',en:'Buddy up',dEn:'Play your first match against a friend',f:s=>(s.st.fGames||0)>=1},
+ {id:'friend10',ic:'🤜',n:'Stálí soupeři',d:'Odehraj 10 zápasů s kamarády',en:'Regular rivals',dEn:'Play 10 matches against friends',f:s=>(s.st.fGames||0)>=10},
+ {id:'friend_win',ic:'🥇',n:'Král party',d:'Vyhraj zápas s kamarádem',en:'King of the crew',dEn:'Win a match against a friend',f:s=>(s.st.fWins||0)>=1},
 
  {id:'L_all',leg:1,ic:'🌟',n:'Sběratel všeho',d:'Získej všechny ostatní odznaky',en:'Completionist',dEn:'Earn every other badge',p:s=>[ACHS.filter(a=>a.id!=='L_all'&&s.ach[a.id]).length,ACHS.length-1],f:s=>ACHS.every(a=>a.id==='L_all'||s.ach[a.id])}
 ];
@@ -3309,6 +3356,8 @@ const TITLES=[
  {id:'t_cwins',t:'Pán posuvníku',en:'Slider Master',cond:'x:cWins:10'},
  {id:'t_bullet',t:'Bleskový hráč',en:'Bullet Master',cond:'a:clk_bullet'},
  {id:'t_clutch',t:'Na poslední chvíli',en:'Clutch King',cond:'a:clk_clutch'},
+ {id:'t_friend',t:'Férový soupeř',en:'Good Sport',cond:'a:friend10'},
+ {id:'t_fwin',t:'Postrach kamarádů',en:'Friend Slayer',cond:'a:friend_win'},
  /* ---- Legendární tituly (leg:1 = zlatý vzhled) ---- */
  {id:'t_rook',leg:1,t:'He sacrifices THE ROOK!',en:'He sacrifices THE ROOK!',cond:'x:rookSacWins:25'},
  {id:'t_veteran',leg:1,t:'Šachový veterán',en:'Chess Veteran',cond:'s365'},
@@ -4089,9 +4138,11 @@ const BOT_VB="46 0 108 135",FACE_VB='70 2 60 75',HAIR_VB='64 0 72 84',POSE_VB='-
 /* =========================================================
    STAV A UKLÁDÁNÍ
    ========================================================= */
-const KEY='simplechess_v1';
+/* ladění zápasů: ?p=2 = druhý „hráč“ ve stejném prohlížeči (vlastní klíč úložiště), jen pro testy */
+const P_DBG=(()=>{try{return (location.search.match(/[?&]p=(\d)/)||[])[1]||''}catch(e){return ''}})();
+const KEY='simplechess_v1'+(P_DBG?'_p'+P_DBG:'');
 const DEF=()=>({v:1,onb:false,name:'',lang:'cs',theme:'dark',design:'purple',appIcon:'king',boardSet:'theme',pieceSet:'classic',eloHist:[],worn:{},elo:400,prof:{},streak:{count:0,best:0,last:null},days:{},done:{},
-  st:{lessons:0,puzzles:0,games:0,wins:0,losses:0,draws:0,winBlack:0,quick:0,fast20:0,winStreak:0,bestWinStreak:0,designChg:0,cBest:0,cWins:0},beat:{},cElo:{},cBeat:{},ach:{},seen:{},lenPref:'all',
+  st:{lessons:0,puzzles:0,games:0,wins:0,losses:0,draws:0,winBlack:0,quick:0,fast20:0,winStreak:0,bestWinStreak:0,designChg:0,cBest:0,cWins:0,fGames:0,fWins:0},beat:{},cElo:{},cBeat:{},ach:{},seen:{},lenPref:'all',
   look:{g:'m',skin:0,hair:'short',hairC:'#2b1a10',hairC2:null,face:0,expr:'smile',beard:null,pose:'stand',hat:null,glasses:null,eyes:null,mask:null,shirt:'tee_w',hoodie:null,pants:'jeans_b',shoes:'sh_black',neck:null,bracelet:null,bg:'bg_default'},
   play:{bot:0,lvl:0,color:'w'},courses:{}});
 /* funguje localStorage doopravdy? (zápis + čtení) – v některých prohlížečích / soukromém režimu ne */
@@ -4106,6 +4157,7 @@ if(!S.courses||typeof S.courses!=='object')S.courses={};
 if(!S.cElo||typeof S.cElo!=='object')S.cElo={};if(!S.cBeat||typeof S.cBeat!=='object')S.cBeat={};if(!S.beat||typeof S.beat!=='object')S.beat={};if(!S.play||typeof S.play!=='object'||!BOTS[S.play.bot]||BOTS[S.play.bot].custom)S.play={bot:0,lvl:0,color:(S.play&&S.play.color)||'w'};
 if(!S.tried||typeof S.tried!=='object')S.tried={};S.tried.B=S.tried.B||{};S.tried.P=S.tried.P||{};S.tried.B[S.boardSet||'theme']=1;S.tried.P[S.pieceSet||'classic']=1;
 try{if(!DESIGNS.some(x=>x.id===S.design))S.design='purple'}catch(e){}   // DESIGNS se definuje níž – při prvním spuštění kontrola znovu za DESIGNS
+if(!S.friends||typeof S.friends!=='object'||Array.isArray(S.friends))S.friends={};if(!S.mt||typeof S.mt!=='object')S.mt={color:'r'};
 if(!Array.isArray(S.eloHist))S.eloHist=[];if(!S.worn||typeof S.worn!=='object')S.worn={};
 }
 normS();
@@ -4945,7 +4997,7 @@ function topbar(title){
   return `<div class="top"><div class="logo">${title||`<span class="appico" style="width:30px;height:30px">${ICON_SVG}</span> Simple <b>Chess</b>`}</div>
    <div class="row" style="flex:none;gap:8px">${RISKY&&!IN_CLAUDE&&U.tab==='home'&&!U.screen?`<button class="iconbtn" id="topBk" aria-label="${tr('Uložit postup do souboru','Save progress to a file')}" title="${tr('Uložit postup do souboru','Save progress to a file')}">💾</button>`:''}<span class="pill" title="${tr('Denní série','Daily streak')}">🔥 ${st}</span><button class="iconbtn" onclick="toggleTheme()" aria-label="${tr('Přepnout režim','Toggle theme')}">${S.theme==='light'?'🌙':'☀️'}</button></div></div>`;
 }
-const NAV={home:['r','Domů','Home'],learn:['b','Lekce','Lessons'],play:['n','Hrát','Play'],wardrobe:['q','Šatník','Wardrobe'],profile:['k','Profil','Profile']};
+const NAV={home:['r','Domů','Home'],learn:['b','Lekce','Lessons'],play:['n','Hrát','Play'],match:['p','Zápas','Match'],wardrobe:['q','Šatník','Wardrobe'],profile:['k','Profil','Profile']};
 /* plynulý přechod obrazovek: animace jen když se změní obrazovka (klíč), ne při každém překreslení */
 let _viewKey=null;
 function enter(key){if(key===_viewKey)return;_viewKey=key;app.classList.remove('vin');void app.offsetWidth;app.classList.add('vin')}
@@ -4956,11 +5008,11 @@ function render(){
   nav.querySelectorAll('button').forEach(b=>{const n=NAV[b.dataset.tab];b.innerHTML=`<span>${pc(n[0])}</span>${tr(n[1],n[2])}`});
   if(!S.onb){nav.style.display='none';enter('onb'+U.onb+(U.onbStarted?1:0));return renderOnb()}
   if(U.screen==='lesson'){nav.style.display='none';return renderLesson()}
-  if(U.screen==='game'){nav.style.display='none';enter('game');return renderGame()}
+  if(U.screen==='game'){nav.style.display='none';enter('game');return G&&G.friend?renderMGame():renderGame()}
   if(U.screen==='review'){nav.style.display='none';enter('review');return renderReview()}
   nav.style.display='';enter(U.tab==='learn'&&U.course?'C'+U.course:U.tab);
   nav.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.tab===U.tab));
-  ({home:renderHome,learn:renderLearn,play:renderPlay,wardrobe:renderWardrobe,profile:renderProfile})[U.tab]();
+  ({home:renderHome,learn:renderLearn,play:renderPlay,match:renderMatch,wardrobe:renderWardrobe,profile:renderProfile})[U.tab]();
 }
 
 /* =========================================================
@@ -5578,7 +5630,7 @@ function renderGame(){
     h+=`<div class="boardwrap" id="bw"></div>`;
     h+=`<div class="row gme" style="gap:10px;margin-top:4px"><div class="avatarbox" style="flex:none;width:44px;height:54px;border-radius:10px">${avatarSVG(S.look,FACE_VB)}</div><div style="flex:1;min-width:0"><b>${esc(S.name)}</b> <span class="small muted">· ${G.me==='w'?tr('bílé','white'):tr('černé','black')} · ${S.elo} Elo</span>${titleHTML()}<div class="small" id="gstat" style="min-height:18px;color:var(--muted)"></div></div>${cb('clkP')}</div>`;
     h+=`<div class="movelist" id="ml"></div>`;
-    h+=`<div class="row"><button class="btn sec sm ${clk?'off':''}" id="hintG">💡 ${tr('Nápověda','Hint')}</button><button class="btn sec sm ${clk?'off':''}" id="undoG">↶ ${tr('Zpět','Undo')}</button><button class="btn sec sm" id="resG">🏳️ ${tr('Vzdát','Resign')}</button></div>`;
+    h+=`<div class="row"><button class="btn sec sm ${clk?'off':''}" id="hintG">💡 ${tr('Nápověda','Hint')}</button><button class="btn sec sm ${clk?'off':''}" id="undoG">↶ ${tr('Zpět','Undo')}</button></div><div class="row" style="margin-top:8px"><button class="btn sec sm" id="drawB">🤝 ${tr('Nabídnout remízu','Offer draw')}</button><button class="btn sec sm" id="resG">🏳️ ${tr('Vzdát se','Resign')}</button></div>`;
     if(clk)h+=`<div class="small muted center" style="margin-top:8px">⏱ ${tcLabel(clk)} · ${tr('v partii na čas nejde nápověda ani vracení tahů','no hints or undo in timed games')}</div>`;
     app.innerHTML=h;app._g=G;app._ck=G.chat?G.chat.at:0;app._mlN=-1;
     G.ctl=boardCtl($("#bw"),{g:G.g,flip:G.me==="b",last:G.last,hint:G.hint,wrong:G.wrong,drawn:G.over&&G.res==="draw",mySide:()=>(G&&!G.over&&!G.thinking)?G.me:null,onMove:userGameMove});
@@ -5605,6 +5657,7 @@ function bindGame(){
     bestMoveA(G.g,800).then(m=>{if(G!==g0||G.over||G.sans.length!==ply)return;G.thinking=false;G.hint=m?[m.from,m.to]:null;G.status=tr('Zeleně je dobrý tah.','A good move is shown in green.');renderGame()})};
   $('#undoG').onclick=()=>{if(G.over||noClk()||G.thinking)return;let n=G.g.turn===G.me?2:1;if(G.sans.length<n)return;
     for(let i=0;i<n;i++){G.g.undo();G.sans.pop();G.keys.pop()}G.undos++;G.bPrev=null;if(G.chatPly>G.sans.length)G.chatPly=G.sans.length;G.hint=null;G.last=G.g.hist.length?G.g.hist[G.g.hist.length-1].m:null;skipAnim(G.g,G.last);G.status=tr('Tah vrácen.','Move undone.');renderGame()};
+  {const db=$('#drawB');if(db)db.onclick=botDrawOffer}
   $('#resG').onclick=()=>{if(G.over)return;const o=modal(`<h2>${tr('Vzdát partii?','Resign the game?')}</h2><div class="row"><button class="btn sec" id="n">${tr('Ne','No')}</button><button class="btn" id="y">${tr('Vzdát','Resign')}</button></div>`);
     o.querySelector('#n').onclick=()=>o.remove();o.querySelector('#y').onclick=()=>{o.remove();if(G&&!G.over)endGame('loss',tr('Vzdal jsi partii.','You resigned.'))}};
 }
@@ -5666,6 +5719,7 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 const lacksMate=(g,sd)=>{const m=g.material()[sd];return m.length===0||(m.length===1&&(m[0]==='n'||m[0]==='b'))};
 /* sd došel čas: prohra na čas; když soupeř nemá čím dát mat (jen král / král + lehká figura), je to remíza */
 function clkFlag(sd){
+  if(G.friend)return mtFlag(sd);
   const c=G.clk;c[sd]=0;c.run=null;clkStop();engCancel();G.flag=sd;const opp=sd==='w'?'b':'w',mine=sd===G.me;
   document.querySelectorAll('.overlay').forEach(o=>o.remove());clkPaint();
   if(lacksMate(G.g,opp))endGame('draw',mine?tr('Došel ti čas, ale bot už nemá čím dát mat – remíza. ⏱','Your time ran out, but the bot cannot checkmate – draw. ⏱'):tr('Botovi došel čas, ale ty už nemáš čím dát mat – remíza. ⏱','The bot ran out of time, but you cannot checkmate – draw. ⏱'));
@@ -6030,7 +6084,7 @@ function chatLine(bot,k,rep){const P=(CHAT[bot]||{})[k];if(!P||!P.length)return 
   return tr(P[i][0],P[i][1]).replace(/\{a\}/g,f?'a':'').replace(/\{y\}/g,f?'á':'ý').replace(/\{o\}/g,(G&&G.openName)||tr('tohle zahájení','this opening'))}
 /* force = start/konec/dlouhé čekání (bez limitu); jinak max 1 bublina za 2 půltahy (iterace 8d, dřív 4) */
 function botSay(k,force){
-  if(!G||!chatOn())return false;const ply=G.sans.length;
+  if(!G||G.friend||!chatOn())return false;const ply=G.sans.length;
   if(!force&&G.chatPly!=null&&ply-G.chatPly<2)return false;
   const t=chatLine(G.bot,k,k==='start');if(!t)return false;
   G.chat={t,at:Date.now(),k};G.chatPly=ply;
@@ -6142,7 +6196,8 @@ function bookSet(){
 /* uložit partii (SAN; pozice se přehrají) */
 function logGame(res){
   if(!G||G.sans.length<2)return null;
-  const rec={id:Date.now(),d:today(),me:G.me,bot:G.bot,lvl:G.lvl,elo:G.elo,res,sans:G.sans.slice(),course:G.course?G.course.id:null};
+  const rec=G.friend?{id:Date.now(),d:today(),me:G.me,bot:-1,friend:G.opp.name,lvl:-1,elo:0,res,sans:G.sans.slice(),course:null}
+    :{id:Date.now(),d:today(),me:G.me,bot:G.bot,lvl:G.lvl,elo:G.elo,res,sans:G.sans.slice(),course:G.course?G.course.id:null};
   if(G.clk){rec.tc=[G.clk.m,G.clk.i];if(G.flag)rec.end='time'}
   S.gameLog=(S.gameLog||[]);S.gameLog.unshift(rec);if(S.gameLog.length>10)S.gameLog.length=10;
   return rec;
@@ -6254,8 +6309,8 @@ function rvGraph(an,cur){
 }
 function renderReview(){
   if(!RV){U.screen=null;return render()}
-  const rec=RV.rec,an=RV.an,N=rec.sans.length,i=RV.i,b=BOTS[rec.bot]||BOTS[0];
-  let h=`<div class="top"><button class="iconbtn" id="rvx">✕</button><div style="flex:1;margin-left:10px"><b>🔍 ${tr('Rozbor partie','Game review')}</b><div class="small muted">${tr('ty','you')} (${rec.me==='w'?tr('bílé','white'):tr('černé','black')}) vs ${b.name} ${rec.elo} · ${rec.res==='win'?tr('výhra','win'):rec.res==='draw'?tr('remíza','draw'):tr('prohra','loss')}${rec.end==='time'?' '+tr('na čas','on time'):''}${rec.tc?' · ⏱ '+tcLabel(rec.tc):''}</div></div></div>`;
+  const rec=RV.rec,an=RV.an,N=rec.sans.length,i=RV.i,b=rec.friend?{name:'👥 '+esc(rec.friend)}:(BOTS[rec.bot]||BOTS[0]);
+  let h=`<div class="top"><button class="iconbtn" id="rvx">✕</button><div style="flex:1;margin-left:10px"><b>🔍 ${tr('Rozbor partie','Game review')}</b><div class="small muted">${tr('ty','you')} (${rec.me==='w'?tr('bílé','white'):tr('černé','black')}) vs ${b.name} ${rec.friend?'':rec.elo} · ${rec.res==='win'?tr('výhra','win'):rec.res==='draw'?tr('remíza','draw'):tr('prohra','loss')}${rec.end==='time'?' '+tr('na čas','on time'):''}${rec.tc?' · ⏱ '+tcLabel(rec.tc):''}</div></div></div>`;
   if(RV.busy||!an){
     h+=`<div class="card center"><div style="font-size:30px">🔍</div><b>${tr('Počítač prochází partii…','The engine is going through the game…')}</b><div class="small muted" style="margin:4px 0 10px">${N} ${plx(N,'půltah','půltahy','půltahů','ply','plies')} · ${tr('může to chvilku trvat','this may take a moment')}</div>
       <div class="prog"><i id="rvprog" style="width:${Math.round(RV.prog*100)}%;transition:width .2s"></i></div><div class="small muted" id="rvpt" style="margin-top:6px">${Math.round(RV.prog*100)} %</div></div>`;
@@ -6304,9 +6359,9 @@ function bindRv(o){const b=o.querySelector('#rvGo');if(b)b.onclick=()=>{o.remove
 /* seznam posledních partií (Hrát) */
 function gameLogCard(){
   const L=S.gameLog||[];if(!L.length)return '';
-  return `<div class="sechead">🔍 ${tr('ROZBOR POSLEDNÍCH PARTIÍ','REVIEW RECENT GAMES')}</div><div class="card" style="padding:8px 12px">`+L.map((r,k)=>{const b=BOTS[r.bot]||BOTS[0];const ic=r.res==='win'?'🏆':r.res==='draw'?'🤝':'😤';
+  return `<div class="sechead">🔍 ${tr('ROZBOR POSLEDNÍCH PARTIÍ','REVIEW RECENT GAMES')}</div><div class="card" style="padding:8px 12px">`+L.map((r,k)=>{const b=r.friend?{name:'👥 '+esc(r.friend)}:(BOTS[r.bot]||BOTS[0]);const ic=r.res==='win'?'🏆':r.res==='draw'?'🤝':'😤';
     const acc=r.an?` · ${(r.me==='w'?r.an.w:r.an.b).acc.toFixed(0)} %`:'';
-    return `<button class="trow" data-glog="${k}" style="width:100%"><span style="flex:1;text-align:left">${ic} ${b.name} ${r.elo} · ${Math.ceil(r.sans.length/2)} ${plx(Math.ceil(r.sans.length/2),'tah','tahy','tahů','move','moves')}${acc}<div class="small muted">${r.d}${r.course?' · 📂':''}${r.tc?' · ⏱ '+tcLabel(r.tc)+(r.end==='time'?' · '+tr('na čas','on time'):''):''}</div></span><span>🔍</span></button>`}).join('')+'</div>';
+    return `<button class="trow" data-glog="${k}" style="width:100%"><span style="flex:1;text-align:left">${ic} ${b.name} ${r.friend?'':r.elo} · ${Math.ceil(r.sans.length/2)} ${plx(Math.ceil(r.sans.length/2),'tah','tahy','tahů','move','moves')}${acc}<div class="small muted">${r.d}${r.course?' · 📂':''}${r.tc?' · ⏱ '+tcLabel(r.tc)+(r.end==='time'?' · '+tr('na čas','on time'):''):''}</div></span><span>🔍</span></button>`}).join('')+'</div>';
 }
 
 function endGame(res,txt,leave){
@@ -6554,11 +6609,512 @@ function setAppIcons(){
   }catch(e){}
 }
 
+/* =========================================================
+   ZÁPAS S KAMARÁDEM (iterace 9b) – dva telefony, žádné účty, žádný vlastní server
+   Spojení: 1) veřejná služba pro předávání zpráv (MT_RELAY, ntfy) – domluva spojení + záložní cesta,
+            2) WebRTC DataChannel (přímo mezi telefony, STUN jen zjistí adresu), 3) když do ~10 s nenaskočí, hraje se přes relay.
+   Posílá se JEN: jméno, vzhled postavičky, tahy, časy hodin, čísla hlášek. Nic dalšího ze S.
+   Zpráva = {v:verze, s:odesílatel (náhodné id), n:pořadové číslo, t:typ, …}; duplicity se zahazují podle s+n.
+   Partie = G s G.friend=true (obrazovka 'game', kreslí renderMGame); stav spojení = MT.
+   ========================================================= */
+const MT_RELAY='https://ntfy.sh';                        // JEDINÉ místo s adresou služby (publish: POST /téma, odběr: /téma/sse)
+const MT_STUN=[{urls:'stun:stun.l.google.com:19302'}];
+const MT_PREFIX='simplechess-match-v1';
+const MT_VER=2,MT_APPV='9b2';
+const MT_URL='https://martinholik314.github.io/SimpleChess/';
+const MT_KEY='simplechess_match'+(P_DBG?'_p'+P_DBG:'');
+const MT_DIRECT_ONLY=true;   // 9c: tahy NIKDY přes relay – ntfy.sh jen na domluvu spojení (přání syna)
+const MT_DBG={nortc:/[?&]nortc=1/.test(location.search),force:false};   // ?nortc=1 = bez WebRTC (test záložní cesty)
+const MT_ABC='ABCDEFGHJKLMNPRSTUVWXYZ';
+const MT_CHAT=[['Ahoj! 👋','Hi! 👋'],['Hodně štěstí!','Good luck!'],['Pěkný tah!','Nice move!'],['Ups…','Oops…'],['To jsem neviděl!',"Didn't see that!"],['Díky!','Thanks!'],
+  ['Přemýšlím…','Thinking…'],['Hraj rychleji 😄','Play faster 😄'],['Šach!','Check!'],['Dobrá partie!','Good game!'],['Odveta?','Rematch?'],['Musím jít, ahoj!','Gotta go, bye!']];
+const MT_EMO=['😀','😂','😮','😢','👍','🔥','🤔','😎'];
+function mtRnd(n){const a=new Uint8Array(n);try{crypto.getRandomValues(a)}catch(e){for(let i=0;i<n;i++)a[i]=Math.random()*256}return a}
+const mtId=n=>[...mtRnd(n)].map(x=>(x%36).toString(36)).join('');
+const MT={sid:mtId(12),seq:0,seen:new Set(),code:'',room:null,es:null,esOk:false,esFail:0,since:'',st:'idle',err:'',peer:null,opp:null,pc:null,dc:null,rtcTries:0,rtcTm:0,rtcBusy:false,
+  lastRx:0,awayAt:0,q:[],pumping:false,sent:0,reMine:false,reTheirs:false,lastHc:null,helloTm:0,linkTm:0,awayTm:0,pendStart:false,resuming:false,busyAt:0,busyN:0,log:[],bad:0,kx:null,hre:null,direct:false,limAt:0,quietAt:0,probeAt:0,probeTm:0,probeFail:false,pongAt:0};
+function mtLog(d,m,p){MT.log.push(d+(p?p[0]:'')+' '+m.t+(m.k?':'+m.k:'')+(m.a?':'+m.a:''));if(MT.log.length>80)MT.log.shift()}
+/* ---- kód místnosti a témata ---- */
+function mtGen(){const r=mtRnd(18),L=i=>MT_ABC[(r[i*2]*256+r[i*2+1])%MT_ABC.length];let c=L(0)+L(1)+L(2);for(let i=0;i<4;i++)c+=(r[6+i*2]*256+r[7+i*2])%10;return c+L(7)+L(8)}
+function mtNorm(s){s=String(s||'').toUpperCase().replace(/[^A-Z0-9]/g,'');return /^[A-Z]{3}\d{4}[A-Z]{2}$/.test(s)?s:null}
+const mtFmt=c=>c?c.slice(0,3)+'-'+c.slice(3,7)+'-'+c.slice(7):'';
+function mtCode(){if(!MT.code){let c=null;try{c=mtNorm(sessionStorage.getItem(MT_KEY+'_code'))}catch(e){}MT.code=c||mtGen();try{sessionStorage.setItem(MT_KEY+'_code',MT.code)}catch(e){}}return MT.code}
+const mtHex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
+async function mtHash(s){return 'sc'+mtHex(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s))).slice(0,40)}
+/* Kód = jen „zvonek“: témata z kódu (rv) nesou pouze pozdrav (jméno, vzhled, veřejný klíč). */
+async function mtTopics(code){return {h2g:await mtHash(MT_PREFIX+'|'+code+'|h2g'),g2h:await mtHash(MT_PREFIX+'|'+code+'|g2h')}}
+async function mtRoom(code,role){const t=await mtTopics(code),tx=role==='h'?t.h2g:t.g2h,rx=role==='h'?t.g2h:t.h2g;return {code,role,tx,rx,rv:rx,rvt:tx,sess:false}}
+/* Po pozdravu si oba spočítají (ECDH P-256) společné tajemství → témata relace, která z kódu odvodit nejdou. Po zápase se zahodí. */
+async function mtKx(){const kp=await crypto.subtle.generateKey({name:'ECDH',namedCurve:'P-256'},false,['deriveBits']);
+  return {kp,pub:btoa(String.fromCharCode(...new Uint8Array(await crypto.subtle.exportKey('raw',kp.publicKey)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}}
+async function mtSess(kx,pub){const raw=Uint8Array.from(atob(String(pub).replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+  const pk=await crypto.subtle.importKey('raw',raw,{name:'ECDH',namedCurve:'P-256'},false,[]),bits=mtHex(await crypto.subtle.deriveBits({name:'ECDH',public:pk},kx.kp.privateKey,256));
+  return {h2g:await mtHash(MT_PREFIX+'|s|'+bits+'|h2g'),g2h:await mtHash(MT_PREFIX+'|s|'+bits+'|g2h')}}
+const mtTopicOk=t=>typeof t==='string'&&/^sc[0-9a-f]{40}$/.test(t);
+function mtAvail(){if(MT_DBG.force)return null;if(IN_CLAUDE)return 'claude';if(!window.EventSource||!window.fetch||!(window.crypto&&crypto.subtle)||!window.TextEncoder)return 'old';if(navigator.onLine===false)return 'off';return null}
+/* ---- čištění přijatých dat (jméno, vzhled) – jen známá pole a id, čísla v mezích ---- */
+function mtName(n){n=String(n==null?'':n).replace(/[\u0000-\u001f\u007f<>&"'`]/g,'').replace(/\s+/g,' ').trim().slice(0,16);return n||tr('Kamarád','Friend')}
+function mtLook(L){const d=DEF().look,o={},hx=v=>typeof v==='string'&&v.length<10?hex6(v):null;if(!L||typeof L!=='object')return d;
+  o.g=L.g==='f'?'f':'m';o.skin=SKINS[L.skin|0]?(L.skin|0):0;
+  o.hair=HAIRS.some(h=>h[0]===L.hair)?L.hair:d.hair;o.hairC=hx(L.hairC)||d.hairC;o.hairC2=hx(L.hairC2)||null;if(hx(L.eyeC))o.eyeC=hx(L.eyeC);
+  o.face=Math.max(0,Math.min(FACES.length-1,L.face|0));o.expr=EXPRS.some(e=>e[0]===L.expr)?L.expr:'smile';o.beard=BEARDS.some(b=>b[0]===L.beard)?L.beard:null;o.pose='stand';
+  for(const k of ['hat','glasses','eyes','mask','shirt','hoodie','pants','shoes','neck','bracelet','bg']){const v=L[k];o[k]=typeof v==='string'&&IT[v]&&IT[v].slot===k?v:d[k]}
+  for(const k of ['bh','bw','bs','bc','bp'])if(L[k]!=null)o[k]=avClamp(L[k]);
+  return o}
+const mtHello=x=>Object.assign({t:'hello',name:mtName(S.name),look:mtLook(S.look),av:MT_APPV},MT_DIRECT_ONLY||(S.mt&&S.mt.direct)?{d:1}:null,x);
+/* ---- relay: odběr (EventSource) a odesílání (fronta, jedna zpráva po druhé, bez dotazování ve smyčce) ---- */
+function mtUnsub(){const es=MT.es;MT.es=null;MT.esOk=false;clearTimeout(MT.subTm);if(es)try{es.close()}catch(e){}}
+function mtSub(){mtUnsub();const room=MT.room;if(!room||mtAvail())return;let es;
+  try{es=new EventSource(MT_RELAY+'/'+room.rx+(room.sess&&room.role==='h'&&room.rv!==room.rx?','+room.rv:'')+'/sse'+(MT.since?'?since='+encodeURIComponent(MT.since):''))}catch(e){MT.esFail++;return}
+  MT.es=es;
+  es.onopen=()=>{if(MT.es!==es)return;MT.esOk=true;MT.esFail=0;if(MT.st==='err'&&MT.err==='relay')MT.st='waiting';mtPaint()};
+  es.onmessage=e=>{if(MT.es!==es)return;let d,m;try{d=JSON.parse(e.data)}catch(_){return}if(!d||d.event!=='message'||typeof d.message!=='string')return;
+    if(typeof d.time==='number'&&d.time>1e9)MT.since=String(Math.floor(d.time)-1);/* čas serveru (ne id zprávy: čerstvé id relay ještě nezná a přehrál by celou historii tématu) */try{m=JSON.parse(d.message)}catch(_){return}mtRecv(m,'relay',d.topic)};
+  es.onerror=()=>{if(MT.es!==es)return;const was=MT.esOk;mtUnsub();MT.esFail++;if((!MT.since||MT.since==='all')&&was&&!room.sess)MT.since=String(Math.floor(Date.now()/1000)-5);
+    if(MT.esFail>=3&&!MT.peer&&MT.st!=='joining'){MT.st='err';MT.err='relay'}
+    if(MT.esFail<=6)MT.subTm=setTimeout(()=>{if(!MT.es&&MT.room===room)mtSub()},Math.min(30000,1500*Math.pow(2,MT.esFail-1)));mtPaint()};
+}
+function mtPub(m,topic){if(!MT.room)return;MT.q.push([topic||MT.room.tx,JSON.stringify(m),0]);mtPump()}
+function mtLimit(){MT.limAt=Date.now();MT.q.length=0;const t='📡 '+tr('Služba pro zápasy má pro dnešek vyčerpaný limit zpráv (počítá se na celou domácí wifi). Zkuste to později.','The match service has hit its message limit for today (it counts for your whole home wi-fi). Try again later.');
+  toast(t,6000);if(G&&G.friend&&!G.over){G.status=t;if(U.screen==='game')renderMGame()}else if(!MT.peer||MT.st==='joining'||MT.st==='linking')mtBackToHost('err','limit');else mtPaint(1)}
+async function mtPump(){if(MT.pumping)return;MT.pumping=true;
+  while(MT.q.length){const it=MT.q[0];let ok=false,wait=250;
+    let lim=false;
+    try{const r=await fetch(MT_RELAY+'/'+it[0],{method:'POST',body:it[1]});ok=r.ok;
+      if(r.status===429){lim=true;wait=11000;let c=0;try{c=(await r.json()).code}catch(e){}if(c===42908)it[2]=9}   // 429 = moc požadavků (chvíli počkat) / 42908 = denní limit zpráv (nemá cenu opakovat)
+      else if(!r.ok)wait=1500}catch(e){wait=2500}
+    if(ok)MT.sent++;
+    if(!ok&&lim&&++it[2]>=3){mtLimit();break}
+    if(ok||(!lim&&++it[2]>=4)){MT.q.shift();if(!ok){MT.q.length=0;toast('📡 '+tr('Zprávu se nepodařilo odeslat – zkontroluj internet.','Could not send a message – check your internet.'))}}
+    await new Promise(r=>setTimeout(r,wait))}
+  MT.pumping=false}
+/* mtSend: přímým kanálem, když je otevřený; jinak přes relay. relay=true = vždy přes relay (domluva spojení). */
+const mtDcOn=()=>!!(MT.dc&&MT.dc.readyState==='open');
+function mtSend(m,relay,topic){m.v=MT_VER;m.s=MT.sid;m.n=++MT.seq;mtLog('>',m);
+  const dc=MT.dc;if(!relay&&dc&&dc.readyState==='open'){try{dc.send(JSON.stringify(m));return 'p2p'}catch(e){}}
+  if((m.t==='ping'||m.t==='pong')&&!m.q)return null;                         // běžný tlukot srdce jen přímým kanálem
+  if(MT.direct&&!relay&&m.t!=='bye')return null;                             // „Jen přímé spojení“: přes relay jde jen domluva spojení (hello/sdp) a rozloučení
+  mtPub(m,topic);return 'relay'}
+function mtSetSt(s){if(s==='left'||s==='recon'){if(!MT.awayAt)MT.awayAt=Date.now()}else MT.awayAt=0;MT.st=s;mtPaint()}
+/* ---- WebRTC (nabídku dělá vždy hostitel) ---- */
+function mtRtcClose(){clearTimeout(MT.rtcTm);const pc=MT.pc,dc=MT.dc;MT.pc=null;MT.dc=null;try{if(dc)dc.close()}catch(e){}try{if(pc)pc.close()}catch(e){}}
+function mtIce(pc){return new Promise(r=>{if(pc.iceGatheringState==='complete')return r();const t=setTimeout(r,2500);pc.addEventListener('icegatheringstatechange',()=>{if(pc.iceGatheringState==='complete'){clearTimeout(t);r()}})})}
+function mtSdp(pc){const f=k=>{let n=0;return pc.localDescription.sdp.split(/\r?\n/).filter(l=>l.indexOf('a=candidate')!==0||++n<=k).join('\r\n')};let k=8,s=f(k);while(s.length>3300&&k>2)s=f(--k);return s}   // relay bere zprávy do 4096 bajtů
+function mtPcNew(){const pc=new RTCPeerConnection({iceServers:MT_STUN});MT.pc=pc;pc.onconnectionstatechange=()=>{if(MT.pc===pc&&pc.connectionState==='failed')mtDcLost()};return pc}
+function mtDcBind(dc,pc){
+  dc.onopen=()=>{if(MT.pc!==pc)return;MT.dc=dc;clearTimeout(MT.rtcTm);mtLinkUp()};
+  dc.onmessage=e=>{if(MT.pc!==pc)return;let m;try{m=JSON.parse(e.data)}catch(_){return}mtRecv(m,'p2p')};
+  dc.onclose=()=>{if(MT.dc===dc)mtDcLost()}}
+function mtNoRtc(){
+  if(MT.direct){const act=G&&G.friend&&!G.over;
+    if(!act){if(MT.room&&MT.room.role==='h'&&MT.peer){mtSend({t:'bye',why:'direct'});mtBackToHost('err','direct')}return}
+    if(MT.room.role==='h'){MT.rtcTries=0;clearTimeout(MT.rtcTm);MT.rtcTm=setTimeout(()=>{if(MT.peer&&!MT.dc&&!MT.pc&&G&&G.friend&&!G.over)mtRtc()},15000)}mtPaint();return}
+  if(MT.pendStart)mtLinkUp();else{mtSync(1);mtPaint()}}
+async function mtRtc(){
+  if(MT.rtcBusy||!MT.peer)return;mtRtcClose();
+  if(MT_DBG.nortc||!window.RTCPeerConnection||MT.rtcTries>=4){mtNoRtc();return}
+  MT.rtcTries++;MT.rtcBusy=true;
+  try{const pc=mtPcNew(),dc=pc.createDataChannel('sc');mtDcBind(dc,pc);await pc.setLocalDescription(await pc.createOffer());await mtIce(pc);
+    if(MT.pc===pc){mtSend({t:'sdp',k:'offer',d:mtSdp(pc)},true);
+      MT.rtcTm=setTimeout(()=>{if(MT.pc===pc&&!MT.dc){mtRtcClose();MT.rtcTries=9;mtNoRtc()}},8000)}}
+  catch(e){mtRtcClose();MT.rtcTries=9;mtNoRtc()}
+  MT.rtcBusy=false}
+async function mtOnSdp(m){if(typeof m.d!=='string'||m.d.length>6000)return;
+  if(m.k==='answer'){if(MT.room.role==='h'&&MT.pc&&!MT.dc)try{await MT.pc.setRemoteDescription({type:'answer',sdp:m.d})}catch(e){}return}
+  if(m.k!=='offer'||MT.room.role!=='g'||MT_DBG.nortc||!window.RTCPeerConnection)return;
+  mtRtcClose();
+  try{const pc=mtPcNew();pc.ondatachannel=e=>mtDcBind(e.channel,pc);await pc.setRemoteDescription({type:'offer',sdp:m.d});await pc.setLocalDescription(await pc.createAnswer());await mtIce(pc);
+    if(MT.pc===pc)mtSend({t:'sdp',k:'answer',d:mtSdp(pc)},true)}catch(e){mtRtcClose()}}
+/* spojení připravené (přímé, nebo se vzdalo → relay): hostitel rozjede partii / pošle stav */
+function mtLinkUp(){MT.lastRx=MT.quietAt=Date.now();mtProbeEnd();clearTimeout(MT.awayTm);if(MT.st!=='on')mtSetSt('on');else mtPaint();
+  if(!MT.room||MT.room.role!=='h')return;
+  if(G&&G.friend&&!G.over)mtSync(0);
+  else if(MT.pendStart){MT.pendStart=false;mtStart(false)}}
+function mtDcLost(){mtRtcClose();if(!MT.peer)return;
+  if(G&&G.friend&&!G.over){mtSetSt('recon');clearTimeout(MT.awayTm);MT.awayTm=setTimeout(()=>{if(MT.st==='recon')mtSetSt('left')},10000)}
+  if(MT.room.role==='h'&&MT.rtcTries<4&&!MT_DBG.nortc)setTimeout(()=>{if(MT.peer&&!MT.dc&&!MT.pc)mtRtc()},1500);
+  else mtSync(1);
+  mtPaint()}
+setInterval(()=>{if(!MT.peer)return;const dc=MT.dc;
+  if(dc&&dc.readyState==='open'){if(Date.now()-MT.lastRx>13000){mtDcLost();return}mtSend({t:'ping'})}
+  else if(MT.direct&&MT.st==='on'&&G&&G.friend&&!G.over&&!MT.pc)mtDcLost();
+  if(U.screen==='game'&&G&&G.friend)mtPaint()},4000);
+/* ---- místnost: hostím svůj kód / připojuju se k cizímu ---- */
+async function mtHost(){const c=mtCode();if(MT.room&&MT.room.role==='h'&&MT.room.code===c&&!MT.room.sess&&(MT.es||MT.subTm))return;
+  MT.room=await mtRoom(c,'h');MT.since='';MT.esFail=0;mtSub();if(MT.st==='idle'||MT.st==='joining'||MT.st==='linking')MT.st='waiting';mtPaint()}
+function mtOpen(){if(mtAvail()||MT._opening)return;if(MT.room){if(!MT.es&&!MT.subTm){MT.esFail=0;mtSub()}return}MT._opening=true;mtHost().catch(()=>{MT.st='err';MT.err='relay';mtPaint()}).then(()=>{MT._opening=false})}
+function mtLeave(bye){if(MT.peer&&bye)mtSend({t:'bye'});mtRtcClose();clearTimeout(MT.helloTm);clearTimeout(MT.linkTm);clearTimeout(MT.awayTm);MT.peer=null;MT.opp=null;MT.reMine=MT.reTheirs=false;MT.pendStart=false;MT.resuming=false;MT.awayAt=0;MT.kx=null;MT.hre=null;MT.direct=false;mtProbeEnd();mtWake(false)}
+function mtProbeEnd(){clearTimeout(MT.probeTm);MT.probeAt=0;MT.probeFail=false}
+/* přes relay se netluče srdce (šetří limit zpráv) – hráč se může zeptat ručně: 1 zpráva tam, 1 zpět */
+function mtProbe(){if(!MT.peer||MT.probeAt||mtDcOn())return;MT.probeAt=Date.now();MT.probeFail=false;mtSend({t:'ping',q:1});mtPaint();
+  MT.probeTm=setTimeout(()=>{if(!MT.probeAt)return;MT.probeAt=0;MT.probeFail=true;if(G&&G.friend&&!G.over&&MT.st==='on')mtSetSt('left');else mtPaint()},12000)}
+let _mtWl=null;
+function mtWake(on){try{if(!on){if(_mtWl){const l=_mtWl;_mtWl=null;l.release().catch(()=>{})}return}
+  if(_mtWl||!navigator.wakeLock||document.visibilityState!=='visible')return;
+  navigator.wakeLock.request('screen').then(l=>{_mtWl=l;l.addEventListener('release',()=>{if(_mtWl===l)_mtWl=null});if(!(G&&G.friend&&!G.over))mtWake(false)}).catch(()=>{})}catch(e){}}
+async function mtBackToHost(st,err){mtLeave(false);MT.room=null;MT.st=st||'waiting';MT.err=err||'';await mtHost().catch(()=>{});if(err){MT.st='err';MT.err=err}mtPaint(1)}
+async function mtJoin(raw){
+  const c=mtNorm(raw);if(!c){toast(tr('Kód vypadá jako ABC-1234-XY (3 písmena, 4 číslice, 2 písmena).','A code looks like ABC-1234-XY (3 letters, 4 digits, 2 letters).'));return}
+  if(c===mtCode()){toast(tr('To je tvůj vlastní kód 🙂 Zadej kód kamaráda.',"That's your own code 🙂 Enter your friend's code."));return}
+  if(mtAvail()||(G&&G.friend&&!G.over))return;
+  if(MT.limAt&&Date.now()-MT.limAt<60000){toast(tr('Služba pro zápasy je teď přetížená – zkus to za minutu.','The match service is overloaded right now – try again in a minute.'));return}
+  mtLeave(true);MT.joinCode=c;let kx;try{kx=await mtKx()}catch(e){MT.st='err';MT.err='old';mtPaint(1);return}
+  MT.kx=kx;MT.room=await mtRoom(c,'g');MT.since='';MT.esFail=0;mtSub();mtSetSt('joining');
+  let k=0;const room=MT.room,hello=()=>{if(MT.st!=='joining'||MT.room!==room)return;if(k>=3){mtBackToHost('err','nohost');return}k++;mtSend(mtHello({pk:kx.pub}),true);MT.helloTm=setTimeout(hello,[4500,6500,8000][k-1])};
+  MT.helloTm=setTimeout(hello,700)}
+function mtNewCode(){if(G&&G.friend&&!G.over)return;mtLeave(true);MT.code=mtGen();try{sessionStorage.setItem(MT_KEY+'_code',MT.code)}catch(e){}MT.room=null;MT.st='waiting';mtHost().then(()=>mtPaint(1))}
+async function mtOnHello(m){const room=MT.room;if(!room)return;const act=!!(G&&G.friend&&!G.over);
+  if(m.re){                                   // odpověď na moje „ahoj“
+    if(MT.resuming){if(!room.sess)return;clearTimeout(MT.helloTm);MT.peer=m.s;MT.opp={name:mtName(m.name),look:mtLook(m.look)};if(G&&G.friend)G.opp=MT.opp;MT.lastRx=MT.quietAt=Date.now();
+      MT.resuming=false;mtSetSt('on');if(room.role==='h')mtRtc();return}
+    if(MT.st!=='joining'||room.sess||!MT.kx||typeof m.pk!=='string'||m.pk.length>120)return;
+    clearTimeout(MT.helloTm);const kx=MT.kx;MT.kx=null;MT.peer=m.s;MT.opp={name:mtName(m.name),look:mtLook(m.look)};MT.direct=!!(MT_DIRECT_ONLY||(S.mt&&S.mt.direct)||m.d);MT.lastRx=Date.now();
+    mtSetSt('linking');MT.linkTm=setTimeout(()=>{if(MT.st==='linking')mtBackToHost('err',MT.direct?'direct':'link')},32000);
+    mtSess(kx,m.pk).then(t=>{if(MT.room!==room||MT.peer!==m.s)return;MT.room={code:room.code,role:'g',tx:t.g2h,rx:t.h2g,rv:room.rv,rvt:room.rvt,sess:true};MT.since='all';MT.esFail=0;mtSub()}).catch(()=>{if(MT.room===room)mtBackToHost('err','link')});return}
+  if(m.resume){                               // soupeř se vrací do rozehrané partie (obnovil stránku)
+    if(!room.sess)return;
+    if(G&&G.friend&&G.gid===m.resume&&(act||MT.peer)){MT.reMine=MT.reTheirs=false;MT.peer=m.s;MT.lastRx=MT.quietAt=Date.now();mtProbeEnd();mtRtcClose();mtSend(mtHello({re:1,rc:m.s}),true);mtSetSt('on');mtSync(0);if(room.role==='h'){MT.rtcTries=Math.min(MT.rtcTries,2);mtRtc()}mtPersist()}
+    else mtSend({t:'gone',rc:m.s},true);return}
+  if(room.role!=='h'||MT._hs)return;
+  if(m.s===MT.peer&&(MT.st==='linking'||MT.st==='on')){if(MT.hre){MT.hre[1].n=++MT.seq;mtPub(MT.hre[1],MT.hre[0])}return}   // zopakované „ahoj“
+  const busy=()=>!!(G&&G.friend&&!G.over)||!S.onb||!!(U.screen&&U.screen!=='review'&&!(U.screen==='game'&&G&&G.friend&&G.over));
+  if(busy()){const now=Date.now();if(now-MT.busyAt>8000&&MT.busyN<30){MT.busyAt=now;MT.busyN++;mtSend({t:'busy',rc:m.s},true,room.rvt)}return}   // nejvýš 1 odpověď za 8 s (limit zpráv)
+  if(typeof m.pk!=='string'||m.pk.length>120)return;
+  MT._hs=true;let kx,t;try{kx=await mtKx();t=await mtSess(kx,m.pk)}catch(e){MT._hs=false;return}MT._hs=false;
+  if(MT.room!==room||busy())return;
+  if(G&&G.friend)G=null;RV=null;
+  mtLeave(true);MT.peer=m.s;MT.opp={name:mtName(m.name),look:mtLook(m.look)};MT.direct=!!(MT_DIRECT_ONLY||(S.mt&&S.mt.direct)||m.d);MT.lastRx=Date.now();MT.rtcTries=0;MT.pendStart=true;MT.lastHc=null;
+  {const re=mtHello({re:1,rc:m.s,pk:kx.pub});mtSend(re,true,room.rvt);MT.hre=[room.rvt,re]}
+  MT.room={code:room.code,role:'h',tx:t.h2g,rx:t.g2h,rv:room.rv,rvt:room.rvt,sess:true};MT.esFail=0;mtSub();   // od teď se mluví jen v tématech relace (MT.since drží místo, nic neuteče)
+  MT.st='linking';MT.awayAt=0;
+  document.querySelectorAll('.overlay').forEach(o=>o.remove());U.screen=null;U.tab='match';render();
+  toast('👥 '+tr(`${esc(MT.opp.name)} se připojuje…`,`${esc(MT.opp.name)} is joining…`));mtRtc()}
+/* ---- příjem ---- */
+function mtRecv(m,path,topic){
+  if(!m||typeof m!=='object'||typeof m.t!=='string'||typeof m.s!=='string'||typeof m.n!=='number'||m.s===MT.sid||m.s.length>24)return;
+  {const r=MT.room,fresh=m.t==='hello'&&!m.re&&!m.resume;                    // tématem z kódu smí přijít jen první pozdrav; všechno ostatní jen tématem relace
+   if(path==='relay'&&r&&r.sess&&topic&&(topic===r.rx?fresh:!fresh))return}
+  if(m.rc&&m.rc!==MT.sid)return;
+  if(m.v!==MT_VER){if(m.t==='hello'&&MT.st==='joining')mtBackToHost('err','ver');return}
+  const id=m.s+':'+m.n;if(MT.seen.has(id))return;MT.seen.add(id);if(MT.seen.size>5000)MT.seen.clear();
+  mtLog('<',m,path);
+  if(m.t==='hello'){mtOnHello(m).catch(()=>{MT._hs=false});return}
+  if(m.t==='busy'){if(MT.st==='joining')mtBackToHost('err','busy');return}
+  if(m.t==='gone'){if(MT.resuming){MT.resuming=false;if(G&&G.friend&&G.over){mtBackToHost();return}clkStop();G=null;U.screen=null;mtPersist();document.querySelectorAll('.overlay').forEach(o=>o.remove());mtBackToHost().then(()=>{render();toast(tr('Ta partie už neběží.','That game is no longer running.'))})}return}
+  if(!MT.peer||m.s!==MT.peer||!MT.room)return;
+  MT.lastRx=MT.quietAt=Date.now();
+  if(MT.probeAt||MT.probeFail){const was=MT.probeAt;mtProbeEnd();if(was&&m.t==='pong')toast('✅ '+tr('Soupeř je tu, jen přemýšlí.','Your opponent is here, just thinking.'));mtPaint()}
+  if(m.t!=='bye'&&(MT.st==='recon'||MT.st==='left')&&!(MT.direct&&path!=='p2p')){clearTimeout(MT.awayTm);mtSetSt('on')}
+  const mine=G&&G.friend&&m.gid===G.gid;
+  switch(m.t){
+    case 'ping':if(m.q){const now=Date.now();if(now-MT.pongAt>8000){MT.pongAt=now;mtSend({t:'pong',q:1})}}else mtSend({t:'pong'});break;
+    case 'pong':break;
+    case 'sdp':mtOnSdp(m);break;
+    case 'start':if(MT.room.role==='g'&&(!G||!G.friend||G.over)&&(!U.screen||U.screen==='review'||(G&&G.friend)))mtBegin(m,m.hc==='w'?'b':'w');break;
+    case 'mv':mtOnMove(m);break;
+    case 'sync':mtOnSync(m);break;
+    case 'end':if(mine&&!G.over)mtOnEnd(m);break;
+    case 'draw':if(mine&&!G.over)mtOnDraw(m);break;
+    case 're':mtOnRe(m);break;
+    case 'chat':if(G&&G.friend)mtOnChat(m);break;
+    case 'bye':mtRtcClose();
+      if(G&&G.friend&&!G.over){clearTimeout(MT.awayTm);mtSetSt('left')}
+      else if(m.why==='direct'&&MT.st==='linking')mtBackToHost('err','direct');
+      else{const nm=MT.opp?MT.opp.name:'';toast('👋 '+tr(`${esc(nm)} odešel.`,`${esc(nm)} left.`));document.querySelectorAll('.overlay.mtre').forEach(o=>o.remove());document.querySelectorAll('#again').forEach(b=>{b.disabled=false;b.textContent=tr('Odveta','Rematch')});mtBackToHost()}
+      break;
+  }
+}
+/* ---- partie ---- */
+const mtFlip=r=>r==='win'?'loss':r==='loss'?'win':'draw';
+function mtStart(swap){
+  if(!MT.peer||MT.room.role!=='h')return;const col=(S.mt&&S.mt.color)||'r';
+  const hc=swap&&MT.lastHc?(MT.lastHc==='w'?'b':'w'):col==='r'?(mtRnd(1)[0]&1?'w':'b'):col==='b'?'b':'w',tc=tcCur();
+  const m={t:'start',gid:mtId(10),hc,tc:tc?[tc.m,tc.i]:null,ts:Date.now()};mtSend(m);mtBegin(m,hc)}
+function mtBegin(m,me){
+  if(typeof m.gid!=='string'||m.gid.length>20||(m.hc!=='w'&&m.hc!=='b'))return;
+  let clk=null;if(Array.isArray(m.tc)){const mm=Math.max(1,Math.min(180,Math.round(+m.tc[0])||5)),ii=Math.max(0,Math.min(60,Math.round(+m.tc[1])||0));clk={m:mm,i:ii,w:mm*60000,b:mm*60000,run:null,t0:0}}
+  musStop();engCancel();clkStop();clearTimeout(MT.linkTm);document.querySelectorAll('.overlay').forEach(o=>o.remove());RV=null;LS=null;
+  MT.reMine=MT.reTheirs=false;MT.lastHc=m.hc;MT.bad=0;if(MT.rtcTries<9)MT.rtcTries=Math.min(MT.rtcTries,1);
+  G={friend:true,gid:m.gid,g:new Chess(),me,sans:[],keys:[],over:false,last:null,thinking:false,hint:null,opp:MT.opp,clk,chat:null,drawAt:-99,drawMine:false};
+  G.keys.push(G.g.key());if(MT.st!=='on')mtSetSt('on');
+  U.screen='game';U.tab='match';render();window.scrollTo(0,0);mtPersist();mtWake(true);mtVs(me);MT.quietAt=Date.now();
+  toast(me==='w'?tr('⚪ Hraješ za bílé – začínáš!','⚪ You play White – your move!'):tr('⚫ Hraješ za černé.','⚫ You play Black.'))}
+function mtPlay(m){const san=G.g.san(m);G.g.make(m);sfxMove(G.g,m);if(G.clk)clkPress(G.g.turn==='w'?'b':'w');G.sans.push(san);G.keys.push(G.g.key());G.last=m;G.drawMine=false;return san}
+function mtVs(me){document.querySelectorAll('.mvs').forEach(x=>x.remove());if(!G||!G.opp)return;
+  const p=(look,name,col)=>`<div class="mvsp"><div class="avatarbox">${avatarSVG(look,FACE_VB)}</div><b>${esc(name)}</b><span>${col==='w'?'⚪ '+tr('bílé','white'):'⚫ '+tr('černé','black')}</span></div>`;
+  const d=document.createElement('div');d.className='mvs';d.innerHTML=`<div class="mvsin">${p(S.look,S.name,me)}<div class="mvsv">VS</div>${p(G.opp.look,G.opp.name,me==='w'?'b':'w')}</div>`;
+  document.body.appendChild(d);d.onclick=()=>d.remove();setTimeout(()=>d.remove(),2100)}
+function mtUserMove(m){
+  if(!G||!G.friend||G.over||!m||G.g.turn!==G.me)return;
+  if(MT.direct&&!mtDcOn()){toast(tr('Čekám na přímé spojení se soupeřem…','Waiting for the direct connection to your opponent…'));renderMGame();return}
+  if(G.clk&&G.clk.run===G.me&&clkLeft(G.me)<=0){clkFlag(G.me);return}
+  const ply=G.sans.length,san=mtPlay(m);G.status='';
+  mtSend({t:'mv',gid:G.gid,ply,san,f:m.from,e:m.to,p:m.promo||'',c:G.clk?Math.round(G.clk[G.me]):null});
+  MT.quietAt=Date.now();if(!mtEndCheck())renderMGame();mtPersist()}
+function mtBadMsg(why){MT.bad++;G.status='⚠️ '+tr('Přišla neplatná zpráva – ignoruji ji.','Got an invalid message – ignoring it.');try{console.warn('match: ignored',why)}catch(e){}renderMGame();if(MT.bad%3===0)mtSync(1)}
+function mtOnMove(m){
+  if(!G||!G.friend||m.gid!==G.gid||G.over||typeof m.ply!=='number')return;
+  if(m.ply<G.sans.length)return;                       // už ho mám (duplicitní / opožděná zpráva)
+  if(m.ply>G.sans.length){mtSync(1);return}            // něco mi uteklo → vyžádat celý zápis
+  if(G.g.turn===G.me){mtBadMsg('turn');return}         // soupeř „táhne“ za mě
+  const mv=G.g.moves().find(x=>x.from===m.f&&x.to===m.e&&(x.promo||'')===(m.p||''));
+  if(!mv||G.g.san(mv)!==m.san){mtBadMsg('illegal');return}
+  const opp=G.g.turn,prev=G.clk?G.clk[opp]:0;
+  document.querySelectorAll('.overlay .promo').forEach(x=>{const o=x.closest('.overlay');if(o)o.remove()});
+  if(G.ctl)G.ctl.clear();mtPlay(mv);G.status='';
+  if(G.clk&&typeof m.c==='number'&&isFinite(m.c))G.clk[opp]=Math.max(0,Math.min(m.c,prev+G.clk.i*1000));   // čas soupeře beru od něj (neujíždí), ale nesmí si přidat
+  if(S.sound!==false||document.visibilityState==='hidden')vib();
+  if(!mtEndCheck())renderMGame();mtPersist()}
+function mtEndCheck(){
+  const r=checkEnd(G.g),rep=G.keys.filter(k=>k===G.keys[G.keys.length-1]).length>=3;
+  if(!r&&!rep)return false;
+  if(rep)mtEnd('draw',tr('Remíza – stejná pozice se opakovala třikrát.','Draw – the same position happened three times.'));
+  else if(r.type==='mate')mtEnd(r.winner===G.me?'win':'loss',r.winner===G.me?tr('Šach mat! Vyhrál jsi! 🎉','Checkmate! You won! 🎉'):tr(`Šach mat. Tentokrát vyhrál ${esc(G.opp.name)}.`,`Checkmate. ${esc(G.opp.name)} won this time.`));
+  else mtEnd('draw',(S.lang==='en'?{stalemate:'Stalemate – draw.',fifty:'Draw (50 moves without a capture or pawn move).',material:'Draw – nobody has enough pieces to checkmate.'}:{stalemate:'Pat – remíza.',fifty:'Remíza (50 tahů bez braní a pohybu pěšce).',material:'Remíza – nikdo už nemá čím dát mat.'})[r.type]);
+  return true}
+function mtSync(q){if(!G||!G.friend||!MT.peer)return;const c=G.clk;
+  mtSend({t:'sync',gid:G.gid,sans:G.sans.slice(),clk:c?[Math.round(Math.max(0,clkLeft('w'))),Math.round(Math.max(0,clkLeft('b'))),c.run]:null,over:G.over?{r:G.res}:null,q:q?1:0})}
+function mtOnSync(m){
+  if(!G||!G.friend||m.gid!==G.gid)return;const th=Array.isArray(m.sans)?m.sans:[],n=G.sans.length;if(th.length>700)return;
+  for(let i=0;i<Math.min(n,th.length);i++)if(th[i]!==G.sans[i]){mtBadMsg('sync');return}
+  let added=0;
+  if(!G.over&&th.length>n){for(let i=n;i<th.length;i++){const mv=typeof th[i]==='string'&&th[i].length<10?G.g.findSan(th[i]):null;if(!mv||G.g.san(mv)!==th[i])break;G.g.make(mv);G.sans.push(th[i]);G.keys.push(G.g.key());G.last=mv;added++}}
+  if(G.clk&&!G.over&&Array.isArray(m.clk)){const c=G.clk,opp=G.me==='w'?'b':'w',v=+m.clk[opp==='w'?0:1];
+    if(isFinite(v)){if(c.run)c[c.run]=Math.max(0,clkLeft(c.run));c[opp]=Math.max(0,Math.min(v,c.m*60000+c.i*1000*400));c.run=G.sans.length?G.g.turn:null;c.t0=Date.now();if(c.run)clkStart()}}
+  if(added){G.drawMine=false;G.status='🔄 '+tr('Partie dohnána.','Game caught up.');if(G.ctl)G.ctl.clear();if(S.sound!==false)sfxKnock(curMat(),{vol:.5});if(!mtEndCheck())renderMGame();mtPersist()}else clkPaint();
+  if(m.over&&!G.over&&th.length>=G.sans.length&&['win','loss','draw'].includes(m.over.r))mtEnd(mtFlip(m.over.r),tr('Partie skončila.','The game is over.'));
+  if(m.q||th.length<G.sans.length||(G.over&&!m.over))mtSync(0)}
+function mtOnEnd(m){const r=m.r,c=!!G.clk;
+  if(m.why==='resign'&&r==='loss')mtEnd('win',tr(`${esc(G.opp.name)} se vzdal.`,`${esc(G.opp.name)} resigned.`));
+  else if(m.why==='agree'&&r==='draw'&&G.drawMine)mtEnd('draw',tr('Remíza dohodou. 🤝','Draw by agreement. 🤝'));
+  else if(m.why==='flag'&&c&&(r==='loss'||r==='draw'))mtEnd(mtFlip(r),r==='draw'?tr('Soupeři došel čas, ale ty už nemáš čím dát mat – remíza. ⏱','Your opponent ran out of time, but you cannot checkmate – draw. ⏱'):tr('Výhra na čas – soupeři došel čas! ⏱','Won on time – your opponent ran out of time! ⏱'),{flag:G.me==='w'?'b':'w'});
+  else if(m.why==='claim'&&c&&(r==='win'||r==='draw'))mtEnd(mtFlip(r),r==='draw'?tr('Došel ti čas, ale soupeř už nemá čím dát mat – remíza. ⏱','Your time ran out, but your opponent cannot checkmate – draw. ⏱'):tr('Prohra na čas – došel ti čas. ⏱','Lost on time – your clock ran out. ⏱'),{flag:G.me});
+  else if(m.why==='abandon'&&r==='win')mtEnd('loss',tr('Byl jsi moc dlouho pryč – soupeř partii ukončil.','You were away too long – your opponent ended the game.'));
+  else mtBadMsg('end')}
+/* hodiny: za svůj praporek ručí každý sám; soupeřův si nárokuju až po 2,5 s ticha (zpoždění sítě) nebo hned, když je pryč */
+function mtFlag(sd){const c=G.clk,opp=sd==='w'?'b':'w';
+  if(sd!==G.me){if(clkLeft(sd)>-2500&&MT.st==='on'){clkPaint();return}
+    c[sd]=0;c.run=null;clkStop();const dr=lacksMate(G.g,G.me);mtSend({t:'end',gid:G.gid,why:'claim',r:dr?'draw':'win'});
+    mtEnd(dr?'draw':'win',dr?tr('Soupeři došel čas, ale ty už nemáš čím dát mat – remíza. ⏱','Your opponent ran out of time, but you cannot checkmate – draw. ⏱'):tr('Výhra na čas – soupeři došel čas! ⏱','Won on time – your opponent ran out of time! ⏱'),{flag:sd});return}
+  c[sd]=0;c.run=null;clkStop();const dr=lacksMate(G.g,opp);mtSend({t:'end',gid:G.gid,why:'flag',r:dr?'draw':'loss'});
+  mtEnd(dr?'draw':'loss',dr?tr('Došel ti čas, ale soupeř už nemá čím dát mat – remíza. ⏱','Your time ran out, but your opponent cannot checkmate – draw. ⏱'):tr('Prohra na čas – došel ti čas. ⏱','Lost on time – your clock ran out. ⏱'),{flag:sd})}
+function mtOnDraw(m){
+  if(m.a==='offer'){if(G.drawMine){mtSend({t:'draw',gid:G.gid,a:'yes'});mtEnd('draw',tr('Remíza dohodou. 🤝','Draw by agreement. 🤝'));return}
+    document.querySelectorAll('.overlay.mtdraw').forEach(o=>o.remove());const g0=G;
+    const o=modal(`<div class="big">🤝</div><h2>${tr('Nabídka remízy','Draw offer')}</h2><p class="muted">${tr(`${esc(G.opp.name)} nabízí remízu.`,`${esc(G.opp.name)} offers a draw.`)}</p><div class="row"><button class="btn sec" id="n">${tr('Odmítnout','Decline')}</button><button class="btn" id="y">${tr('Přijmout','Accept')}</button></div>`);o.classList.add('mtdraw');
+    o.querySelector('#n').onclick=()=>{o.remove();if(G===g0&&!G.over)mtSend({t:'draw',gid:G.gid,a:'no'})};
+    o.querySelector('#y').onclick=()=>{o.remove();if(G===g0&&!G.over){mtSend({t:'draw',gid:G.gid,a:'yes'});mtEnd('draw',tr('Remíza dohodou. 🤝','Draw by agreement. 🤝'))}}}
+  else if(m.a==='yes'){if(G.drawMine)mtEnd('draw',tr('Remíza dohodou. 🤝','Draw by agreement. 🤝'))}
+  else if(m.a==='no'){if(G.drawMine){G.drawMine=false;G.status='🤝 '+tr('Soupeř remízu odmítl.','Your opponent declined the draw.');renderMGame()}}}
+function mtRematch(){if(!MT.peer)return;if(MT.reTheirs){MT.reTheirs=false;mtSend({t:'re',a:'yes'});if(MT.room.role==='h')mtStart(true);else toast(tr('Odveta začíná…','Rematch starting…'));return}
+  MT.reMine=true;clearTimeout(MT.reTm);MT.reTm=setTimeout(()=>{if(!MT.reMine)return;MT.reMine=false;toast(tr('Soupeř na odvetu neodpovídá.','Your opponent is not answering the rematch offer.'));document.querySelectorAll('#again').forEach(b=>{b.disabled=false;b.textContent=tr('Odveta','Rematch')});mtPaint(1)},25000);
+  mtSend({t:'re',a:'offer'});toast('🔁 '+tr('Nabídka odvety odeslána – čekám na soupeře.','Rematch offer sent – waiting for your opponent.'));mtPaint(1)}
+function mtOnRe(m){if(G&&G.friend&&!G.over)return;const nm=MT.opp?esc(MT.opp.name):'';
+  if(m.a==='offer'){
+    if(U.screen&&U.screen!=='review'&&!(G&&G.friend)){mtSend({t:'re',a:'no'});return}
+    if(MT.reMine){MT.reMine=false;mtSend({t:'re',a:'yes'});if(MT.room.role==='h')mtStart(true);return}
+    MT.reTheirs=true;document.querySelectorAll('.overlay.mtre').forEach(o=>o.remove());
+    const o=modal(`<div class="big">🔁</div><h2>${tr('Odveta?','Rematch?')}</h2><p class="muted">${tr(`${nm} chce hrát znovu (barvy se prohodí).`,`${nm} wants to play again (colours swap).`)}</p><div class="row"><button class="btn sec" id="n">${tr('Ne','No')}</button><button class="btn" id="y">${tr('Hrát','Play')}</button></div>`);o.classList.add('mtre');
+    o.querySelector('#n').onclick=()=>{o.remove();MT.reTheirs=false;mtSend({t:'re',a:'no'})};
+    o.querySelector('#y').onclick=()=>{o.remove();if(MT.reTheirs&&MT.peer)mtRematch()}}
+  else if(m.a==='yes'){if(MT.reMine){MT.reMine=false;if(MT.room.role==='h')mtStart(true)}}
+  else if(m.a==='no'){if(MT.reMine){MT.reMine=false;toast(tr(`${nm} odvetu odmítl.`,`${nm} declined the rematch.`));document.querySelectorAll('#again').forEach(b=>{b.disabled=false;b.textContent=tr('Odveta','Rematch')});mtPaint(1)}}}
+/* 9d: psaný chat (jen přímým kanálem, max 120 znaků, vše přes esc), rychlé hlášky zůstávají */
+function mtClean(x){return String(x).replace(/[\u0000-\u001f\u007f​-‏‪-‮⁦-⁩]/g,' ').replace(/\s+/g,' ').trim().slice(0,120)}
+function mtChatTxt(m){if(typeof m.x==='string'){const t=mtClean(m.x);return t||null}if(Number.isInteger(m.k)&&MT_CHAT[m.k])return tr(MT_CHAT[m.k][0],MT_CHAT[m.k][1]);if(Number.isInteger(m.e)&&MT_EMO[m.e])return MT_EMO[m.e];return null}
+function mtLogAdd(me,t){if(!MT.clog)MT.clog=[];MT.clog.push({me,t,at:Date.now()});if(MT.clog.length>60)MT.clog.splice(0,MT.clog.length-60)}
+function mtLogHTML(){const L=MT.clog||[];if(!L.length)return `<div class="small muted center" style="padding:14px 0">${tr('Zatím žádné zprávy. Napiš první!','No messages yet. Write the first one!')}</div>`;
+  return L.map(c=>`<div class="cmsg ${c.me?'me':''}"><span>${esc(c.t)}</span></div>`).join('')}
+function mtDot(){const d=$('#cDot');if(d)d.style.display=MT.unread?'inline-block':'none'}
+function mtLogPaint(){const box=document.getElementById('cLog');if(!box)return false;box.innerHTML=mtLogHTML();box.scrollTop=box.scrollHeight;return true}
+function mtOnChat(m){if(typeof m.x==='string'&&MT.mute)return;const t=mtChatTxt(m);if(!t)return;const now=Date.now();if(now-(MT.chatRx||0)<700)return;MT.chatRx=now;
+  mtLogAdd(false,t);G.chat={t,at:now};if(S.sound!==false)try{sfxNote({f:880,d:.07,v:.05,perc:1,a:.003})}catch(e){}
+  if(!mtLogPaint())MT.unread=true;
+  if(U.screen==='game')renderMGame();mtDot()}
+function mtChatSend(m){if(!G||!G.friend||!MT.peer)return false;const now=Date.now(),gap=MT.dc?1200:6000;
+  if(now-(MT.chatTx||0)<gap){toast(tr('Chvilku počkej s další zprávou.','Wait a moment before the next message.'));return false}
+  const txt=mtChatTxt(m);if(!txt)return false;
+  if(typeof m.x==='string'){m.x=txt;if(!mtDcOn()){toast(tr('Psát jde jen při přímém spojení.','Typing only works over a direct connection.'));return false}}
+  MT.chatTx=now;mtSend(m);mtLogAdd(true,txt);G.status='💬 '+tr('Ty','You')+': '+esc(txt);renderMGame();return true}
+function mtChatOpen(){if(!G||!G.friend)return;MT.unread=false;mtDot();
+  const o=modal(`<h3>💬 Chat · ${esc(G.opp.name)}</h3><div class="clog" id="cLog">${mtLogHTML()}</div>
+    <div class="row" style="gap:8px;margin-top:8px"><input id="cIn" class="cin" maxlength="120" autocomplete="off" enterkeyhint="send" placeholder="${tr('Napiš zprávu…','Type a message…')}"><button class="btn sm" id="cSend" style="flex:none">➤</button></div>
+    <div class="mchat">${MT_CHAT.map((c,i)=>`<button data-k="${i}">${tr(c[0],c[1])}</button>`).join('')}</div><div class="mchat emo">${MT_EMO.map((e,i)=>`<button data-e="${i}">${e}</button>`).join('')}</div>
+    <div class="row" style="margin-top:10px"><button class="btn ghost sm" id="cMute"></button><button class="btn ghost sm" id="x">${tr('Zavřít','Close')}</button></div>`);
+  const inp=o.querySelector('#cIn');mtLogPaint();
+  const send=()=>{const v=inp.value;if(!v.trim())return;if(mtChatSend({t:'chat',x:v})){inp.value='';mtLogPaint()}};
+  o.querySelector('#cSend').onclick=send;inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();send()}};
+  const mb=o.querySelector('#cMute'),ml=()=>{mb.textContent=MT.mute?'🔔 '+tr('Zapnout psané zprávy','Unmute typed messages'):'🔕 '+tr('Ztlumit psané zprávy','Mute typed messages')};ml();mb.onclick=()=>{MT.mute=!MT.mute;ml()};
+  o.querySelector('#x').onclick=()=>o.remove();
+  o.querySelectorAll('[data-k],[data-e]').forEach(b=>b.onclick=()=>{const m={t:'chat'};if(b.dataset.k!=null)m.k=+b.dataset.k;else m.e=+b.dataset.e;if(mtChatSend(m))mtLogPaint()})}
+/* 9d: nabídka remízy botovi – přijme, když sám nestojí líp (slabší boti jsou povolnější) */
+function botDrawOffer(){if(!G||G.over||G.friend)return;const b=BOTS[G.bot],n=G.sans.length;
+  if(G.thinking||G.g.turn!==G.me){toast(tr('Remízu nabídni, až budeš na tahu.','Offer a draw when it is your move.'));return}
+  if(n<20||n-(G.drawAt||-99)<10){toast(tr('Remízu můžeš nabídnout až za pár tahů.','You can offer a draw again in a few moves.'));return}
+  G.drawAt=n;let ev=0;try{ev=-evaluate(G.g)}catch(e){}
+  const lim=G.elo<800?90:G.elo<1600?40:10;
+  if(ev<=lim){endGame('draw',tr(`${esc(b.name)} remízu přijal${b.look&&b.look.g==='f'?'a':''}. Remíza dohodou.`,`${esc(b.name)} accepted the draw. Draw by agreement.`))}
+  else{G.status='🤝 '+tr(`${esc(b.name)} remízu odmítá.`,`${esc(b.name)} declines the draw.`);G.chat={t:tr('Remíza? Ne, hraju dál!','A draw? No, I play on!'),at:Date.now()};renderGame()}}
+function mtEnd(res,txt,o){
+  if(!G||!G.friend||G.over)return;o=o||{};
+  clkFreeze();clkStop();document.querySelectorAll('.overlay,.mvs').forEach(x=>x.remove());mtWake(false);mtProbeEnd();
+  {const ce0=checkEnd(G.g);sfxEnd(res==='win'?'win':res==='draw'?'draw':'lose','game',!!(ce0&&ce0.type==='mate'))}
+  G.over=true;G.res=res;if(o.flag)G.flag=o.flag;G.status='🏁 '+(res==='win'?tr('Výhra','Victory'):res==='draw'?tr('Remíza','Draw'):tr('Prohra','Defeat'))+' – '+txt;
+  const nm=G.opp.name,played=G.sans.length>=2;let fr=S.friends[nm];
+  if(played){if(!fr)fr=S.friends[nm]={g:0,w:0,d:0,l:0};fr.g++;fr[res==='win'?'w':res==='draw'?'d':'l']++;fr.t=Date.now();
+    S.st.fGames=(S.st.fGames||0)+1;if(res==='win')S.st.fWins=(S.st.fWins||0)+1;
+    const ks=Object.keys(S.friends);if(ks.length>30){ks.sort((a,b)=>(S.friends[a].t||0)-(S.friends[b].t||0));delete S.friends[ks[0]]}
+    logGame(res)}
+  mtPersist();saveNow();const r=played?checkRewards():{newA:[],newI:[],newT:[],newC:[]};
+  renderMGame();
+  const m=modal(`<div class="big">${res==='win'?'🏆':res==='draw'?'🤝':'😤'}</div><h2>${res==='win'?tr('Výhra!','Victory!'):res==='draw'?tr('Remíza','Draw'):tr('Prohra','Defeat')}</h2><p class="muted">${txt}</p>
+    <div class="card" style="margin:10px 0"><b>👥 ${esc(S.name)} vs ${esc(nm)}</b><div class="small muted" style="margin-top:3px">${fr?`${tr('výhry','wins')} ${fr.w} · ${tr('remízy','draws')} ${fr.d} · ${tr('prohry','losses')} ${fr.l}<br>`:''}${tr('Zápasy s kamarády Elo nemění.','Friend matches do not change your Elo.')}</div></div>${rewardsHTML(r)}
+    <div class="row" style="margin-top:14px"><button class="btn sec" id="back">${tr('Zpět','Back')}</button><button class="btn" id="again">${tr('Odveta','Rematch')}</button></div>${played?rvBtnHTML():''}`);
+  bindRv(m);
+  m.querySelector('#back').onclick=()=>{m.remove();G=null;U.screen=null;U.tab='match';render()};
+  m.querySelector('#again').onclick=e=>{if(!MT.peer){toast(tr('Soupeř už je pryč.','Your opponent has left.'));return}
+    const b=e.currentTarget;if(MT.reTheirs){m.remove();mtRematch();return}b.disabled=true;b.textContent=tr('Čekám na soupeře…','Waiting for opponent…');mtRematch()}}
+/* ---- obrazovka partie (stejná kostra jako u botů, jen jiná tlačítka) ---- */
+function mtLinkHTML(){const s=MT.st;
+  if(!MT.peer&&!MT.resuming)return `<span style="color:var(--muted)">● ${tr('soupeř je pryč','opponent is gone')}</span>`;
+  if(s==='recon')return `<span style="color:#f0a030">● ${tr('obnovuji spojení…','reconnecting…')}</span>`;
+  const act=G&&G.friend&&!G.over;
+  if(s==='left')return `<span style="color:var(--bad)">● ${MT.probeFail?tr('soupeř nereaguje','opponent not responding'):tr('soupeř odešel','opponent left')}</span>`+(act&&MT.awayAt&&(MT.probeFail||Date.now()-MT.awayAt>45000)?` <button class="mclaim" id="mClaim">${tr('Ukončit partii','End the game')}</button>`:'');
+  if(mtDcOn())return `<span style="color:var(--good)">● ${tr('přímé spojení','direct connection')}</span>`;
+  if(MT.direct)return `<span style="color:#f0a030">● ${tr('čekám na přímé spojení…','waiting for direct connection…')}</span>`;
+  if(MT.probeAt)return `<span style="color:#f0a030">● ${tr('ptám se soupeře…','checking on opponent…')}</span>`;
+  return `<span style="color:#f0a030">● ${tr('přes relay','via relay')}</span>`+(act&&G.g.turn!==G.me&&Date.now()-Math.max(MT.quietAt,MT.lastRx)>40000?` <button class="mclaim" id="mProbe">${tr('Nereaguje?','Not responding?')}</button>`:'')}
+function renderMGame(){
+  const op=G.opp;
+  if(app._g!==G||!$('#bw')||!$('#gstat')){
+    const clk=G.clk,cb=sd=>clk?`<div class="clk" id="${sd}">${clkFmt(clk.m*60000)}</div>`:'';
+    let h=`<div class="top"><button class="iconbtn" id="xg">✕</button><div class="row botrow ${clk?'hc':''}" style="flex:1;margin-left:10px;gap:10px"><div class="avatarbox bring" style="flex:none;--bc:var(--acc)">${avatarSVG(op.look,FACE_VB)}</div><div style="flex:1;min-width:0"><b>${esc(op.name)}</b> <span class="small muted">· 👥 ${G.me==='w'?tr('černé','black'):tr('bílé','white')}</span><div class="small" id="mLink" style="min-height:18px"></div></div>${cb('clkB')}${bubbleHTML()}</div></div>`;
+    h+=`<div class="boardwrap" id="bw"></div>`;
+    h+=`<div class="row gme" style="gap:10px;margin-top:4px"><div class="avatarbox" style="flex:none;width:44px;height:54px;border-radius:10px">${avatarSVG(S.look,FACE_VB)}</div><div style="flex:1;min-width:0"><b>${esc(S.name)}</b> <span class="small muted">· ${G.me==='w'?tr('bílé','white'):tr('černé','black')}</span>${titleHTML()}<div class="small" id="gstat" style="min-height:18px;color:var(--muted)"></div></div>${cb('clkP')}</div>`;
+    h+=`<div class="movelist" id="ml"></div>`;
+    h+=`<div class="row"><button class="btn sec sm" id="chatG">💬 Chat<i class="cdot" id="cDot"></i></button><button class="btn sec sm" id="drawG">🤝 ${tr('Nabídnout remízu','Offer draw')}</button><button class="btn sec sm" id="resG">🏳️ ${tr('Vzdát se','Resign')}</button></div>`;
+    h+=`<div class="small muted center" style="margin-top:8px">👥 ${tr('Zápas s kamarádem','Friend match')}${clk?' · ⏱ '+tcLabel(clk):''} · ${tr('bez nápovědy, Elo se nemění','no hints, Elo unchanged')}</div>`;
+    app.innerHTML=h;app._g=G;app._ck=G.chat?G.chat.at:0;app._mlN=-1;
+    G.ctl=boardCtl($('#bw'),{g:G.g,flip:G.me==='b',last:G.last,hint:null,wrong:-1,drawn:G.over&&G.res==='draw',mySide:()=>(G&&G.friend&&!G.over)?G.me:null,onMove:mtUserMove});
+    $('#xg').onclick=()=>{const out=()=>{clkStop();G=null;U.screen=null;U.tab='match';render()};if(G.over){out();return}
+      if(G.sans.length<2){mtSend({t:'end',gid:G.gid,why:'resign',r:'loss'});G.over=true;mtPersist();out();return}
+      const o=modal(`<h2>${tr('Odejít z partie?','Leave the game?')}</h2><p class="muted">${tr('Partie se bude počítat jako prohra.','The game will count as a loss.')}</p><div class="row"><button class="btn sec" id="n">${tr('Hrát dál','Keep playing')}</button><button class="btn" id="y">${tr('Odejít','Leave')}</button></div>`);
+      o.querySelector('#n').onclick=()=>o.remove();o.querySelector('#y').onclick=()=>{o.remove();if(G&&G.friend&&!G.over){mtSend({t:'end',gid:G.gid,why:'resign',r:'loss'});mtEnd('loss',tr('Vzdal jsi partii.','You resigned.'))}}};
+    $('#chatG').onclick=mtChatOpen;mtDot();
+    $('#drawG').onclick=()=>{if(G.over)return;if(G.sans.length<2||G.sans.length-G.drawAt<6){toast(tr('Remízu můžeš nabídnout až za pár tahů.','You can offer a draw again in a few moves.'));return}
+      G.drawAt=G.sans.length;G.drawMine=true;mtSend({t:'draw',gid:G.gid,a:'offer'});G.status='🤝 '+tr('Nabídka remízy odeslána.','Draw offer sent.');renderMGame()};
+    $('#resG').onclick=()=>{if(G.over)return;const o=modal(`<h2>${tr('Vzdát partii?','Resign the game?')}</h2><div class="row"><button class="btn sec" id="n">${tr('Ne','No')}</button><button class="btn" id="y">${tr('Vzdát','Resign')}</button></div>`);
+      o.querySelector('#n').onclick=()=>o.remove();o.querySelector('#y').onclick=()=>{o.remove();if(G&&G.friend&&!G.over){mtSend({t:'end',gid:G.gid,why:'resign',r:'loss'});mtEnd('loss',tr('Vzdal jsi partii.','You resigned.'))}}};
+  }else{
+    const o=G.ctl.o;o.last=G.last;o.drawn=G.over&&G.res==='draw';G.ctl.draw();
+    const ck=G.chat?G.chat.at:0;if(ck!==app._ck){app._ck=ck;const bb=$('#botBubble');if(bb)bb.outerHTML=bubbleHTML()}
+  }
+  const set=(id,v)=>{const e=$(id);if(e&&e._h!==v){e._h=v;e.innerHTML=v}};
+  set('#gstat',G.status||(G.over?'':G.g.turn===G.me?tr('Jsi na tahu','Your move'):tr('Soupeř přemýšlí…','Opponent is thinking…')));
+  if(app._mlN!==G.sans.length){app._mlN=G.sans.length;const ml=$('#ml');ml.innerHTML=G.sans.map((s,i)=>(i%2===0?`<b>${i/2+1}.</b> `:'')+s).join(' ');ml.scrollTop=ml.scrollHeight}
+  clkPaint();mtPaint()}
+/* ---- lobby (záložka Zápas) ---- */
+function mtStatHTML(){const s=MT.st,nm=MT.opp?esc(MT.opp.name):'',dot=(c,t)=>`<i style="background:${c}"></i><span>${t}</span>`;
+  if(s==='err'){const e=MT.err;return dot('var(--bad)',e==='nohost'?tr(`Na kódu <b>${mtFmt(MT.joinCode)}</b> nikdo nečeká. Zkontroluj kód – kamarád musí mít apku otevřenou na záložce Zápas a nesmí zrovna hrát s někým jiným.`,`Nobody is waiting on code <b>${mtFmt(MT.joinCode)}</b>. Check the code – your friend must have the app open on the Match tab and must not be playing someone else.`)
+    :e==='busy'?tr('Kamarád zrovna hraje nebo je v lekci. Zkus to za chvíli.','Your friend is in a game or a lesson right now. Try again in a moment.')
+    :e==='link'?tr('Spojení se nepodařilo navázat. Zkuste to oba znovu.','Could not connect. Both of you, please try again.')
+    :e==='direct'?tr('Přímé spojení mezi telefony se nepovedlo (některé mobilní sítě ho nedovolí). Zkuste jinou wifi, nebo oba vypněte „Jen přímé spojení“.','A direct connection between the phones failed (some mobile networks do not allow it). Try another wi-fi, or both turn off “Direct connection only”.')
+    :e==='limit'?tr('Služba pro zápasy má pro dnešek vyčerpaný limit zpráv (počítá se na celou domácí wifi). Zkuste to později, nebo z jiné sítě.','The match service has hit its message limit for today (it counts for your whole home wi-fi). Try again later, or from another network.')
+    :e==='old'?tr('Tenhle prohlížeč zápasy neumí. Zkus Chrome nebo Safari.','This browser cannot run matches. Try Chrome or Safari.')
+    :e==='ver'?tr('Jeden z vás má starší verzi apky – oba si stránku obnovte.','One of you has an older version of the app – both reload the page.')
+    :tr('Nejde se spojit se službou pro zápasy. Zkontroluj internet.','Cannot reach the match service. Check your internet.')+(location.protocol==='file:'?' '+tr(`Apka běží ze souboru – zápasy fungují spolehlivě na webu: <b>${MT_URL}</b>`,`The app runs from a file – matches work reliably on the web: <b>${MT_URL}</b>`):'')+` <button class="mclaim" id="mtRetry">${tr('Zkusit znovu','Try again')}</button>`)}
+  if(s==='joining')return dot('#f0a030',tr(`Hledám kamaráda s kódem <b>${mtFmt(MT.joinCode)}</b>…`,`Looking for a friend with code <b>${mtFmt(MT.joinCode)}</b>…`));
+  if(s==='linking')return dot('#f0a030',tr(`Navazuji spojení: <b>${nm}</b>… (může to trvat až 10 s)`,`Connecting to <b>${nm}</b>… (can take up to 10 s)`));
+  if(s==='on')return dot('var(--good)',tr(`Spojeno: <b>${nm}</b>`,`Connected: <b>${nm}</b>`)+' · '+(mtDcOn()?tr('přímé spojení','direct connection'):MT.direct?tr('čekám na přímé spojení…','waiting for direct connection…'):tr('přes relay','via relay')));
+  if(s==='recon')return dot('#f0a030',tr('Obnovuji spojení…','Reconnecting…'));
+  if(s==='left')return dot('var(--bad)',tr(`${nm} odešel.`,`${nm} left.`));
+  return MT.esOk?dot('var(--good)',tr('Čekám na kamaráda – pošli mu svůj kód.','Waiting for a friend – send them your code.')):dot('#f0a030',tr('Připojuji se…','Connecting…'))}
+function mtPaint(full){
+  if(U.screen==='game'&&G&&G.friend){const e=$('#mLink');if(e){const h=mtLinkHTML();if(e._h!==h){e._h=h;e.innerHTML=h;const c=$('#mClaim');if(c)c.onclick=()=>{if(!G||!G.friend||G.over)return;mtSend({t:'end',gid:G.gid,why:'abandon',r:'win'});mtEnd('win',tr('Soupeř odešel z partie.','Your opponent left the game.'))};const pb=$('#mProbe');if(pb)pb.onclick=mtProbe}}return}
+  if(U.screen||U.tab!=='match'||!S.onb)return;
+  const key=MT.st+'|'+(MT.peer?1:0)+'|'+MT.code+'|'+(MT.reMine?1:0),inp=document.activeElement&&document.activeElement.id==='mtIn';
+  if((full||key!==MT._lk)&&!inp){renderMatch();return}
+  const e=$('#mtStat');if(e){e.innerHTML=mtStatHTML();const r=$('#mtRetry');if(r)r.onclick=()=>{MT.st='waiting';MT.err='';MT.room=null;mtOpen();mtPaint(1)}}}
+function renderMatch(){
+  const av=mtAvail(),howto=`<div class="sechead">❓ ${tr('JAK NA TO','HOW IT WORKS')}</div><div class="card"><ol class="msteps"><li>${tr('Oba otevřete apku na webu a záložku <b>Zápas</b>.','Both open the app on the web and go to the <b>Match</b> tab.')}</li><li>${tr('Jeden pošle druhému <b>svůj kód</b> (třeba zprávou).','One of you sends the other <b>their code</b> (in a message, for example).')}</li><li>${tr('Druhý kód opíše do pole <b>Kód soupeře</b> a dá Připojit – partie začne sama.','The other types it into <b>Opponent\'s code</b> and taps Join – the game starts by itself.')}</li></ol>
+    <div class="small muted" style="margin-top:8px">🔒 ${tr('Tahy jdou jen přímo mezi telefony. Veřejná služba ntfy.sh se použije jen na úvodní propojení. Posílá se jen tvoje jméno, postavička, tahy, čas na hodinách a hlášky z nabídky – nic dalšího. Kód neukazuj cizím lidem.','Moves only travel directly between the phones. The public service ntfy.sh is used just to set up the connection. Only your name, avatar, moves, clock times and the preset quick messages are sent – nothing else. Do not show your code to strangers.')}</div></div>`;
+  let h=topbar(pc('p')+tr('Zápas','Match'));
+  h+=`<div class="small muted" style="margin:0 2px 4px">${tr('Zahraj si s kamarádem – každý na svém telefonu. Bez účtu, stačí kód.','Play a friend – each on your own phone. No account, just a code.')}</div>`;
+  if(av){
+    h+=`<div class="say bad">${av==='claude'?tr(`Zápasy fungují jen na webové adrese apky:<br><a href="${MT_URL}" target="_blank" rel="noopener"><b>${MT_URL}</b></a><br><span class="small muted">Tady uvnitř Claude je spojení ven zablokované. Zbytek apky funguje normálně.</span>`,`Matches only work at the app's web address:<br><a href="${MT_URL}" target="_blank" rel="noopener"><b>${MT_URL}</b></a><br><span class="small muted">Here inside Claude outside connections are blocked. The rest of the app works as usual.</span>`)
+      :av==='off'?tr('Jsi offline – zápasy potřebují internet. Zbytek apky funguje i bez něj.','You are offline – matches need the internet. The rest of the app works without it.')+`<br><button class="btn sec sm" id="mtAgain" style="margin-top:10px;width:auto">${tr('Zkusit znovu','Try again')}</button>`
+      :tr(`Tenhle prohlížeč zápasy neumí. Otevři apku v Chromu nebo Safari na adrese <b>${MT_URL}</b>.`,`This browser cannot run matches. Open the app in Chrome or Safari at <b>${MT_URL}</b>.`)}</div>`+howto+mtFriendsHTML();
+    app.innerHTML=h;const a=$('#mtAgain');if(a)a.onclick=()=>renderMatch();return}
+  mtOpen();
+  const code=mtCode(),linked=MT.peer&&MT.opp&&MT.st!=='linking'&&MT.st!=='joining',role=MT.room?MT.room.role:'h';
+  MT._lk=MT.st+'|'+(MT.peer?1:0)+'|'+MT.code+'|'+(MT.reMine?1:0);
+  h+=`<div class="mstat" id="mtStat">${mtStatHTML()}</div>`;
+  if(linked){const fr=S.friends[MT.opp.name];
+    h+=`<div class="card mpeer"><div class="row" style="gap:12px"><div class="avatarbox bring" style="flex:none;width:54px;height:67px;border-radius:17px;--bc:var(--acc)">${avatarSVG(MT.opp.look,FACE_VB)}</div><div style="flex:1;min-width:0"><b>${esc(MT.opp.name)}</b><div class="small muted">${fr?`${fr.g} ${plx(fr.g,'zápas','zápasy','zápasů','match','matches')} · ${tr('ty','you')} ${fr.w} : ${fr.l}${fr.d?' · '+tr('remízy','draws')+' '+fr.d:''}`:tr('první zápas','first match')}</div></div></div>
+      <div class="row" style="margin-top:12px"><button class="btn sec" id="mtBye">${tr('Odpojit','Disconnect')}</button><button class="btn" id="mtRe" ${MT.reMine?'disabled':''}>${MT.reMine?tr('Čekám na soupeře…','Waiting for opponent…'):'▶ '+tr('Hrát znovu','Play again')}</button></div></div>`}
+  h+=`<div class="sechead">🔑 ${tr('TVŮJ KÓD','YOUR CODE')}</div><div class="card"><div class="mcode" id="mtCode">${mtFmt(code)}</div>
+    <div class="row" style="margin-top:10px"><button class="btn sec sm" id="mtCopy">📋 ${tr('Kopírovat','Copy')}</button>${navigator.share?`<button class="btn sec sm" id="mtShare">📤 ${tr('Sdílet','Share')}</button>`:''}<button class="btn sec sm" id="mtNew">🔄 ${tr('Nový kód','New code')}</button></div>
+    <div class="small muted" style="margin-top:8px">${tr('Pošli kód kamarádovi. Platí, dokud máš apku otevřenou.','Send the code to your friend. It is valid while you keep the app open.')}</div></div>`;
+  h+=`<div class="sechead">🤝 ${tr('KÓD SOUPEŘE','OPPONENT\'S CODE')}</div><div class="card"><div class="mjoin"><input id="mtIn" type="text" maxlength="11" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="ABC-1234-XY" aria-label="${tr('Kód soupeře','Opponent\'s code')}"><button class="btn" id="mtJoin">${tr('Připojit','Join')}</button></div></div>`;
+  h+=`<div class="sechead">⚙️ ${tr('NASTAVENÍ PARTIE','GAME SETTINGS')}</div><div class="card"><div class="small muted" style="margin-bottom:8px">${tr('Platí nastavení toho, kdo dal svůj kód (ke komu se druhý připojuje).','The settings of the player who shared their code (the one being joined) are used.')}</div>
+    <div class="small muted" style="margin:0 0 6px">${tr('HRAJEŠ ZA','YOU PLAY AS')}</div><div class="chips">${[['w',tr('⚪ Bílé','⚪ White')],['r',tr('🎲 Náhodně','🎲 Random')],['b',tr('⚫ Černé','⚫ Black')]].map(([k,n])=>`<button class="chip ${((S.mt&&S.mt.color)||'r')===k?'on':''}" data-mc="${k}">${n}</button>`).join('')}</div>
+    <div class="small muted" style="margin:12px 0 6px">⏱ ${tr('ČAS NA PARTII','TIME CONTROL')}</div><div id="mtTc">${tcPickHTML()}</div>
+    <div class="small muted" style="margin:12px 0 6px">🔒 ${tr('SPOJENÍ','CONNECTION')}</div><div class="small muted">✅ ${tr('Tahy půjdou jen přímo mezi telefony, nikdy přes předávací službu. Když se telefony napřímo nespojí, zápas nezačne.','Moves only travel directly between the phones, never through the relay service. If the phones cannot connect directly, the match will not start.')}</div></div>`;
+  h+=howto+mtFriendsHTML();
+  app.innerHTML=h;
+  {const tcB=()=>{const c=$('#mtTc');c.innerHTML=tcPickHTML();mtTcNote();bindTcPick(c,tcB)};mtTcNote();bindTcPick($('#mtTc'),tcB)}
+  app.querySelectorAll('[data-mc]').forEach(e=>e.onclick=()=>{S.mt.color=e.dataset.mc;save();renderMatch()});
+  const say=t=>tr(`Pojď si zahrát šachy! Otevři ${MT_URL} → Zápas a zadej můj kód ${t}`,`Let's play chess! Open ${MT_URL} → Match and enter my code ${t}`);
+  $('#mtCopy').onclick=()=>{const t=mtFmt(mtCode());try{navigator.clipboard.writeText(t).then(()=>toast(tr('✅ Kód zkopírován','✅ Code copied')),()=>toast(tr('Kód: ','Code: ')+t))}catch(e){toast(tr('Kód: ','Code: ')+t)}};
+  if($('#mtShare'))$('#mtShare').onclick=()=>{try{navigator.share({text:say(mtFmt(mtCode()))}).catch(()=>{})}catch(e){}};
+  $('#mtNew').onclick=mtNewCode;
+  const inp=$('#mtIn'),go=()=>{inp.blur();mtJoin(inp.value)};
+  inp.oninput=()=>{let v=inp.value.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,9);inp.value=v.length>7?v.slice(0,3)+'-'+v.slice(3,7)+'-'+v.slice(7):v.length>3?v.slice(0,3)+'-'+v.slice(3):v};
+  inp.onkeydown=e=>{if(e.key==='Enter')go()};$('#mtJoin').onclick=go;
+  if($('#mtBye'))$('#mtBye').onclick=()=>{mtLeave(true);MT.room=null;MT.st='waiting';mtHost().then(()=>mtPaint(1))};
+  if($('#mtRe'))$('#mtRe').onclick=mtRematch;
+  const r=$('#mtRetry');if(r)r.onclick=()=>{MT.st='waiting';MT.err='';MT.room=null;mtOpen();mtPaint(1)}}
+function mtTcNote(){const n=$('#mtTc #tcNote');if(n){const tc=tcCur();n.innerHTML=tc?tr(`⏱ Každý má <b>${tc.m} min</b>${tc.i?` + <b>${tc.i} s</b> za každý tah`:''}. Hodiny se rozběhnou po prvním tahu bílého.`,`⏱ Each side gets <b>${tc.m} min</b>${tc.i?` + <b>${tc.i} s</b> per move`:''}. The clock starts after White's first move.`):tr('Bez časového limitu.','No time limit.')}}
+function mtFriendsHTML(){const ks=Object.keys(S.friends||{}).sort((a,b)=>(S.friends[b].t||0)-(S.friends[a].t||0));if(!ks.length)return '';
+  return `<div class="sechead">👥 ${tr('TVOJI SOUPEŘI','YOUR OPPONENTS')}</div><div class="card mfr">`+ks.slice(0,12).map(k=>{const f=S.friends[k];return `<div class="mfrow"><b>${esc(k)}</b><span class="small muted">${f.g} ${plx(f.g,'zápas','zápasy','zápasů','match','matches')}</span><span class="mfs"><i style="color:var(--good)">${f.w}</i> : <i>${f.d}</i> : <i style="color:var(--bad)">${f.l}</i></span></div>`}).join('')+`<div class="small muted" style="margin-top:6px">${tr('výhry : remízy : prohry','wins : draws : losses')}</div></div>`}
+/* ---- uložení rozehrané partie (obnovení stránky / návrat do apky do 10 minut) ---- */
+function mtPersist(){try{if(G&&G.friend&&!G.over&&MT.room)localStorage.setItem(MT_KEY,JSON.stringify({t:Date.now(),code:MT.room.code,role:MT.room.role,tx:MT.room.tx,rx:MT.room.rx,since:MT.since,direct:MT.direct,peer:MT.peer,gid:G.gid,me:G.me,sans:G.sans,clk:G.clk,opp:G.opp,hc:MT.lastHc}));else localStorage.removeItem(MT_KEY)}catch(e){}}
+async function mtResume(d){
+  const g=new Chess(),sans=[],keys=[g.key()];let last=null;
+  for(const s of d.sans){const m=typeof s==='string'?g.findSan(s):null;if(!m)break;g.make(m);sans.push(s);keys.push(g.key());last=m}
+  let clk=null;const c=d.clk;if(c&&[c.m,c.i,c.w,c.b,c.t0].every(x=>typeof x==='number'&&isFinite(x)))clk={m:c.m,i:c.i,w:c.w,b:c.b,run:c.run==='w'||c.run==='b'?c.run:null,t0:c.t0};
+  MT.opp={name:mtName(d.opp&&d.opp.name),look:mtLook(d.opp&&d.opp.look)};MT.peer=typeof d.peer==='string'?d.peer:null;MT.lastHc=d.hc==='b'?'b':'w';
+  G={friend:true,gid:d.gid,g,me:d.me==='b'?'b':'w',sans,keys,over:false,last,thinking:false,hint:null,opp:MT.opp,clk,chat:null,drawAt:-99,drawMine:false};
+  const role=d.role==='h'?'h':'g';if(role==='h'){MT.code=d.code;try{sessionStorage.setItem(MT_KEY+'_code',MT.code)}catch(e){}}
+  {const r=await mtRoom(d.code,role);MT.room={code:d.code,role,tx:d.tx,rx:d.rx,rv:r.rv,rvt:r.rvt,sess:true}}
+  MT.direct=!!d.direct;MT.since=typeof d.since==='string'&&/^\d{9,11}$/.test(d.since)?d.since:String(Math.floor(d.t/1000)-3);   // relay dopošle, co mezitím přišlo
+  MT.esFail=0;mtSub();MT.resuming=true;MT.st='recon';MT.awayAt=Date.now();
+  U.screen='game';U.tab='match';skipAnim(g,last);render();if(clk&&clk.run)clkStart();mtWake(true);
+  let k=0;const room=MT.room,hello=()=>{if(!MT.resuming||MT.room!==room)return;if(k>=3){MT.resuming=false;mtSetSt('left');return}k++;mtSend(mtHello({resume:d.gid}),true);MT.helloTm=setTimeout(hello,[4500,7000,9000][k-1])};
+  MT.helloTm=setTimeout(hello,700)}
+function mtBoot(){let d=null;try{d=JSON.parse(localStorage.getItem(MT_KEY)||'null')}catch(e){}
+  if(!d||!S.onb||mtAvail()||typeof d!=='object'||!mtNorm(d.code)||!mtTopicOk(d.tx)||!mtTopicOk(d.rx)||typeof d.gid!=='string'||!Array.isArray(d.sans)||Date.now()-d.t>10*60000||d.sans.length>700){try{localStorage.removeItem(MT_KEY)}catch(e){}return}
+  const nm=esc(mtName(d.opp&&d.opp.name));
+  const o=modal(`<div class="big">👥</div><h2>${tr('Pokračovat v zápase?','Resume the match?')}</h2><p class="muted">${tr(`Máš rozehranou partii – soupeř: <b>${nm}</b> (${d.sans.length} ${plx(d.sans.length,'půltah','půltahy','půltahů','ply','plies')}).`,`You have a game in progress against <b>${nm}</b> (${d.sans.length} ${plx(d.sans.length,'ply','plies','plies','ply','plies')}).`)}</p><div class="row"><button class="btn sec" id="n">${tr('Zahodit','Discard')}</button><button class="btn" id="y">${tr('Pokračovat','Resume')}</button></div>`);
+  o.querySelector('#n').onclick=()=>{o.remove();try{localStorage.removeItem(MT_KEY)}catch(e){}};
+  o.querySelector('#y').onclick=()=>{o.remove();mtResume(d).catch(()=>{toast(tr('Obnovení se nepovedlo.','Could not resume.'));G=null;U.screen=null;render()})}}
+document.addEventListener('visibilitychange',()=>{
+  if(document.visibilityState==='hidden'){mtPersist();return}
+  if(G&&G.friend&&!G.over)mtWake(true);
+  if(!MT.room||mtAvail())return;if(!MT.es&&!MT.subTm){MT.esFail=0;mtSub()}
+  if(G&&G.friend&&!G.over&&MT.peer&&!MT.direct&&!mtDcOn()&&Date.now()-(MT.visSync||0)>20000){MT.visSync=Date.now();mtSync(1)}});
+window.addEventListener('pagehide',()=>{mtPersist();if(!MT.peer||!MT.room)return;const m={t:'bye',v:MT_VER,s:MT.sid,n:++MT.seq};
+  try{if(MT.dc&&MT.dc.readyState==='open')MT.dc.send(JSON.stringify(m))}catch(e){}
+  try{fetch(MT_RELAY+'/'+MT.room.tx,{method:'POST',body:JSON.stringify(m),keepalive:true}).catch(()=>{})}catch(e){}});
+window.addEventListener('online',()=>{if(!U.screen&&U.tab==='match')renderMatch();else if(MT.room&&!MT.es){MT.esFail=0;mtSub()}});
+window.addEventListener('offline',()=>{if(!U.screen&&U.tab==='match')renderMatch()});
+
 /* ---------- start ---------- */
-window.__app={ENG,engWorker,engCancel,botMoveA,bestMoveA,searchRootA,perftA,perft,save,saveNow,perfOn,tcCur,tcNorm,tcLabel,clkFmt,clkLeft,clkFlag,clkTick,drawBoard,renderWardrobe,renderLearn,avatarSVG,FACE_VB,POSE_VB,mateFind,mateDefFails,mateDefense,isMated,botChatAfter,openName,chatLine,renderHome,renderProfile,get S(){return S},cElo,MATS,BOARD_MAT,sfxKnock,sfxMove,sfxEnd,sfxNote,sfxOffline,musWin,musLose,musDraw,musStop,curMat,tmParts,tmShort,tmBreakHTML,tmGet,tmFmt,CHAT,botSay,logGame,tN,condInfo,XST,renderPlay,botTurn,userGameMove,checkEnd,setRisky,get RISKY(){return RISKY},IDB,quickBackupBar,restoreModal,COURSES,COURSE_LESSONS,COURSE_OF,startCourseGame,courseState,endGame,U,render,botCfg,searchRoot,evaluate,DESIGNS,BOARDS,PIECESETS,ACHS,TITLES,RANKS,setDesign,applyTheme,eloDelta,rankUpModal,Chess,LESSONS,LESSONS_EN,ITEMS,BOTS,botMove,bestMove,parseLine,startLesson,startGame,checkRewards,lStep,lT,setLang,STORE_OK,get G(){return G},get LS(){return LS}};
+window.__app={MT,MT_CHAT,MT_DBG,mtSend,mtRecv,mtProbe,mtDcLost,mtRtcClose,mtGen,mtNorm,mtFmt,mtBoot,mtAvail,mtLook,mtName,mtTopics,mtEnd,mtPersist,mtJoin,mtOpen,renderMatch,P_DBG,ENG,engWorker,engCancel,botMoveA,bestMoveA,searchRootA,perftA,perft,save,saveNow,perfOn,tcCur,tcNorm,tcLabel,clkFmt,clkLeft,clkFlag,clkTick,drawBoard,renderWardrobe,renderLearn,avatarSVG,FACE_VB,POSE_VB,mateFind,mateDefFails,mateDefense,isMated,botChatAfter,openName,chatLine,renderHome,renderProfile,get S(){return S},cElo,MATS,BOARD_MAT,sfxKnock,sfxMove,sfxEnd,sfxNote,sfxOffline,musWin,musLose,musDraw,musStop,curMat,tmParts,tmShort,tmBreakHTML,tmGet,tmFmt,CHAT,botSay,logGame,tN,condInfo,XST,renderPlay,botTurn,userGameMove,checkEnd,setRisky,get RISKY(){return RISKY},IDB,quickBackupBar,restoreModal,COURSES,COURSE_LESSONS,COURSE_OF,startCourseGame,courseState,endGame,U,render,botCfg,searchRoot,evaluate,DESIGNS,BOARDS,PIECESETS,ACHS,TITLES,RANKS,setDesign,applyTheme,eloDelta,rankUpModal,Chess,LESSONS,LESSONS_EN,ITEMS,BOTS,botMove,bestMove,parseLine,startLesson,startGame,checkRewards,lStep,lT,setLang,STORE_OK,get G(){return G},get LS(){return LS}};
 document.body.insertAdjacentHTML('beforeend',PIECE_DEFS);
 setAppIcons();
 render();
+try{mtBoot()}catch(e){console.warn(e)}
 /* po startu: odměny získané zpětně (nové odznaky/tituly ve verzi) → jeden souhrn místo hromady oken; zamčený titul se sundá */
 setTimeout(()=>{try{if(!S.onb||(typeof G!=='undefined'&&G))return;const r=checkRewards();if(S.title&&!curTitle()){S.title=null;save();render()}
   const n=rewardLines(r).length;if(!n)return;if(n<=3){rewardToast(r);return}
