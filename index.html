@@ -11,6 +11,8 @@
 <link rel="icon" id="favicon" type="image/svg+xml">
 <link rel="apple-touch-icon" id="touchicon">
 <link rel="icon" id="favpng" type="image/png" sizes="192x192">
+<script>/* 10b: ikona a manifest z minula hned při načtení (dřív než naběhne apka) – aby „Přidat na plochu“ vzalo zvolenou ikonu */
+try{if(/^https?:$/.test(location.protocol)&&window.self===window.top){var p=JSON.parse(localStorage.getItem('simplechess_icon')||'null');if(p&&p.p192&&p.p192.indexOf('data:image/png')===0){var b=location.origin+location.pathname,l=document.createElement('link');l.rel='manifest';l.id='mflink';l.href='data:application/manifest+json;charset=utf-8,'+encodeURIComponent(JSON.stringify({name:'Simple Chess',short_name:'Simple Chess',id:b,start_url:b,scope:b.slice(0,b.lastIndexOf('/')+1),display:'standalone',background_color:p.bg||'#120c1d',theme_color:p.bg||'#120c1d',icons:[{src:p.p192,sizes:'192x192',type:'image/png',purpose:'any'}]}));document.head.appendChild(l);document.getElementById('favpng').href=p.p192;document.getElementById('touchicon').href=p.p192}}}catch(e){}</script>
 <meta name="mobile-web-app-capable" content="yes">
 <style>
 :root{
@@ -903,6 +905,59 @@ body.anim1 .prs,body.anim1 :where(button,.btn,.chip,.item,.lesson,.qa,.opt):acti
 body.anim0 *:not(.bbl),body.anim0 *:before,body.anim0 *:after{animation-duration:.001ms!important;animation-delay:0s!important;transition-duration:.001ms!important}
 body.anim0 .bbl{animation-name:bblFade}
 body.anim0 .bbl.end{animation:none}
+/* =========================================================
+   ITERACE 10a – lekce krok po kroku: pruh s pokynem, „Proč“, nápověda k lekcím, slovníček, náhledy složek
+   ========================================================= */
+.lmeta{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12px;color:var(--muted);margin:2px 2px 0}
+.lmeta .lt{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lmeta .ls{flex:none;font-weight:700;display:flex;align-items:center;gap:6px}
+.lmeta .sd{width:11px;height:11px;border-radius:50%;display:inline-block;box-shadow:0 0 0 1.5px var(--muted)}
+.lmeta .sd.w{background:#fff}.lmeta .sd.b{background:#1c1c1c}
+.lguide{display:flex;align-items:center;gap:10px;background:var(--surf2);border-radius:16px;padding:9px 12px;margin:8px 0 6px;font-size:14.5px;line-height:1.3}
+.lguide .gi{font-size:20px;flex:none;line-height:1}
+.lguide .gt{flex:1;min-width:0;font-weight:650}
+.lguide .gt b{color:var(--acc)}
+.lguide .gt small{display:block;font-weight:500;color:var(--muted);font-size:12px;margin-top:2px}
+.lguide.me{background:rgba(var(--accRGB),.15);box-shadow:inset 0 0 0 1.5px rgba(var(--accRGB),.42)}
+.say .lmv{margin:0}.say .lmv+.lmv{margin-top:7px;padding-top:7px;border-top:1px solid var(--hair)}
+.say .lmv .why{display:block;margin-top:1px}
+.say .lmv .why b,.say .lmv.opp b{color:var(--text)}
+.say ul{margin:6px 0 0;padding-left:20px}.say li{margin:3px 0}
+@keyframes hintP{0%,100%{opacity:.5}50%{opacity:1}}
+body:not(.perf):not(.anim0):not(.anim1) #bw.lpulse .sq.hint:after{animation:hintP 1.1s ease-in-out infinite}
+.modal.lhm{text-align:center}
+.lhm .lhp{line-height:1.5;margin:8px 0 14px;color:var(--text)}
+.lhm .lhd{display:flex;gap:6px;justify-content:center;margin:0 0 14px}
+.lhm .lhd i{width:8px;height:8px;border-radius:50%;background:var(--hair)}.lhm .lhd i.on{background:var(--acc)}
+.modal.glm{text-align:left;padding:22px 18px 16px}
+.glm .gll{max-height:58vh;overflow:auto;margin:6px -4px 12px;padding:0 4px;-webkit-overflow-scrolling:touch}
+.glm .gl{padding:9px 0;border-top:1px solid var(--hair);line-height:1.4;font-size:14.5px}
+.glm .gl:first-child{border-top:0}
+.glm .gl b{color:var(--acc);display:block}
+/* náhled složky: malá šachovnice s pozicí gambitu (ploché barvy zvolené šachovnice, figurky zvolené sady) */
+.cthw{position:relative;flex:none;width:60px;height:60px}
+.cthw.big{width:112px;height:112px}
+.cthb{flex:none;width:60px;height:60px}
+.cthb>.lz{border-radius:14px;background:var(--surf2)}
+.cthw .ic{width:60px!important;height:60px!important}
+.cth{width:100%;height:100%;border-radius:14px;overflow:hidden;position:relative;box-shadow:0 6px 14px -9px rgba(0,0,0,.6),0 0 0 1px var(--hair)}
+.cthw.big .cth{border-radius:18px}
+.cth .g{display:grid;width:100%;height:100%;grid-template-columns:repeat(var(--n),minmax(0,1fr));grid-template-rows:repeat(var(--n),minmax(0,1fr))}
+.cth .g>i{display:flex;align-items:center;justify-content:center;background:var(--tl);position:relative;overflow:hidden;min-width:0;min-height:0}
+.cth .g>i.d{background:var(--td)}
+.cth .g>i.h:after{content:"";position:absolute;inset:0;background:rgba(79,209,139,.62)}
+.cth .pc{will-change:auto}
+.cth .pc.s{width:94%;height:94%;filter:none;z-index:1;flex:none}
+.cth .pc:not(.s){font-size:9.5px;z-index:1;text-shadow:none}
+.cthw.big .cth .pc:not(.s){font-size:11.5px}
+.cth svg.ca{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+.cring{position:absolute;right:-6px;bottom:-6px;width:24px;height:24px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-size:12px;font-weight:900;z-index:3;box-shadow:0 1px 4px rgba(0,0,0,.35)}
+.cring svg{width:22px;height:22px;display:block}
+.cring.ok{background:var(--good);color:#fff}
+.lesson.folder .cthw+div .t{line-height:1.2}
+.clearn{margin:10px 0 0;padding-left:20px;font-size:14px;line-height:1.45}
+.clearn li{margin:3px 0}
+.tag.start{background:var(--acc);color:var(--accT)}
 </style>
 
 </head>
@@ -1463,14 +1518,26 @@ function negamax(g,depth,a,b,ply,nullOk){
 /* síla bota roste plynule s Elo (200 … 3300): méně náhodných tahů, méně „šumu“, hlubší hledání, víc času, delší dobírání braní */
 /* iterace 8c: rozsah 100 … 3500 (boti s vlastním Elo). Pod 200 přibývá náhodných tahů (100 = skoro náhodně), nad 3300 hlubší hledání a víc času (strop 4,5 s) */
 const BOT_ELO_MIN=100,BOT_ELO_MAX=3500;
+/* ---------- iterace 10b: boti hrají jako lidé se stejným Elo ----------
+   Dřív slabí boti část tahů hráli úplně náhodně (400 Elo = každý 4. tah) → byli mnohem slabší než člověk s 400.
+   Teď každý tah padne do jedné ze tří „nálad“ (pravděpodobnosti plynule klesají s Elo, od 1000 zbývá jen ta poslední):
+     rand  = hrubka: náhodný tah, ale dámu skoro nikdy nepostaví přímo do braní
+     blind = „taktická slepota“ (tunelové vidění): vezme, co vypadá nejlíp hned, a hlídá jen figuru, kterou táhne – jiné hrozby soupeře nevidí
+     jinak = normální mělké hledání (hloubka 1–2 + dobírání braní) a výběr mezi nejlepšími tahy s šumem `noise`
+   Co vidí i začátečník (`see`): svůj mat 1. tahem, visící figuru soupeře a dobrání – tehdy se hrubka ani slepota nekoná.
+   Vše je monotónní pro 100–3500 (ověřeno skriptem), od 1000 už žádné hrubky ani slepota, 3300–3500 = plná síla motoru jako dřív. */
+function botLerp(x,p){if(x<=p[0][0])return p[0][1];for(let i=1;i<p.length;i++)if(x<=p[i][0])return p[i-1][1]+(p[i][1]-p[i-1][1])*(x-p[i-1][0])/(p[i][0]-p[i-1][0]);return p[p.length-1][1]}
 function botCfg(elo){
   elo=Math.max(BOT_ELO_MIN,Math.min(BOT_ELO_MAX,+elo||BOT_ELO_MIN));
-  const r=Math.max(0,Math.min(1,(1250-elo)/1050));
+  const qe=botLerp(elo,[[100,1],[500,2],[800,4],[1000,5],[1300,8]]);
+  const eff=elo>=3300?(elo<3400?14:elo<3500?18:64):botLerp(elo,[[100,1],[450,1],[700,2],[900,3],[1300,4],[1600,5],[1900,6],[2200,7],[2500,8],[2750,9],[3000,10],[3200,11],[3300,11]]);
   return{
-    rand:+(0.38*r*r+(elo<200?(200-elo)*.0022:0)).toFixed(3),            // šance na úplně náhodný tah (100 Elo = 0,6)
-    noise:elo>=2400?0:Math.round(280*Math.exp(-(elo-200)/480)),        // náhodná odchylka v hodnocení (centipěšci)
-    depth:elo<450?1:elo<800?2:elo<1300?3:elo<1700?4:elo<2000?5:elo<2400?6:elo<2600?7:elo<2800?8:elo<3000?9:elo<3200?10:elo<3300?11:elo<3400?14:elo<3500?18:64,
-    qmax:elo<500?1:elo<800?2:elo<1100?4:elo<1500?6:8,                   // jak daleko dopočítá výměny
+    rand:+botLerp(elo,[[100,.12],[400,.06],[800,.02],[1000,0]]).toFixed(4),               // šance na hrubku (náhodný tah)
+    blind:+botLerp(elo,[[100,.5],[400,.24],[800,.10],[1000,0]]).toFixed(4),   // šance na „taktickou slepotu“
+    see:+botLerp(elo,[[100,.75],[400,.93],[800,.99],[1000,1]]).toFixed(4),                // jak spolehlivě vidí visící figuru / dobrání
+    noise:Math.round(botLerp(elo,[[100,260],[200,180],[400,110],[800,70],[1200,35],[1600,20],[2000,10],[2400,0]])), // náhodná odchylka v hodnocení (centipěšci)
+    depth:Math.floor(eff+1e-9),deep:+(eff-Math.floor(eff+1e-9)).toFixed(3),              // hloubka hledání + šance, že se podívá o půltah dál (plynulý přechod mezi hloubkami)
+    qmax:Math.floor(qe+1e-9),qdeep:+(qe-Math.floor(qe+1e-9)).toFixed(3),                  // jak daleko dopočítá výměny (+ šance o jedno braní dál)
     time:Math.round(elo<=2000?200+800*(elo-200)/1800:elo<=3300?1000+2500*(elo-2000)/1300:3500+5*(elo-3300)) // ms
   };
 }
@@ -1517,14 +1584,38 @@ function mateDefense(g,n,pref){
   return best;
 }
 let BOT_LAST=null;   // hodnocení posledního tahu bota (pro komentáře)
+/* pole napadené soupeřovým pěšcem (them = barva soupeře) */
+function botPawnHit(g,sq,them){const P=them==='w'?'P':'p',d=them==='w'?16:-16;for(const s of [sq+d-1,sq+d+1])if(!(s&0x88)&&g.b[s]===P)return true;return false}
 function botMove(g,elo,opt){
   BOT_LAST=null;const legal=g.moves();if(!legal.length)return null;if(legal.length===1)return legal[0];
-  const cfg=Object.assign({},botCfg(elo),opt||{});
-  if(Math.random()<cfg.rand)return legal[Math.floor(Math.random()*legal.length)]; // „začátečnická chyba“
+  const cfg=Object.assign({},botCfg(elo),opt||{}),us=g.turn,them=us==='w'?'b':'w',R=Math.random,B=g.b;
+  /* 1) mat jedním tahem vidí každý od ~300 Elo (pod tím občas ne) */
+  if(elo>=300||R()<.6)for(const m of legal){g.make(m);const mt=isMated(g);g.undo();if(mt)return m}
+  /* 2) věci, které „bijí do očí“: visící figura soupeře (nekrytá, nebo cennější než ta, kterou beru) a dobrání na poli posledního tahu */
+  const lh=g.hist.length?g.hist[g.hist.length-1].m:null;let alertMv=false;
+  for(const m of legal){const v=B[m.to];if(!v)continue;const vv=VAL[v.toLowerCase()],av=VAL[B[m.from].toLowerCase()];
+    if(lh&&lh.to===m.to&&lh.cap&&vv>=av-50){alertMv=true;break}
+    if(vv>=300){if(vv>av+50){alertMv=true;break}g.make(m);const free=!g.attacked(m.to,them);g.undo();if(free){alertMv=true;break}}}
+  const focus=alertMv&&R()<cfg.see;
+  if(!focus){const r=R();
+    if(r<cfg.rand){            // hrubka: náhodný tah; dámu (od 250 Elo) většinou nepostaví na napadené pole
+      let m=legal[0];for(let t=0;t<4;t++){m=legal[Math.floor(R()*legal.length)];
+        if(elo<250||B[m.from].toLowerCase()!=='q'||R()>.85)break;g.make(m);const hit=g.attacked(m.to,them);g.undo();if(!hit)break}
+      return m}
+    if(r<cfg.rand+cfg.blind){  // taktická slepota („tunelové vidění“): dívá se jen na figuru, kterou táhne – jestli ji tam soupeř nesebere; ostatní hrozby soupeře nevidí
+      let bm=legal[0],bs=-Infinity;const guard=R()<cfg.see;   // úplný začátečník občas nehlídá ani tu taženou figuru
+      for(const m of legal){g.make(m);let s=-evaluate(g);const p=B[m.to],pv=p?VAL[p.toLowerCase()]:0;
+        if(guard&&pv>100&&g.attacked(m.to,them)){
+          if(botPawnHit(g,m.to,them))s-=pv-100;
+          else if(!g.attacked(m.to,us))s-=pv;
+          else{let mn=9999;for(const c of g.moves())if(c.to===m.to){const av=VAL[B[c.from].toLowerCase()]||9999;if(av<mn)mn=av}if(mn<pv)s-=pv-mn}}
+        g.undo();s+=(R()*2-1)*cfg.noise*.5;if(s>bs){bs=s;bm=m}}
+      return bm}}
   if(g.hist.length<10)cfg.noise=Math.max(cfg.noise,12);   // pestrost zahájení i u nejsilnějších
-  const scored=searchRoot(g,cfg);
+  if(cfg.deep&&R()<cfg.deep)cfg.depth++;if(cfg.qdeep&&R()<cfg.qdeep)cfg.qmax++;
+  const scored=searchRoot(g,cfg),nz=focus?cfg.noise*.25:cfg.noise;
   let pick=scored[0],ps=-Infinity;BOT_LAST=null;
-  for(const x of scored){const v=x.s+(Math.random()*2-1)*cfg.noise;if(v>ps){ps=v;pick=x}}
+  for(const x of scored){const v=x.s+(R()*2-1)*nz;if(v>ps){ps=v;pick=x}}
   if(scored.length)BOT_LAST={best:scored[0].s,pick:pick.s};return pick.m;
 }
 /* nejlepší tah pro nápovědu / soupeře v lekcích */
@@ -2816,6 +2907,441 @@ const COURSES=[
 ];
 
 COURSE_LESSONS.forEach(l=>l.crs=1);LESSONS.push(...COURSE_LESSONS);
+/* =========================================================
+   ITERACE 10a – lekce „Krok po kroku“ (SBS, 38 – první lekce každé složky) a „Typické pasti a chyby“ (TRAPS).
+   Zápis je úsporný: komentář za tahem = {česky|anglicky}; FEN se dopočítá motorem, anglická verze má vždy stejné tahy.
+   SBS: c složka, give/get [cs,en], m = tahy gambitu, acc = pokračování po přijetí, plan {a šipky, t text}, dx + dec = odmítnutí
+   (df = odkud, jinak po m), q kvíz, rem 3× zapamatuj si.   TRAPS: t = pasti {s strana hráče, m tahy, x text}, p = úlohy {f tahy do pozice, sol, x}.
+   ========================================================= */
+const SBS=[
+{c:'c_qga',give:[`pěšce c4 (jen na chvíli)`,`the c4 pawn (only for a moment)`],get:[`silný střed a rychlý vývin – a pěšce většinou vezmeš zpátky`,`a strong centre and fast development – and you usually win the pawn back`],
+m:`d4 {Pěšec do středu. Otevře cestu dámě a střelci c1.|Pawn to the centre. It opens lines for the queen and the c1 bishop.} d5 {Černý taky obsadí střed a brání ti hrát e4.|Black takes the centre too and stops your e4.} c4 {Tah gambitu! Nabízíš pěšce, abys odlákal pěšce d5 ze středu.|The gambit move! You offer a pawn to lure the d5 pawn away from the centre.}`,
+acc:`dxc4 {Černý pěšce vzal – gambit je přijatý. Jenže jeho pěšec zmizel ze středu.|Black took it – the gambit is accepted. But his pawn has left the centre.} e3 {Klidný tah: otevřeš střelce f1, který míří na pěšce c4.|A calm move: you open the f1 bishop, which now eyes the c4 pawn.} Nf6 {Černý vyvíjí jezdce a hlídá pole e4.|Black develops a knight and watches e4.} Bxc4 {Pěšec je zpátky a střelec stojí na skvělé diagonále.|The pawn is back and the bishop stands on a great diagonal.} e6 {Černý otevře střelce f8 a zavře diagonálu na f7.|Black opens the f8 bishop and blocks the diagonal to f7.} Nf3 {Vyvíjíš jezdce a chystáš rošádu.|You develop the knight and get ready to castle.} c5 {Černý útočí na tvůj střed.|Black attacks your centre.} O-O {Král je v bezpečí, věž se zapojí do hry.|The king is safe and the rook joins the game.}`,
+plan:{a:['d1e2','e3e4'],t:[`Máš víc místa ve středu. Dáma půjde na e2, věž na d1 a pěšec vyrazí <b>e3–e4</b>. Materiál je vyrovnaný – o pěšce jsi nepřišel.`,`You have more space in the centre. The queen goes to e2, a rook to d1 and the pawn pushes <b>e3–e4</b>. Material is level – you did not lose a pawn.`]},
+dx:[`Černý často pěšce nevezme a střed si podepře tahem e6. Ty se klidně vyvíjíš dál.`,`Black often does not take and supports the centre with ...e6. You simply keep developing.`],
+dec:`e6 {Odmítnutý dámský gambit: černý drží pěšce d5.|The Queen's Gambit Declined: Black holds the d5 pawn.} Nc3 {Jezdec přidá tlak na d5.|The knight adds pressure on d5.} Nf6 {Černý brání d5 jezdcem.|Black defends d5 with a knight.} Bg5 {Vazba! Jezdec f6 se nemůže hnout, jinak padne dáma.|A pin! The f6 knight cannot move or the queen falls.} Be7 {Černý vazbu ruší.|Black breaks the pin.} e3 {Otevřeš druhého střelce a stavíš pevný střed.|You open the other bishop and build a solid centre.}`,
+q:{t:[`Co bílý v Dámském gambitu za pěšce c4 dostane?`,`What does White get for the c4 pawn in the Queen's Gambit?`],o:[[`Silnější střed a rychlý vývin – a pěšce obvykle vezme zpět`,`A stronger centre and fast development – and usually the pawn back`],[`Okamžitý mat`,`An instant checkmate`],[`Druhou dámu`,`A second queen`]],a:0,w:[`Pěšec c4 se dá těžko udržet, takže je to spíš „půjčka“.`,`The c4 pawn is hard to keep, so it is more of a “loan”.`]},
+rem:[[`Tahy: 1.d4 d5 2.c4.`,`Moves: 1.d4 d5 2.c4.`],[`Po dxc4 hraj e3 a Sxc4 – pěšec se vrátí.`,`After ...dxc4 play e3 and Bxc4 – the pawn comes back.`],[`Cíl: silný střed a tah e4.`,`Goal: a strong centre and the e4 push.`]]},
+{c:'c_kg',give:[`pěšce f4`,`the f4 pawn`],get:[`otevřený sloupec f pro věž, velký střed a rychlý útok na krále`,`an open f-file for the rook, a big centre and a fast attack on the king`],
+m:`e4 {Pěšec do středu. Otevře cestu dámě a střelci f1.|Pawn to the centre. It opens lines for the queen and the f1 bishop.} e5 {Černý dělá totéž.|Black does the same.} f4 {Tah gambitu! Útočíš na pěšce e5 a nabízíš svého pěšce f4.|The gambit move! You attack the e5 pawn and offer your f4 pawn.}`,
+acc:`exf4 {Černý pěšce vzal. Jeho pěšec e5 ale opustil střed.|Black took the pawn. But his e5 pawn has left the centre.} Nf3 {Nejdůležitější tah: jezdec hlídá pole h4, aby tam dáma nedala šach.|The key move: the knight guards h4 so the queen cannot check there.} g5 {Černý chce pěšce f4 udržet.|Black wants to hold on to the f4 pawn.} Bc4 {Střelec míří na f7 – nejslabší pole u černého krále.|The bishop aims at f7 – the weakest square near Black's king.} Bg7 {Černý vyvíjí střelce a kryje věž h8.|Black develops the bishop and covers the h8 rook.} O-O {Král do bezpečí a věž stojí na sloupci f.|King to safety, and the rook now stands on the f-file.}`,
+plan:{a:['d2d4','h2h4'],t:[`Postav střed tahem <b>d4</b>. Pak podkopej pěšce g5 tahem <b>h4</b> (nebo g3) – jakmile padne pěšec f4, tvoje věž vystřelí po sloupci f na f7.`,`Build the centre with <b>d4</b>. Then undermine g5 with <b>h4</b> (or g3) – once the f4 pawn falls, your rook shoots down the f-file at f7.`]},
+dx:[`Černý nemusí brát. Častá odpověď je střelec na c5 – a pozor, pěšce e5 teď brát nesmíš!`,`Black does not have to take. A common reply is the bishop to c5 – and careful, you must not grab e5 now!`],
+dec:`Bc5 {Černý nebere a vyvíjí střelce. Past: po fxe5?? přijde Dh4+!|Black declines and develops. A trap: after fxe5?? comes ...Qh4+!} Nf3 {Správně: jezdec hlídá h4 a útočí na e5.|Correct: the knight guards h4 and attacks e5.} d6 {Černý pěšce e5 pokryje.|Black defends the e5 pawn.} Nc3 {Další figura do hry.|Another piece comes out.} Nf6 {Černý se taky vyvíjí.|Black develops too.} Bc4 {Střelec na nejlepší diagonálu.|The bishop takes its best diagonal.}`,
+q:{t:[`Proč bílý po 2...exf4 hraje hned 3.Jf3?`,`Why does White play 3.Nf3 right after 2...exf4?`],o:[[`Aby mohl brzy udělat velkou rošádu`,`To castle queenside soon`],[`Aby černá dáma nemohla dát šach na h4`,`So the black queen cannot check on h4`],[`Aby vzal pěšce e5`,`To capture the e5 pawn`]],a:1,w:[`Po tahu f4 je diagonála e1–h4 otevřená. Jezdec na f3 pole h4 hlídá.`,`After f4 the e1–h4 diagonal is open. The knight on f3 guards h4.`]},
+rem:[[`Tahy: 1.e4 e5 2.f4.`,`Moves: 1.e4 e5 2.f4.`],[`Po exf4 vždy nejdřív Jf3 (hlídá h4).`,`After ...exf4 always Nf3 first (guards h4).`],[`Plán: d4, Sc4, rošáda a útok sloupcem f na f7.`,`Plan: d4, Bc4, castle and attack f7 down the f-file.`]]},
+{c:'c_evans',give:[`pěšce b4`,`the b4 pawn`],get:[`čas: černý střelec musí utíkat a ty mezitím postavíš střed c3 + d4`,`time: the black bishop must run while you build a c3 + d4 centre`],
+m:`e4 {Pěšec do středu.|Pawn to the centre.} e5 {Černý taky.|Black too.} Nf3 {Jezdec útočí na pěšce e5.|The knight attacks the e5 pawn.} Nc6 {Černý pěšce kryje.|Black defends the pawn.} Bc4 {Italská hra: střelec míří na f7.|The Italian Game: the bishop aims at f7.} Bc5 {Černý staví střelce stejně.|Black mirrors with his bishop.} b4 {Tah gambitu! Pěšec napadá střelce c5 a nabízí se.|The gambit move! The pawn attacks the c5 bishop and offers itself.}`,
+acc:`Bxb4 {Černý pěšce vzal.|Black took the pawn.} c3 {Útočíš na střelce a připravuješ d4. Získáváš tempo.|You hit the bishop and prepare d4. You gain a tempo.} Ba5 {Střelec ustoupil, ale dál míří na c3.|The bishop retreats but still eyes c3.} d4 {Velký střed! Otevíráš cestu i střelci c1.|A big centre! You also open the c1 bishop.} exd4 {Černý bere druhého pěšce.|Black takes a second pawn.} O-O {Nespěchej s braním – nejdřív král do bezpečí.|Do not rush to recapture – king to safety first.}`,
+plan:{a:['d1b3','c1a3'],t:[`Černý má pěšce navíc, ale je pozadu ve vývinu. Hraj <b>Db3</b> (dáma + střelec útočí na f7) a <b>Sa3</b> (černý nemůže rošovat). Pěšce d4 vezmeš později.`,`Black is pawns up but behind in development. Play <b>Qb3</b> (queen + bishop hit f7) and <b>Ba3</b> (Black cannot castle). You take the d4 pawn later.`]},
+dx:[`Černý může se střelcem ustoupit na b6 a pěšce nebrat. Pak získáš místo na dámském křídle.`,`Black can retreat the bishop to b6 and not take. Then you gain space on the queenside.`],
+dec:`Bb6 {Odmítnutý gambit: střelec ustoupil.|The gambit declined: the bishop retreats.} a4 {Hrozíš a5 a chytit střelce.|You threaten a5, trapping the bishop.} a6 {Černý dělá střelci únik na a7.|Black makes an escape square on a7.} Nc3 {Vyvíjíš jezdce.|You develop a knight.} Nf6 {Černý taky.|So does Black.}`,
+q:{t:[`Co bílý za pěšce b4 dostane?`,`What does White get for the b4 pawn?`],o:[[`Nic, je to chyba`,`Nothing, it is a mistake`],[`Hned vyhraje střelce`,`He wins the bishop at once`],[`Tempo pro c3 a d4 – silný střed a rychlý útok`,`Tempo for c3 and d4 – a strong centre and a fast attack`]],a:2,w:[`Střelec musí dvakrát táhnout a bílý mezitím staví střed.`,`The bishop has to move twice while White builds the centre.`]},
+rem:[[`Tahy: 1.e4 e5 2.Jf3 Jc6 3.Sc4 Sc5 4.b4.`,`Moves: 1.e4 e5 2.Nf3 Nc6 3.Bc4 Bc5 4.b4.`],[`Po Sxb4 hraj c3 a d4.`,`After ...Bxb4 play c3 and d4.`],[`Útoč na f7: Db3, Sa3, rošáda.`,`Attack f7: Qb3, Ba3, castle.`]]},
+{c:'c_danish',give:[`dva pěšce (c3 a b2)`,`two pawns (c3 and b2)`],get:[`dva střelce namířené na černého krále a velký náskok ve vývinu`,`two bishops aimed at the black king and a big lead in development`],
+m:`e4 {Pěšec do středu.|Pawn to the centre.} e5 {Černý taky.|Black too.} d4 {Hned otevíráš střed.|You open the centre at once.} exd4 {Černý bere.|Black takes.} c3 {Tah gambitu! Nabízíš pěšce, abys rychle vyvinul figury.|The gambit move! You offer a pawn to develop quickly.}`,
+acc:`dxc3 {Černý bere prvního pěšce.|Black takes the first pawn.} Bc4 {Nebereš zpět! Vyvíjíš střelce na f7 a nabízíš druhého pěšce.|You do not recapture! You develop towards f7 and offer a second pawn.} cxb2 {Černý bere i druhého.|Black takes the second one too.} Bxb2 {Teď máš dva střelce na dlouhých diagonálách.|Now you have two bishops on long diagonals.}`,
+plan:{a:['c4f7','b2g7'],t:[`Střelci míří na <b>f7</b> a <b>g7</b>. Rychle vyveď jezdce (Jf3, Jc3), dámu na b3 a udělej rošádu. Černý má dva pěšce navíc, ale žádnou vyvinutou figuru.`,`The bishops aim at <b>f7</b> and <b>g7</b>. Bring out the knights (Nf3, Nc3), put the queen on b3 and castle. Black is two pawns up but has no piece developed.`]},
+dx:[`Nejlepší obrana černého je pěšce nebrat a udeřit do středu tahem d5.`,`Black's best defence is not to take but to hit the centre with ...d5.`],
+dec:`d5 {Černý vrací úder ve středu.|Black strikes back in the centre.} exd5 {Bereš pěšce.|You take the pawn.} Qxd5 {Dáma bere zpět.|The queen recaptures.} cxd4 {Vzal sis pěšce zpátky a máš pěšce ve středu.|You won the pawn back and have a centre pawn.} Nc6 {Černý útočí na d4.|Black attacks d4.} Nf3 {Kryješ pěšce a vyvíjíš jezdce.|You defend the pawn and develop.}`,
+q:{t:[`Co bílý za dva pěšce v Dánském gambitu dostane?`,`What does White get for two pawns in the Danish Gambit?`],o:[[`Dva střelce mířící na krále a náskok ve vývinu`,`Two bishops aimed at the king and a lead in development`],[`Věž navíc`,`An extra rook`],[`Jistou remízu`,`A certain draw`]],a:0,w:[`Střelci na c4 a b2 míří na f7 a g7.`,`The bishops on c4 and b2 aim at f7 and g7.`]},
+rem:[[`Tahy: 1.e4 e5 2.d4 exd4 3.c3.`,`Moves: 1.e4 e5 2.d4 exd4 3.c3.`],[`Po dxc3 hraj Sc4 a po cxb2 Sxb2.`,`After ...dxc3 play Bc4, and after ...cxb2 Bxb2.`],[`Hraj rychle: Jf3, Jc3, Db3, rošáda, útok.`,`Play fast: Nf3, Nc3, Qb3, castle, attack.`]]},
+{c:'c_smith',give:[`pěšce c3`,`the c3 pawn`],get:[`rychlý vývin a otevřené sloupce c a d pro věže`,`fast development and open c- and d-files for your rooks`],
+m:`e4 {Pěšec do středu.|Pawn to the centre.} c5 {Sicilská obrana: černý bojuje o pole d4 z boku.|The Sicilian: Black fights for d4 from the side.} d4 {Hned otevíráš střed.|You open the centre at once.} cxd4 {Černý bere.|Black takes.} c3 {Tah gambitu! Nabízíš pěšce za rychlý vývin.|The gambit move! You offer a pawn for fast development.}`,
+acc:`dxc3 {Černý pěšce vzal.|Black took the pawn.} Nxc3 {Jezdec bere zpět a je vyvinutý.|The knight recaptures and is developed.} Nc6 {Černý vyvíjí jezdce.|Black develops a knight.} Nf3 {Druhý jezdec do hry.|The second knight comes out.} d6 {Černý hlídá pole e5.|Black guards e5.} Bc4 {Střelec míří na f7.|The bishop aims at f7.} e6 {Černý zavírá diagonálu střelci.|Black blocks the bishop's diagonal.} O-O {Král do bezpečí.|King to safety.}`,
+plan:{a:['d1e2','f1d1'],t:[`Dáma půjde na <b>e2</b>, věž na <b>d1</b> (proti černé dámě) a druhá na c1. Máš všechny figury ve hře, černý teprve začíná.`,`The queen goes to <b>e2</b>, a rook to <b>d1</b> (facing the black queen) and the other to c1. All your pieces are in play while Black is just starting.`]},
+dx:[`Černý může pěšce nebrat a zaútočit na e4 jezdcem. Pak vznikne klidnější hra.`,`Black can decline and attack e4 with the knight. Then a calmer game arises.`],
+dec:`Nf6 {Černý nebere a útočí na pěšce e4.|Black declines and attacks the e4 pawn.} e5 {Pěšec uteče a odežene jezdce.|The pawn escapes and chases the knight.} Nd5 {Jezdec jde do středu.|The knight goes to the centre.} cxd4 {Bereš pěšce zpátky – máš silný střed.|You take the pawn back – you have a strong centre.} d6 {Černý útočí na pěšce e5.|Black attacks the e5 pawn.} Nf3 {Kryješ e5 a vyvíjíš jezdce.|You defend e5 and develop.}`,
+q:{t:[`Co bílý za pěšce c3 dostane?`,`What does White get for the c3 pawn?`],o:[[`Střelce navíc`,`An extra bishop`],[`Rychlý vývin a otevřené sloupce pro věže`,`Fast development and open files for the rooks`],[`Nic – jen doufá v chybu`,`Nothing – he only hopes for a blunder`]],a:1,w:[`Po Jxc3 má bílý figury venku a volné sloupce c a d.`,`After Nxc3 White's pieces are out and the c- and d-files are open.`]},
+rem:[[`Tahy: 1.e4 c5 2.d4 cxd4 3.c3.`,`Moves: 1.e4 c5 2.d4 cxd4 3.c3.`],[`Sestava: Jc3, Jf3, Sc4, rošáda, De2, Vd1.`,`Setup: Nc3, Nf3, Bc4, castle, Qe2, Rd1.`],[`Hraj aktivně – jsi o pěšce méně.`,`Play actively – you are a pawn down.`]]},
+{c:'c_scotch',give:[`pěšce d4`,`the d4 pawn`],get:[`rychlý vývin a útok střelcem na f7`,`fast development and a bishop attack on f7`],
+m:`e4 {Pěšec do středu.|Pawn to the centre.} e5 {Černý taky.|Black too.} Nf3 {Útok na e5.|Attacking e5.} Nc6 {Černý kryje.|Black defends.} d4 {Otevíráš střed.|You open the centre.} exd4 {Černý bere.|Black takes.} Bc4 {Tah gambitu! Místo braní pěšce vyvíjíš střelce na f7.|The gambit move! Instead of recapturing, you develop the bishop towards f7.}`,
+acc:`Bc5 {Černý kryje pěšce d4 střelcem.|Black defends the d4 pawn with the bishop.} c3 {Nabízíš druhého pěšce, abys otevřel hru.|You offer a second pawn to open the game.} dxc3 {Černý bere.|Black takes.} Nxc3 {Jezdec je vyvinutý, máš tři figury venku.|The knight is developed – you have three pieces out.} d6 {Černý otevírá střelce c8.|Black opens the c8 bishop.} Qb3 {Dáma a střelec společně útočí na f7!|Queen and bishop attack f7 together!}`,
+plan:{a:['c4f7','c3d5'],t:[`Dáma se střelcem tlačí na <b>f7</b>. Jezdec skočí na <b>d5</b>, střelec c1 na g5. Černý se musí přesně bránit.`,`Queen and bishop press on <b>f7</b>. The knight jumps to <b>d5</b>, the c1 bishop to g5. Black must defend accurately.`]},
+dx:[`Černý často místo krytí pěšce vyvine jezdce na f6. Vznikne hra dvou jezdců.`,`Black often develops the knight to f6 instead of holding the pawn. That is the Two Knights.`],
+dec:`Nf6 {Černý útočí na e4.|Black attacks e4.} e5 {Pěšec napadá jezdce.|The pawn attacks the knight.} d5 {Protiúder! Černý napadá tvého střelce.|A counter-blow! Black attacks your bishop.} Bb5 {Střelec uhne a sváže jezdce c6.|The bishop steps aside and pins the c6 knight.} Ne4 {Jezdec jde do středu.|The knight goes to the centre.} Nxd4 {Bereš pěšce zpět.|You win the pawn back.}`,
+q:{t:[`Proč bílý hraje 4.Sc4 místo 4.Jxd4?`,`Why does White play 4.Bc4 instead of 4.Nxd4?`],o:[[`Chce rychlý vývin a útok na f7 – pěšec počká`,`He wants fast development and an attack on f7 – the pawn can wait`],[`Protože jezdec na d4 brát nesmí`,`Because the knight is not allowed to take on d4`],[`Chce vyměnit dámy`,`He wants to trade queens`]],a:0,w:[`Vývin je v otevřené pozici cennější než pěšec.`,`In an open position development is worth more than a pawn.`]},
+rem:[[`Tahy: 1.e4 e5 2.Jf3 Jc6 3.d4 exd4 4.Sc4.`,`Moves: 1.e4 e5 2.Nf3 Nc6 3.d4 exd4 4.Bc4.`],[`Po Sc5 hraj c3; po Jf6 hraj e5.`,`After ...Bc5 play c3; after ...Nf6 play e5.`],[`Cíl: pole f7.`,`Target: the f7 square.`]]},
+{c:'c_fried',give:[`jezdce na f7 (celou figuru!)`,`a knight on f7 (a whole piece!)`],get:[`černého krále vytaženého doprostřed šachovnice a silný útok`,`the black king dragged into the middle of the board and a strong attack`],
+m:`e4 {Pěšec do středu.|Pawn to the centre.} e5 {Černý taky.|Black too.} Nf3 {Útok na e5.|Attacking e5.} Nc6 {Černý kryje.|Black defends.} Bc4 {Střelec míří na f7.|The bishop aims at f7.} Nf6 {Hra dvou jezdců: černý útočí na e4.|The Two Knights: Black attacks e4.} Ng5 {Jezdec i střelec teď útočí na f7!|Knight and bishop now both attack f7!}`,
+acc:`d5 {Černý zavírá střelci cestu.|Black blocks the bishop.} exd5 {Bereš pěšce.|You take the pawn.} Nxd5 {Chyba černého! Přirozený tah, ale pustí tě na f7.|Black's mistake! A natural move, but it lets you into f7.} Nxf7 {Oběť jezdce! Vidlička na dámu a věž – král musí brát.|The knight sacrifice! A fork on queen and rook – the king must take.} Kxf7 {Král vzal jezdce.|The king takes the knight.} Qf3+ {Šach a druhý útok na jezdce d5.|Check, and a second attack on the d5 knight.} Ke6 {Král musí jezdce krýt – a stojí uprostřed šachovnice.|The king must defend the knight – and stands in the middle of the board.} Nc3 {Třetí útok na jezdce d5, který je ve vazbě.|A third attack on the pinned d5 knight.}`,
+plan:{a:['d2d4','e1g1'],t:[`Černý král stojí na e6! Otevři střed tahem <b>d4</b>, udělej rošádu a postav věž na e1. Jezdec d5 je ve vazbě střelce c4.`,`The black king is on e6! Open the centre with <b>d4</b>, castle and put a rook on e1. The d5 knight is pinned by the c4 bishop.`]},
+dx:[`Zkušený soupeř na d5 jezdcem nebere – ustoupí jezdcem na a5. Pak žádná oběť na f7 není, ale máš pěšce navíc.`,`An experienced opponent does not recapture on d5 – he plays ...Na5. Then there is no sacrifice on f7, but you are a pawn up.`],
+dec:`d5 {Černý zavírá střelce.|Black blocks the bishop.} exd5 {Bereš pěšce.|You take the pawn.} Na5 {Správný tah: jezdec napadá střelce.|The right move: the knight attacks your bishop.} Bb5+ {Šach – střelec uteče s tempem.|Check – the bishop escapes with tempo.} c6 {Černý šach kryje pěšcem.|Black blocks with a pawn.} dxc6 {Bereš.|You take.} bxc6 {Černý bere zpět a napadá střelce. Máš pěšce navíc.|Black recaptures and hits the bishop. You are a pawn up.}`,
+q:{t:[`Co bílý za obětovaného jezdce na f7 dostane?`,`What does White get for the knight sacrificed on f7?`],o:[[`Dva pěšce`,`Two pawns`],[`Černého krále uprostřed šachovnice a silný útok`,`The black king in the middle of the board and a strong attack`],[`Výměnu dam`,`A queen trade`]],a:1,w:[`Král na e6 nemá kde se schovat.`,`The king on e6 has nowhere to hide.`]},
+rem:[[`Tahy: 1.e4 e5 2.Jf3 Jc6 3.Sc4 Jf6 4.Jg5.`,`Moves: 1.e4 e5 2.Nf3 Nc6 3.Bc4 Nf6 4.Ng5.`],[`Oběť Jxf7 funguje jen po chybě 5...Jxd5.`,`The Nxf7 sacrifice only works after the mistake 5...Nxd5.`],[`Po oběti: Df3+, Jc3, d4, rošáda.`,`After the sacrifice: Qf3+, Nc3, d4, castle.`]]},
+{c:'c_stafford',give:[`pěšce e5`,`the e5 pawn`],get:[`rychlý vývin, otevřené linie a spoustu pastí na f2`,`fast development, open lines and lots of traps against f2`],
+m:`e4 {Bílý: pěšec do středu.|White: pawn to the centre.} e5 {Ty taky.|You too.} Nf3 {Bílý útočí na e5.|White attacks e5.} Nf6 {Ruská obrana: útočíš na e4.|The Petrov: you attack e4.} Nxe5 {Bílý bere pěšce.|White takes the pawn.} Nc6 {Tah gambitu! Nabízíš výměnu jezdců – pěšce nebereš zpět.|The gambit move! You offer a knight trade – you do not win the pawn back.}`,
+acc:`Nxc6 {Bílý mění jezdce.|White trades knights.} dxc6 {Bereš pěšcem d! Otevře se dáma i střelec c8.|Take with the d-pawn! It opens the queen and the c8 bishop.} d3 {Bílý kryje pěšce e4.|White defends the e4 pawn.} Bc5 {Střelec míří na f2.|The bishop aims at f2.} Be2 {Bílý chystá rošádu.|White gets ready to castle.} h5 {Chystáš Jg4 a útok na krále.|You prepare ...Ng4 and an attack on the king.}`,
+plan:{a:['f6g4','c5f2'],t:[`Všechno míří na <b>f2</b>: střelec c5 a jezdec přes <b>g4</b>. Když bílý zahraje nepřesně (třeba Sg5?), přijde úder na f2 nebo e4.`,`Everything aims at <b>f2</b>: the c5 bishop and the knight via <b>g4</b>. If White slips (for example Bg5?), a blow on f2 or e4 follows.`]},
+dx:[`Bílý nemusí jezdce měnit – může s ním ustoupit. Pak si pěšce e4 vezmeš a hra je vyrovnaná.`,`White does not have to trade knights – he can retreat. Then you take the e4 pawn and the game is level.`],
+dec:`Nf3 {Bílý jezdcem ustoupil.|White retreats the knight.} Nxe4 {Bereš pěšce zpět – materiál je vyrovnaný.|You win the pawn back – material is level.} d4 {Bílý staví střed.|White builds a centre.} d5 {Ty taky a podpíráš jezdce.|So do you, supporting the knight.}`,
+q:{t:[`Proč černý po 4.Jxc6 bere pěšcem d (dxc6)?`,`Why does Black recapture with the d-pawn (...dxc6) after 4.Nxc6?`],o:[[`Otevře si dámu a střelce c8 – rychlý vývin`,`It opens the queen and the c8 bishop – fast development`],[`Protože pěšcem b brát nejde`,`Because the b-pawn cannot capture`],[`Aby mohl udělat velkou rošádu hned`,`To castle queenside immediately`]],a:0,w:[`Ve Staffordu jde o rychlost – každá otevřená linie se počítá.`,`The Stafford is all about speed – every open line counts.`]},
+rem:[[`Tahy: 1.e4 e5 2.Jf3 Jf6 3.Jxe5 Jc6.`,`Moves: 1.e4 e5 2.Nf3 Nf6 3.Nxe5 Nc6.`],[`Po Jxc6 ber dxc6, pak Sc5.`,`After Nxc6 play ...dxc6, then ...Bc5.`],[`Cíl je f2: Sc5, Jg4, h5.`,`The target is f2: ...Bc5, ...Ng4, ...h5.`]]},
+{c:'c_budapest',give:[`pěšce e5 (obvykle jen na chvíli)`,`the e5 pawn (usually only for a moment)`],get:[`aktivní figury a tlak na pěšce e5, kterého často získáš zpět`,`active pieces and pressure on the e5 pawn, which you often win back`],
+m:`d4 {Bílý: pěšec do středu.|White: pawn to the centre.} Nf6 {Vyvíjíš jezdce a hlídáš e4.|You develop and watch e4.} c4 {Bílý bere další místo.|White grabs more space.} e5 {Tah gambitu! Nabízíš pěšce, abys rozbil bílý střed.|The gambit move! You offer a pawn to break up White's centre.}`,
+acc:`dxe5 {Bílý pěšce vzal a napadá jezdce.|White took the pawn and attacks your knight.} Ng4 {Jezdec uhne a hned útočí na pěšce e5.|The knight moves away and attacks the e5 pawn at once.} Bf4 {Bílý pěšce kryje střelcem.|White defends the pawn with the bishop.} Nc6 {Druhý útočník na e5.|A second attacker on e5.} Nf3 {Bílý přidává druhého obránce.|White adds a second defender.} Bb4+ {Šach! Vyvíjíš střelce s tempem.|Check! You develop the bishop with tempo.} Nbd2 {Bílý šach kryje jezdcem.|White blocks with the knight.} Qe7 {Třetí útočník – pěšec e5 padne.|A third attacker – the e5 pawn will fall.}`,
+plan:{a:['g4e5','e8g8'],t:[`Na pěšce e5 útočí tři figury (jezdci a dáma), brání ho jen dvě. Vezmeš si ho zpět <b>Jgxe5</b>, uděláš rošádu a máš pohodlnou hru.`,`Three pieces attack e5 (the knights and the queen) and only two defend it. You win it back with <b>...Ngxe5</b>, castle and get a comfortable game.`]},
+dx:[`Bílý může pěšce nebrat a postoupit d5. Pak dostaneš krásné pole c5 pro střelce.`,`White can decline and push d5. Then you get a lovely square on c5 for your bishop.`],
+dec:`d5 {Bílý nebere a zavírá střed.|White declines and closes the centre.} Bc5 {Střelec na skvělou diagonálu k f2.|The bishop takes a great diagonal towards f2.} Nc3 {Bílý vyvíjí jezdce.|White develops a knight.} d6 {Otevíráš druhého střelce.|You open your other bishop.} e4 {Bílý staví střed.|White builds a centre.} O-O {Král do bezpečí.|King to safety.}`,
+q:{t:[`Co černý dělá po 3.dxe5?`,`What does Black do after 3.dxe5?`],o:[[`Vezme pěšce dámou`,`Takes the pawn with the queen`],[`Skočí jezdcem na g4 a útočí na pěšce e5`,`Jumps the knight to g4 and attacks the e5 pawn`],[`Vzdá se`,`Resigns`]],a:1,w:[`Jezdec z g4 útočí na e5 a přidají se Jc6 a De7.`,`From g4 the knight attacks e5, joined by ...Nc6 and ...Qe7.`]},
+rem:[[`Tahy: 1.d4 Jf6 2.c4 e5.`,`Moves: 1.d4 Nf6 2.c4 e5.`],[`Po dxe5 hraj Jg4, pak Jc6, Sb4+, De7.`,`After dxe5 play ...Ng4, then ...Nc6, ...Bb4+, ...Qe7.`],[`Pěšce e5 většinou získáš zpět.`,`You usually win the e5 pawn back.`]]},
+{c:'c_benko',give:[`pěšce b5`,`the b5 pawn`],get:[`otevřené sloupce a a b pro věže a dlouhodobý tlak na dámském křídle`,`open a- and b-files for your rooks and lasting queenside pressure`],
+m:`d4 {Bílý: pěšec do středu.|White: pawn to the centre.} Nf6 {Vyvíjíš jezdce.|You develop a knight.} c4 {Bílý bere místo.|White grabs space.} c5 {Útočíš na pěšce d4.|You attack the d4 pawn.} d5 {Bílý postoupí a získá prostor.|White advances and gains space.} b5 {Tah gambitu! Nabízíš pěšce, abys otevřel sloupce na dámském křídle.|The gambit move! You offer a pawn to open files on the queenside.}`,
+acc:`cxb5 {Bílý pěšce vzal.|White took the pawn.} a6 {Nabízíš i druhého – chceš otevřít sloupec a.|You offer a second one – you want the a-file open.} bxa6 {Bílý bere.|White takes.} Bxa6 {Střelec je vyvinutý a míří na f1.|The bishop is developed and aims at f1.} Nc3 {Bílý vyvíjí jezdce.|White develops a knight.} d6 {Pevná pěšcová stavba, otevíráš jezdce b8.|A solid pawn chain; you free the b8 knight.} e4 {Bílý staví střed.|White builds the centre.} Bxf1 {Měníš střelce – bílý přijde o rošádu.|You trade bishops – White loses the right to castle.} Kxf1 {Král musel brát.|The king had to take.} g6 {Střelec půjde na g7, na dlouhou diagonálu.|The bishop will go to g7, onto the long diagonal.}`,
+plan:{a:['f8g7','d8a5'],t:[`Střelec na <b>g7</b>, rošáda, věže na a8 a b8, dáma na a5. Budeš tlačit na pěšce a2 a b2. Tlak vydrží i do koncovky.`,`Bishop to <b>g7</b>, castle, rooks to a8 and b8, queen to a5. You will press on the a2 and b2 pawns. The pressure lasts even into the endgame.`]},
+dx:[`Bílý nemusí brát. Pak si pěšce c4 můžeš vzít ty a máš dobrou hru.`,`White does not have to take. Then you can take the c4 pawn yourself with a good game.`],
+dec:`Nf3 {Bílý nebere a vyvíjí jezdce.|White declines and develops.} bxc4 {Bereš pěšce ty.|You take a pawn yourself.} Nc3 {Bílý se vyvíjí a chystá e4.|White develops and prepares e4.} d6 {Hlídáš pole e5.|You guard e5.} e4 {Bílý otevírá střelce, aby vzal c4.|White opens the bishop to take on c4.} g6 {Střelec půjde na g7.|The bishop will go to g7.}`,
+q:{t:[`Co černý za pěšce v Benkově gambitu dostane?`,`What does Black get for the pawn in the Benko Gambit?`],o:[[`Rychlý mat na královském křídle`,`A quick mate on the kingside`],[`Nic`,`Nothing`],[`Otevřené sloupce a a b pro věže a dlouhý tlak`,`Open a- and b-files for the rooks and long-term pressure`]],a:2,w:[`Je to poziční gambit – tlak trvá celou partii.`,`It is a positional gambit – the pressure lasts the whole game.`]},
+rem:[[`Tahy: 1.d4 Jf6 2.c4 c5 3.d5 b5.`,`Moves: 1.d4 Nf6 2.c4 c5 3.d5 b5.`],[`Po cxb5 hraj a6 a ber střelcem.`,`After cxb5 play ...a6 and recapture with the bishop.`],[`Sestava: g6, Sg7, rošáda, věže na a a b.`,`Setup: ...g6, ...Bg7, castle, rooks on the a- and b-files.`]]},
+{c:'c_vienna',give:[`pěšce f4`,`the f4 pawn`],get:[`silný střed a otevřený sloupec f – a když černý vezme, zaženeš mu jezdce domů`,`a strong centre and an open f-file – and if Black takes, you chase his knight home`],
+m:`e4 {Pěšec do středu.|Pawn to the centre.} e5 {Černý taky.|Black too.} Nc3 {Vídeňská hra: jezdec kryje e4 a nechává volného pěšce f.|The Vienna: the knight guards e4 and leaves the f-pawn free.} Nf6 {Černý vyvíjí jezdce.|Black develops a knight.} f4 {Tah gambitu! Útočíš na e5 jako v Královském gambitu.|The gambit move! You attack e5 like in the King's Gambit.}`,
+acc:`exf4 {Chyba černého! Tady se brát nemá.|Black's mistake! He should not take here.} e5 {Pěšec napadá jezdce – ten nemá dobré pole.|The pawn attacks the knight – it has no good square.} Ng8 {Jezdec se musí vrátit domů.|The knight has to go back home.} Nf3 {Vyvíjíš jezdce a hlídáš h4.|You develop and guard h4.} d6 {Černý útočí na pěšce e5.|Black attacks the e5 pawn.} d4 {Střed držíš pěšcem a otevíráš střelce.|You hold the centre and open the bishop.}`,
+plan:{a:['c1f4','f1c4'],t:[`Vezmeš pěšce zpět <b>Sxf4</b>, střelec půjde na <b>c4</b>. Máš obrovský střed a všechny figury ve hře, černý začíná od nuly.`,`You win the pawn back with <b>Bxf4</b>, and the bishop goes to <b>c4</b>. You have a huge centre and all pieces in play while Black starts from scratch.`]},
+dx:[`Správná odpověď černého je protiúder d5. Pak vezmeš na e5 a hraje se vyrovnaná, ostrá hra.`,`Black's correct reply is the counter-blow ...d5. Then you take on e5 and a balanced, sharp game follows.`],
+dec:`d5 {Nejlepší tah černého: protiúder ve středu.|Black's best move: a counter-strike in the centre.} fxe5 {Bereš pěšce a napadáš jezdce.|You take the pawn and attack the knight.} Nxe4 {Jezdec bere pěšce e4.|The knight takes the e4 pawn.} Nf3 {Vyvíjíš jezdce a hlídáš h4.|You develop and guard h4.} Be7 {Černý chystá rošádu.|Black prepares to castle.} d4 {Podpíráš pěšce e5.|You support the e5 pawn.}`,
+q:{t:[`Co se stane, když černý ve Vídeňském gambitu vezme 3...exf4?`,`What happens if Black takes 3...exf4 in the Vienna Gambit?`],o:[[`Černý vyhraje pěšce a stojí lépe`,`Black wins a pawn and stands better`],[`Bílý zahraje e5 a jezdec f6 se musí vrátit na g8`,`White plays e5 and the f6 knight has to go back to g8`],[`Bílý dostane mat`,`White gets mated`]],a:1,w:[`Proto černý správně hraje 3...d5.`,`That is why Black should play 3...d5.`]},
+rem:[[`Tahy: 1.e4 e5 2.Jc3 Jf6 3.f4.`,`Moves: 1.e4 e5 2.Nc3 Nf6 3.f4.`],[`Po exf4? hraj e5!`,`After ...exf4? play e5!`],[`Po d5 hraj fxe5, Jf3, d4.`,`After ...d5 play fxe5, Nf3, d4.`]]},
+{c:'c_goring',give:[`pěšce c3`,`the c3 pawn`],get:[`rychlý vývin a volné linie pro figury`,`fast development and open lines for your pieces`],
+m:`e4 {Pěšec do středu.|Pawn to the centre.} e5 {Černý taky.|Black too.} Nf3 {Útok na e5.|Attacking e5.} Nc6 {Černý kryje.|Black defends.} d4 {Skotská hra: otevíráš střed.|The Scotch: you open the centre.} exd4 {Černý bere.|Black takes.} c3 {Tah gambitu! Nabízíš pěšce za vývin.|The gambit move! You offer a pawn for development.}`,
+acc:`dxc3 {Černý pěšce vzal.|Black took the pawn.} Nxc3 {Jezdec je ve hře.|The knight is in play.} Bb4 {Černý váže jezdce c3.|Black pins the c3 knight.} Bc4 {Střelec míří na f7.|The bishop aims at f7.} d6 {Černý otevírá střelce c8.|Black opens the c8 bishop.} O-O {Král do bezpečí, vazba je pryč.|King to safety; the pin is gone.}`,
+plan:{a:['d1b3','c3d5'],t:[`Dáma na <b>b3</b> zaútočí na f7 i na střelce b4. Jezdec může skočit na <b>d5</b>. Máš o tři figury víc ve hře.`,`The queen on <b>b3</b> attacks f7 and the b4 bishop. The knight can jump to <b>d5</b>. You have three more pieces in play.`]},
+dx:[`Nejlepší obrana je pěšce nebrat a zahrát d5.`,`The best defence is not to take but to play ...d5.`],
+dec:`d5 {Protiúder ve středu.|A counter-blow in the centre.} exd5 {Bereš.|You take.} Qxd5 {Dáma bere zpět.|The queen recaptures.} cxd4 {Pěšec je zpátky.|The pawn is back.} Bg4 {Černý váže jezdce f3.|Black pins the f3 knight.} Be2 {Vazbu rušíš a chystáš rošádu.|You break the pin and prepare to castle.}`,
+q:{t:[`Co bílý za pěšce c3 dostane?`,`What does White get for the c3 pawn?`],o:[[`Rychlý vývin a volné linie pro figury`,`Fast development and open lines for the pieces`],[`Černého střelce`,`A black bishop`],[`Jistou výhru`,`A certain win`]],a:0,w:[`Po Jxc3 má bílý náskok ve vývinu.`,`After Nxc3 White is ahead in development.`]},
+rem:[[`Tahy: 1.e4 e5 2.Jf3 Jc6 3.d4 exd4 4.c3.`,`Moves: 1.e4 e5 2.Nf3 Nc6 3.d4 exd4 4.c3.`],[`Po dxc3 hraj Jxc3, Sc4, rošádu.`,`After ...dxc3 play Nxc3, Bc4, castle.`],[`Útoč na f7: Db3, Jd5.`,`Attack f7: Qb3, Nd5.`]]},
+{c:'c_muzio',give:[`pěšce f4 a pak celého jezdce na f3`,`the f4 pawn and then a whole knight on f3`],get:[`dámu, věž a střelce namířené na pole f7 a obrovský náskok ve vývinu`,`queen, rook and bishop aimed at f7 and a huge lead in development`],
+m:`e4 {Pěšec do středu.|Pawn to the centre.} e5 {Černý taky.|Black too.} f4 {Královský gambit.|The King's Gambit.} exf4 {Černý bere.|Black takes.} Nf3 {Jezdec hlídá h4.|The knight guards h4.} g5 {Černý drží pěšce f4.|Black holds the f4 pawn.} Bc4 {Střelec míří na f7.|The bishop aims at f7.} g4 {Černý napadá jezdce.|Black attacks the knight.} O-O {Tah gambitu! Jezdce necháš stát a dokončíš vývin.|The gambit move! You leave the knight hanging and finish development.}`,
+acc:`gxf3 {Černý jezdce vzal.|Black took the knight.} Qxf3 {Dáma bere a spolu s věží míří po sloupci f.|The queen takes and lines up with the rook on the f-file.} Qf6 {Černý kryje pole f7 a pěšce f4.|Black covers f7 and the f4 pawn.} e5 {Další oběť – odlákáš dámu a otevřeš linie.|Another sacrifice – you deflect the queen and open lines.} Qxe5 {Dáma bere.|The queen takes.} d3 {Otevíráš střelce c1, který vezme pěšce f4.|You open the c1 bishop, which will take on f4.}`,
+plan:{a:['c1f4','b1c3'],t:[`Střelec vezme <b>f4</b> s útokem na dámu, jezdec na <b>c3</b>, věž na e1. Černý má figuru navíc, ale skoro nic vyvinutého a krále uprostřed.`,`The bishop takes <b>f4</b> hitting the queen, the knight goes to <b>c3</b>, a rook to e1. Black is a piece up but has almost nothing developed and a king in the centre.`]},
+dx:[`Černý může nejdřív vrátit pěšce tahem d5, aby si otevřel figury.`,`Black can first give a pawn back with ...d5 to open his pieces.`],
+dec:`d5 {Černý vrací pěšce a otevírá střelce c8.|Black returns a pawn and opens the c8 bishop.} exd5 {Bereš pěšcem – střelec zůstane mířit na f7.|You take with the pawn – the bishop keeps aiming at f7.} gxf3 {Teprve teď černý bere jezdce.|Only now does Black take the knight.} Qxf3 {Dáma bere a míří na f4 i f7.|The queen takes and aims at f4 and f7.} Bd6 {Černý kryje pěšce f4.|Black defends the f4 pawn.}`,
+q:{t:[`Proč bílý v Muziově gambitu nechá jezdce f3 sebrat?`,`Why does White let the f3 knight be taken in the Muzio Gambit?`],o:[[`Přehlédl to`,`He missed it`],[`Získá čas: rošáda, dáma na f3 a útok sloupcem f na f7`,`He gains time: castling, queen to f3 and an attack on f7 down the f-file`],[`Jezdec stejně nemá cenu`,`The knight is worthless anyway`]],a:1,w:[`Dáma, věž a střelec míří na f7 a černý má vyvinutou jen dámu.`,`Queen, rook and bishop aim at f7 while Black has only his queen out.`]},
+rem:[[`Tahy: 1.e4 e5 2.f4 exf4 3.Jf3 g5 4.Sc4 g4 5.O-O.`,`Moves: 1.e4 e5 2.f4 exf4 3.Nf3 g5 4.Bc4 g4 5.O-O.`],[`Po gxf3 ber dámou: Dxf3.`,`After ...gxf3 recapture with the queen: Qxf3.`],[`Hraj rychle: e5, d3, Sxf4, Jc3.`,`Play fast: e5, d3, Bxf4, Nc3.`]]},
+{c:'c_bishop',give:[`pěšce f4 a právo na rošádu`,`the f4 pawn and the right to castle`],get:[`rychlý vývin – černá dáma vyjde brzy a ty ji budeš honit`,`fast development – the black queen comes out early and you chase it`],
+m:`e4 {Pěšec do středu.|Pawn to the centre.} e5 {Černý taky.|Black too.} f4 {Královský gambit.|The King's Gambit.} exf4 {Černý bere.|Black takes.} Bc4 {Střelcův gambit! Místo jezdce vyvíjíš střelce a dovolíš šach na h4.|The Bishop's Gambit! You develop the bishop instead of the knight and allow the check on h4.}`,
+acc:`Qh4+ {Černý dává šach.|Black gives check.} Kf1 {Král uhne. Nemůžeš už rošovat, ale dáma na h4 stojí špatně.|The king steps aside. You cannot castle any more, but the queen on h4 is badly placed.} d6 {Černý otevírá střelce.|Black opens his bishop.} Nf3 {Jezdec se vyvíjí a napadá dámu – získáváš tempo.|The knight develops and hits the queen – you gain a tempo.} Qh5 {Dáma ustupuje.|The queen retreats.} d4 {Velký střed a útok na pěšce f4.|A big centre and an attack on the f4 pawn.}`,
+plan:{a:['c1f4','b1c3'],t:[`Vezmeš pěšce <b>Sxf4</b>, jezdec půjde na <b>c3</b>. Král na f1 je v bezpečí a ty máš střed i vývin.`,`You take the pawn with <b>Bxf4</b>, and the knight goes to <b>c3</b>. The king is safe on f1 and you have the centre and development.`]},
+dx:[`Dnes černý většinou šach nedává a vyvine jezdce na f6.`,`Today Black usually skips the check and develops the knight to f6.`],
+dec:`Nf6 {Černý útočí na e4.|Black attacks e4.} Nc3 {Kryješ pěšce jezdcem.|You defend the pawn with the knight.} c6 {Černý chystá d5.|Black prepares ...d5.} Bb3 {Střelec předem uhýbá z dosahu.|The bishop steps out of range in advance.} d5 {Úder do středu.|A strike in the centre.} exd5 {Bereš.|You take.} cxd5 {Černý bere zpět.|Black recaptures.} d4 {Zastavíš pěšce a otevřeš střelce na f4.|You stop the pawn and open the bishop towards f4.}`,
+q:{t:[`Po 3...Dh4+ 4.Kf1 bílý už nemůže rošovat. Co za to má?`,`After 3...Qh4+ 4.Kf1 White can no longer castle. What does he have in return?`],o:[[`Černá dáma stojí špatně a bílý ji napadne tahem Jf3 s tempem`,`The black queen is misplaced and White hits it with Nf3, gaining a tempo`],[`Nic`,`Nothing`],[`Pěšce navíc`,`An extra pawn`]],a:0,w:[`Každý útok na dámu je pro bílého vývinový tah zdarma.`,`Every attack on the queen is a free developing move for White.`]},
+rem:[[`Tahy: 1.e4 e5 2.f4 exf4 3.Sc4.`,`Moves: 1.e4 e5 2.f4 exf4 3.Bc4.`],[`Po Dh4+ hraj Kf1 a pak Jf3 s tempem.`,`After ...Qh4+ play Kf1 and then Nf3 with tempo.`],[`Pak d4 a Sxf4.`,`Then d4 and Bxf4.`]]},
+{c:'c_falkbeer',give:[`pěšce d5`,`the d5 pawn`],get:[`silného pěšce na e4, který bílému překáží ve vývinu, a aktivní figury`,`a strong pawn on e4 that cramps White's development, and active pieces`],
+m:`e4 {Bílý: pěšec do středu.|White: pawn to the centre.} e5 {Ty taky.|You too.} f4 {Bílý hraje Královský gambit.|White plays the King's Gambit.} d5 {Protigambit! Místo braní udeříš do středu.|The countergambit! Instead of taking, you strike in the centre.}`,
+acc:`exd5 {Bílý bere.|White takes.} e4 {Pěšec postoupí – bere jezdci pole f3.|The pawn advances – it takes f3 away from the knight.} d3 {Bílý chce pěšce e4 odstranit.|White wants to get rid of the e4 pawn.} Nf6 {Vyvíjíš jezdce a kryješ e4.|You develop and defend e4.} dxe4 {Bílý bere.|White takes.} Nxe4 {Jezdec stojí ve středu a míří na f2.|The knight stands in the centre and eyes f2.} Nf3 {Bílý se konečně vyvíjí.|White finally develops.} Bc5 {Střelec míří na f2 – bílý nemůže rošovat.|The bishop aims at f2 – White cannot castle.}`,
+plan:{a:['c5f2','e8g8'],t:[`Jezdec a střelec míří na <b>f2</b> a bílý král nemůže na krátkou rošádu. Udělej rošádu a přiveď věž na e8.`,`Knight and bishop aim at <b>f2</b> and the white king cannot castle short. Castle and bring a rook to e8.`]},
+dx:[`Bílý nemusí brát na d5 – může vyvinout jezdce.`,`White does not have to take on d5 – he can develop the knight.`],
+dec:`Nf3 {Bílý nebere a vyvíjí jezdce.|White declines and develops.} dxe4 {Bereš pěšce a napadáš jezdce.|You take a pawn and attack the knight.} Nxe5 {Jezdec bere e5.|The knight takes e5.} Nd7 {Nabízíš výměnu silného jezdce.|You offer to trade the strong knight.} d4 {Bílý jezdce podpírá.|White supports the knight.} exd3 {Braní mimochodem! Pěšec bere, jako by d-pěšec stál na d3.|En passant! The pawn captures as if the d-pawn stood on d3.}`,
+q:{t:[`Proč černý po 3.exd5 hraje 3...e4?`,`Why does Black play 3...e4 after 3.exd5?`],o:[[`Chce pěšce proměnit v dámu`,`He wants to promote the pawn`],[`Pěšec e4 bere jezdci pole f3 a brzdí vývin bílého`,`The e4 pawn takes f3 from the knight and slows White's development`],[`Jiný tah nemá`,`He has no other move`]],a:1,w:[`A tah f4 je teď pro bílého spíš slabina než útok.`,`And the move f4 is now more of a weakness than an attack for White.`]},
+rem:[[`Tahy: 1.e4 e5 2.f4 d5.`,`Moves: 1.e4 e5 2.f4 d5.`],[`Po exd5 hraj e4!`,`After exd5 play ...e4!`],[`Pak Jf6, Sc5 a tlak na f2.`,`Then ...Nf6, ...Bc5 and pressure on f2.`]]},
+{c:'c_englund',give:[`pěšce e5`,`the e5 pawn`],get:[`rychlý vývin a jednu slavnou past – ale proti přesné hře je gambit riskantní`,`fast development and one famous trap – but against accurate play the gambit is risky`],
+m:`d4 {Bílý: pěšec do středu.|White: pawn to the centre.} e5 {Tah gambitu! Hned nabízíš pěšce.|The gambit move! You offer a pawn at once.}`,
+acc:`dxe5 {Bílý bere.|White takes.} Nc6 {Útočíš na pěšce e5.|You attack the e5 pawn.} Nf3 {Bílý pěšce kryje.|White defends the pawn.} Qe7 {Druhý útočník na e5.|A second attacker on e5.} Bf4 {Bílý kryje střelcem – a nechal bez ochrany pěšce b2.|White defends with the bishop – and leaves b2 unprotected.} Qb4+ {Šach a zároveň útok na střelce f4 a pěšce b2!|Check, and an attack on the f4 bishop and the b2 pawn!} Bd2 {Bílý kryje šach a napadá dámu.|White blocks the check and attacks the queen.} Qxb2 {Dáma bere pěšce a míří na věž a1.|The queen takes the pawn and eyes the a1 rook.}`,
+plan:{a:['f8b4'],t:[`Dáma na b2 hrozí věži a1. Když bílý zahraje „logické“ <b>Sc3??</b>, přijde <b>Sb4!</b> a bílý ztratí věž nebo dostane mat (uvidíš v další lekci). Po správném Jc3 musíš hrát opatrně – dáma je hluboko v cizím táboře.`,`The queen on b2 threatens the a1 rook. If White plays the “logical” <b>Bc3??</b>, then <b>...Bb4!</b> wins a rook or mates (see the next lesson). After the correct Nc3 you must be careful – your queen is deep in enemy territory.`]},
+dx:[`Bílý může pěšce nebrat a postoupit. Pak dostaneš pěkné pole pro střelce.`,`White can decline and push on. Then you get a nice square for your bishop.`],
+dec:`d5 {Bílý nebere a postoupí.|White declines and advances.} Bc5 {Střelec na aktivní diagonálu.|The bishop takes an active diagonal.} e4 {Bílý staví střed.|White builds a centre.} d6 {Otevíráš druhého střelce.|You open your other bishop.}`,
+q:{t:[`Co je na Englundově gambitu nejdůležitější vědět?`,`What is the most important thing to know about the Englund Gambit?`],o:[[`Že je to nejlepší zahájení na světě`,`That it is the best opening in the world`],[`Spoléhá na past s Db4+ a Sb4 – proti přesné hře je riskantní`,`It relies on the ...Qb4+ and ...Bb4 trap – it is risky against accurate play`],[`Že černý vždy vyhraje dámu`,`That Black always wins the queen`]],a:1,w:[`Je skvělý na bleskovky, ale soupeř, který past zná, bude stát lépe.`,`It is great for blitz, but an opponent who knows the trap will stand better.`]},
+rem:[[`Tahy: 1.d4 e5 2.dxe5 Jc6 3.Jf3 De7.`,`Moves: 1.d4 e5 2.dxe5 Nc6 3.Nf3 Qe7.`],[`Po Sf4 hraj Db4+ a Dxb2.`,`After Bf4 play ...Qb4+ and ...Qxb2.`],[`Po Sc3?? přijde Sb4!`,`After Bc3?? comes ...Bb4!`]]},
+{c:'c_albin',give:[`pěšce e5`,`the e5 pawn`],get:[`silného pěšce na d4, který bílému překáží, a rychlý vývin`,`a strong pawn on d4 that cramps White, and fast development`],
+m:`d4 {Bílý: pěšec do středu.|White: pawn to the centre.} d5 {Ty taky.|You too.} c4 {Bílý hraje Dámský gambit.|White plays the Queen's Gambit.} e5 {Protigambit! Odpovídáš vlastní obětí pěšce.|The countergambit! You answer with a pawn sacrifice of your own.}`,
+acc:`dxe5 {Bílý bere.|White takes.} d4 {Pěšec postoupí a stane se klínem v bílém táboře.|The pawn advances and becomes a wedge in White's camp.} Nf3 {Bílý útočí na pěšce d4.|White attacks the d4 pawn.} Nc6 {Kryješ ho a vyvíjíš jezdce.|You defend it and develop.} g3 {Bílý vyvine střelce na g2.|White will develop the bishop to g2.} Be6 {Střelec míří na c4 a chystá Dd7.|The bishop eyes c4 and prepares ...Qd7.} Nbd2 {Bílý kryje pěšce c4.|White defends the c4 pawn.} Qd7 {Chystáš velkou rošádu a Sh3.|You prepare queenside castling and ...Bh3.}`,
+plan:{a:['e8c8','e6h3'],t:[`Udělej <b>velkou rošádu</b>, střelcem na <b>h3</b> vyměň obránce krále a pošli pěšce h do útoku. Pěšec d4 bílému celou dobu překáží.`,`<b>Castle queenside</b>, trade the king's defender with the bishop on <b>h3</b> and send the h-pawn into the attack. The d4 pawn cramps White the whole time.`]},
+dx:[`Bílý může pěšce nebrat a jen podepřít střed.`,`White can decline and simply support his centre.`],
+dec:`e3 {Bílý nebere a kryje d4.|White declines and defends d4.} exd4 {Bereš ty.|You take.} exd4 {Bílý bere zpět.|White recaptures.} Nf6 {Vyvíjíš jezdce.|You develop a knight.} Nc3 {Bílý taky.|So does White.} Be7 {Chystáš rošádu – hra je vyrovnaná.|You prepare to castle – the game is level.}`,
+q:{t:[`K čemu je černému pěšec na d4?`,`What is Black's pawn on d4 good for?`],o:[[`Překáží bílému ve vývinu (bere pole c3 a e3)`,`It cramps White's development (it takes away c3 and e3)`],[`K ničemu`,`Nothing`],[`Brzy se promění v dámu`,`It will soon promote`]],a:0,w:[`Bílý jezdec nemůže na c3 a pěšec e2 nemůže na e3 zadarmo.`,`The white knight cannot use c3 and the e-pawn cannot go to e3 for free.`]},
+rem:[[`Tahy: 1.d4 d5 2.c4 e5.`,`Moves: 1.d4 d5 2.c4 e5.`],[`Po dxe5 hraj d4!`,`After dxe5 play ...d4!`],[`Plán: Jc6, Se6, Dd7, velká rošáda, Sh3.`,`Plan: ...Nc6, ...Be6, ...Qd7, castle queenside, ...Bh3.`]]},
+{c:'c_staunton',give:[`pěšce e4`,`the e4 pawn`],get:[`rychlý vývin a útok na krále, kterému tah f5 oslabil kryt`,`fast development and an attack on a king weakened by ...f5`],
+m:`d4 {Pěšec do středu.|Pawn to the centre.} f5 {Holandská obrana: černý hlídá e4, ale oslabuje krále.|The Dutch: Black watches e4 but weakens his king.} e4 {Tah gambitu! Nabízíš pěšce, abys otevřel hru.|The gambit move! You offer a pawn to open the game.}`,
+acc:`fxe4 {Černý bere.|Black takes.} Nc3 {Útočíš na pěšce e4.|You attack the e4 pawn.} Nf6 {Černý ho kryje.|Black defends it.} Bg5 {Vazba: napadáš obránce pěšce e4.|A pin: you attack the defender of e4.} Nc6 {Černý útočí na d4.|Black attacks d4.} d5 {Pěšec odhání jezdce.|The pawn chases the knight.} Ne5 {Jezdec jde do středu.|The knight goes to the centre.} Qd4 {Dáma útočí na jezdce e5 i na pěšce e4.|The queen attacks the e5 knight and the e4 pawn.}`,
+plan:{a:['d4e4','e1c1'],t:[`Pěšce <b>e4</b> získáš zpět dámou a uděláš <b>velkou rošádu</b>. Černý král má kvůli tahu f5 oslabenou diagonálu e8–h5.`,`You win back the <b>e4</b> pawn with the queen and <b>castle queenside</b>. Because of ...f5, Black's king is weak on the e8–h5 diagonal.`]},
+dx:[`Černý může pěšce nebrat a zahrát d6.`,`Black can decline and play ...d6.`],
+dec:`d6 {Černý nebere.|Black declines.} exf5 {Bereš ty.|You take.} Bxf5 {Střelec bere zpět.|The bishop recaptures.} Qf3 {Dáma útočí na střelce f5 i pěšce b7.|The queen attacks the f5 bishop and the b7 pawn.} Qc8 {Dáma kryje obojí.|The queen defends both.} Bd3 {Nabízíš výměnu aktivního střelce.|You offer to trade off the active bishop.}`,
+q:{t:[`Proč je tah 1...f5 pro černého trochu riskantní?`,`Why is 1...f5 a little risky for Black?`],o:[[`Oslabuje pole kolem krále (diagonálu e8–h5)`,`It weakens the squares around the king (the e8–h5 diagonal)`],[`Ztrácí pěšce`,`It loses a pawn`],[`Není to povolený tah`,`It is not a legal move`]],a:0,w:[`Proto se bílý snaží hru rychle otevřít tahem e4.`,`That is why White tries to open the game quickly with e4.`]},
+rem:[[`Tahy: 1.d4 f5 2.e4.`,`Moves: 1.d4 f5 2.e4.`],[`Po fxe4 hraj Jc3 a Sg5.`,`After ...fxe4 play Nc3 and Bg5.`],[`Pěšce e4 získáš zpět a rošuješ na dlouhou.`,`You win the e4 pawn back and castle long.`]]},
+{c:'c_lisitsin',give:[`pěšce e4`,`the e4 pawn`],get:[`rychlý útok na slabá pole kolem černého krále (h7, g6)`,`a quick attack on the weak squares around Black's king (h7, g6)`],
+m:`Nf3 {Vyvíjíš jezdce.|You develop a knight.} f5 {Černý chce Holandskou obranu.|Black wants a Dutch.} e4 {Tah gambitu! Hned otevíráš hru.|The gambit move! You open the game at once.}`,
+acc:`fxe4 {Černý bere a napadá jezdce.|Black takes and attacks the knight.} Ng5 {Jezdec uhne a útočí na e4.|The knight moves and attacks e4.} Nf6 {Černý kryje pěšce.|Black defends the pawn.} d3 {Nabízíš výměnu, abys otevřel střelce.|You offer a trade to open your bishop.} exd3 {Černý bere – nepřesnost.|Black takes – an inaccuracy.} Bxd3 {Střelec míří na h7 a g6. Hrozí Jxh7!|The bishop aims at h7 and g6. Nxh7! is threatened.}`,
+plan:{a:['g5h7','d3g6'],t:[`Hrozí <b>Jxh7!</b> – když černý vezme jezdcem, přijde <b>Sg6 mat</b>. Černý se musí bránit tahem g6 a ty útočíš dál pěšcem h.`,`<b>Nxh7!</b> is threatened – if Black takes with the knight, <b>Bg6 is mate</b>. Black must defend with ...g6 and you keep attacking with the h-pawn.`]},
+dx:[`Černý může pěšce nebrat a zahrát d6.`,`Black can decline and play ...d6.`],
+dec:`d6 {Černý nebere.|Black declines.} exf5 {Bereš ty.|You take.} Bxf5 {Střelec bere zpět.|The bishop recaptures.} d4 {Stavíš střed.|You build a centre.} Nf6 {Černý se vyvíjí.|Black develops.} Bd3 {Nabízíš výměnu střelců.|You offer a bishop trade.}`,
+q:{t:[`Kam po 2...fxe4 skočí bílý jezdec?`,`Where does the white knight jump after 2...fxe4?`],o:[[`Zpátky na g1`,`Back to g1`],[`Na g5 – útočí na e4 a míří na h7`,`To g5 – it attacks e4 and aims at h7`],[`Na h4`,`To h4`]],a:1,w:[`Z g5 jezdec spolu se střelcem d3 ohrožuje krále.`,`From g5 the knight, together with the d3 bishop, threatens the king.`]},
+rem:[[`Tahy: 1.Jf3 f5 2.e4.`,`Moves: 1.Nf3 f5 2.e4.`],[`Po fxe4 hraj Jg5 a d3.`,`After ...fxe4 play Ng5 and d3.`],[`Cíl: pole h7 a g6 (Jxh7!, Sg6).`,`Targets: h7 and g6 (Nxh7!, Bg6).`]]},
+{c:'c_bdg',give:[`pěšce e4 (a pak f3)`,`the e4 pawn (and then f3)`],get:[`rychlý vývin a otevřené sloupce e a f pro útok na krále`,`fast development and open e- and f-files for an attack on the king`],
+m:`d4 {Pěšec do středu.|Pawn to the centre.} d5 {Černý taky.|Black too.} e4 {Nabízíš pěšce.|You offer a pawn.} dxe4 {Černý bere.|Black takes.} Nc3 {Útočíš na pěšce e4.|You attack the e4 pawn.} Nf6 {Černý ho kryje.|Black defends it.} f3 {Tah gambitu! Chceš pěšce vyměnit a otevřít sloupec f.|The gambit move! You want to trade the pawn and open the f-file.}`,
+acc:`exf3 {Černý bere.|Black takes.} Nxf3 {Jezdec bere – máš vyvinuté dvě figury a volné linie.|The knight takes – you have two pieces out and open lines.} Bg4 {Černý váže jezdce.|Black pins the knight.} h3 {Ptáš se střelce: vyměnit, nebo ustoupit?|You ask the bishop: trade or retreat?} Bxf3 {Černý mění.|Black trades.} Qxf3 {Dáma je vyvinutá a míří na b7 i f7.|The queen is developed and eyes b7 and f7.} c6 {Černý kryje pěšce b7.|Black covers the b7 pawn.} Be3 {Kryješ d4 a chystáš velkou rošádu.|You defend d4 and prepare to castle long.}`,
+plan:{a:['e1c1','f1d3','g2g4'],t:[`<b>Velká rošáda</b>, střelec na <b>d3</b> a pěšci g a h vyrazí na černého krále. Máš dvojici střelců a náskok ve vývinu.`,`<b>Castle queenside</b>, bishop to <b>d3</b>, and the g- and h-pawns storm the black king. You have the bishop pair and a lead in development.`]},
+dx:[`Černý může pěšce f3 nebrat a svého pěšce vrátit tahem e3.`,`Black can refuse the f3 pawn and give his own back with ...e3.`],
+dec:`e3 {Černý vrací pěšce, aby neotevřel sloupec f.|Black returns the pawn to keep the f-file closed.} Bxe3 {Bereš a vyvíjíš střelce.|You take and develop the bishop.} e6 {Černý otevírá střelce f8.|Black opens the f8 bishop.} Bd3 {Další figura ven.|Another piece comes out.} Be7 {Černý chystá rošádu.|Black prepares to castle.}`,
+q:{t:[`Co bílý za pěšce dostane po 5.Jxf3?`,`What does White get for the pawn after 5.Nxf3?`],o:[[`Rychlý vývin a otevřené sloupce e a f`,`Fast development and open e- and f-files`],[`Dva pěšce zpět`,`Two pawns back`],[`Nic`,`Nothing`]],a:0,w:[`Všechny bílé figury se snadno dostanou do útoku.`,`All of White's pieces join the attack easily.`]},
+rem:[[`Tahy: 1.d4 d5 2.e4 dxe4 3.Jc3 Jf6 4.f3.`,`Moves: 1.d4 d5 2.e4 dxe4 3.Nc3 Nf6 4.f3.`],[`Po exf3 ber jezdcem: Jxf3.`,`After ...exf3 recapture with the knight: Nxf3.`],[`Plán: Sd3 nebo Sc4, rošáda, útok.`,`Plan: Bd3 or Bc4, castle, attack.`]]},
+{c:'c_marshall',lvl:2,give:[`pěšce e5`,`the e5 pawn`],get:[`dlouhý útok na bílého krále – bílé figury na dámském křídle zatím spí`,`a long attack on the white king – White's queenside pieces are still asleep`],
+m:`e4 {Bílý: pěšec do středu.|White: pawn to the centre.} e5 {Ty taky.|You too.} Nf3 {Útok na e5.|Attacking e5.} Nc6 {Kryješ.|You defend.} Bb5 {Španělská hra: střelec tlačí na obránce pěšce e5.|The Ruy Lopez: the bishop presses on the defender of e5.} a6 {Ptáš se střelce, kam půjde.|You ask the bishop where it is going.} Ba4 {Střelec ustoupí.|The bishop retreats.} Nf6 {Útočíš na e4.|You attack e4.} O-O {Bílý rošuje.|White castles.} Be7 {Chystáš rošádu.|You prepare to castle.} Re1 {Věž kryje pěšce e4.|The rook defends e4.} b5 {Odháníš střelce.|You chase the bishop.} Bb3 {Střelec míří na f7.|The bishop aims at f7.} O-O {Rošáda – místo obvyklého d6.|Castling – instead of the usual ...d6.} c3 {Bílý chystá d4.|White prepares d4.} d5 {Tah gambitu! Obětuješ pěšce e5 za útok.|The gambit move! You give up the e5 pawn for an attack.}`,
+acc:`exd5 {Bílý bere.|White takes.} Nxd5 {Bereš zpět jezdcem.|You recapture with the knight.} Nxe5 {Bílý bere pěšce e5.|White takes the e5 pawn.} Nxe5 {Měníš jezdce.|You trade knights.} Rxe5 {Věž bere – bílý má pěšce navíc.|The rook takes – White is a pawn up.} c6 {Kryješ jezdce d5 a uvolňuješ dámu.|You protect the d5 knight and free the queen.}`,
+plan:{a:['e7d6','d8h4'],t:[`Střelec půjde na <b>d6</b> s útokem na věž, dáma na <b>h4</b> a hrozí mat na h2. Bílý má na dámském křídle věž, jezdce i střelce pořád doma.`,`The bishop goes to <b>d6</b> hitting the rook, the queen to <b>h4</b> with a mate threat on h2. White's queenside rook, knight and bishop are all still at home.`]},
+dx:[`Bílý nemusí pěšce brát – může jen podepřít e4.`,`White does not have to take the pawn – he can just support e4.`],
+dec:`d3 {Bílý nebere a kryje e4.|White declines and supports e4.} dxe4 {Bereš ty.|You take.} dxe4 {Bílý bere zpět.|White recaptures.} Qxd1 {Měníš dámy – bez gambitu je hra vyrovnaná.|You trade queens – without the gambit the game is level.} Rxd1 {Věž bere zpět.|The rook recaptures.} Bg4 {Vyvíjíš střelce s vazbou na jezdce.|You develop the bishop, pinning the knight.}`,
+q:{t:[`Co černý za pěšce v Marshallově útoku dostane?`,`What does Black get for the pawn in the Marshall Attack?`],o:[[`Lepší koncovku`,`A better endgame`],[`Útok na krále, zatímco bílé figury na dámském křídle stojí doma`,`An attack on the king while White's queenside pieces sit at home`],[`Nic`,`Nothing`]],a:1,w:[`Sd6, Dh4 a další figury se rychle seběhnou k bílému králi.`,`...Bd6, ...Qh4 and more pieces quickly gather near the white king.`]},
+rem:[[`Gambit přichází až 8. tahem: 8...d5.`,`The gambit comes only on move 8: 8...d5.`],[`Po braní: Jxd5, Jxe5, c6.`,`After the captures: ...Nxd5, ...Nxe5, ...c6.`],[`Útok: Sd6, Dh4, cíl h2.`,`Attack: ...Bd6, ...Qh4, target h2.`]]},
+{c:'c_schliemann',give:[`pěšce f5`,`the f5 pawn`],get:[`silného pěšce na e4 a rychlou, ostrou hru`,`a strong pawn on e4 and fast, sharp play`],
+m:`e4 {Bílý: pěšec do středu.|White: pawn to the centre.} e5 {Ty taky.|You too.} Nf3 {Útok na e5.|Attacking e5.} Nc6 {Kryješ.|You defend.} Bb5 {Španělská hra.|The Ruy Lopez.} f5 {Tah gambitu! Útočíš na pěšce e4 hned ve 3. tahu.|The gambit move! You attack the e4 pawn as early as move 3.}`,
+acc:`exf5 {Bílý bere.|White takes.} e4 {Pěšec postoupí a odhání jezdce.|The pawn advances and chases the knight.} Qe2 {Bílý pěšce váže proti králi.|White pins the pawn against your king.} Qe7 {Rušíš vazbu a kryješ pěšce.|You break the pin and defend the pawn.} Bxc6 {Bílý mění střelce za jezdce.|White trades bishop for knight.} dxc6 {Bereš pěšcem d – otevřeš střelce c8.|Take with the d-pawn – it opens the c8 bishop.} Nd4 {Jezdec jde do středu.|The knight goes to the centre.} Qe5 {Dáma útočí na jezdce d4 i pěšce f5.|The queen attacks the d4 knight and the f5 pawn.}`,
+plan:{a:['c8f5','e8c8'],t:[`Pěšce <b>f5</b> si vezmeš zpět střelcem a uděláš <b>velkou rošádu</b>. Máš dvojici střelců a silného pěšce e4.`,`You win back the <b>f5</b> pawn with the bishop and <b>castle queenside</b>. You have the bishop pair and a strong e4 pawn.`]},
+dx:[`Opatrný bílý pěšce nebere a jen pokryje e4.`,`A careful White does not take and simply defends e4.`],
+dec:`d3 {Bílý kryje e4.|White defends e4.} fxe4 {Bereš ty.|You take.} dxe4 {Bílý bere zpět.|White recaptures.} Nf6 {Vyvíjíš jezdce a útočíš na e4.|You develop and attack e4.} O-O {Bílý rošuje.|White castles.} d6 {Otevíráš střelce a kryješ e5.|You open the bishop and defend e5.}`,
+q:{t:[`Co černý dělá po 4.exf5?`,`What does Black do after 4.exf5?`],o:[[`Postoupí e4 a odežene jezdce f3`,`Pushes ...e4 and chases the f3 knight`],[`Vezme pěšce dámou`,`Takes the pawn with the queen`],[`Udělá rošádu`,`Castles`]],a:0,w:[`Pěšec e4 získává tempo a prostor.`,`The e4 pawn gains tempo and space.`]},
+rem:[[`Tahy: 1.e4 e5 2.Jf3 Jc6 3.Sb5 f5.`,`Moves: 1.e4 e5 2.Nf3 Nc6 3.Bb5 f5.`],[`Po exf5 hraj e4!`,`After exf5 play ...e4!`],[`Po Sxc6 ber dxc6.`,`After Bxc6 play ...dxc6.`]]},
+{c:'c_wing',give:[`pěšce b4`,`the b4 pawn`],get:[`odlákání pěšce c5 – pak postavíš střed d4 a máš otevřené linie na dámském křídle`,`deflection of the c5 pawn – then you build a d4 centre with open queenside lines`],
+m:`e4 {Pěšec do středu.|Pawn to the centre.} c5 {Sicilská obrana.|The Sicilian.} b4 {Tah gambitu! Odlákáš pěšce c5 ze středu.|The gambit move! You lure the c5 pawn away from the centre.}`,
+acc:`cxb4 {Černý bere.|Black takes.} a3 {Nabízíš výměnu, abys otevřel sloupec a i diagonálu pro střelce.|You offer a trade to open the a-file and a diagonal for the bishop.} d5 {Nejlepší odpověď: úder do středu.|The best reply: a strike in the centre.} exd5 {Bereš.|You take.} Qxd5 {Dáma bere zpět.|The queen recaptures.} Nf3 {Nejdřív jezdec! Po axb4?? by přišlo De5+ a padla by věž a1.|Knight first! After axb4?? comes ...Qe5+ and the a1 rook falls.}`,
+plan:{a:['a3b4','c1b2'],t:[`Teď už můžeš vzít <b>axb4</b>. Střelec půjde na <b>b2</b>, jezdec na c3 s útokem na dámu. Máš otevřené linie a rychlý vývin.`,`Now you can take <b>axb4</b>. The bishop goes to <b>b2</b>, the knight to c3 hitting the queen. You have open lines and fast development.`]},
+dx:[`Černý může pěšce nebrat a jen ho pokrýt.`,`Black can decline and simply defend his pawn.`],
+dec:`b6 {Černý nebere a kryje c5.|Black declines and defends c5.} bxc5 {Bereš ty.|You take.} bxc5 {Černý bere zpět.|Black recaptures.} Nc3 {Vyvíjíš jezdce.|You develop a knight.} Nc6 {Černý taky.|So does Black.} Nf3 {Normální vývin – hra je vyrovnaná.|Normal development – the game is level.}`,
+q:{t:[`Proč bílý po 4...Dxd5 nehraje hned 5.axb4?`,`Why does White not play 5.axb4 right after 4...Qxd5?`],o:[[`Protože pěšec a brát nesmí`,`Because the a-pawn is not allowed to capture`],[`Přišlo by De5+ s vidličkou na krále a věž a1`,`...Qe5+ would fork the king and the a1 rook`],[`Protože chce pěšce nechat černému`,`Because he wants Black to keep the pawn`]],a:1,w:[`Proto nejdřív 5.Jf3 – jezdec hlídá pole e5.`,`So first 5.Nf3 – the knight guards e5.`]},
+rem:[[`Tahy: 1.e4 c5 2.b4.`,`Moves: 1.e4 c5 2.b4.`],[`Po cxb4 hraj a3; po d5 exd5 Dxd5 nejdřív Jf3.`,`After ...cxb4 play a3; after ...d5 exd5 ...Qxd5 play Nf3 first.`],[`Pak axb4, Sb2, Jc3.`,`Then axb4, Bb2, Nc3.`]]},
+{c:'c_from',give:[`pěšce e5 a pak i d6`,`the e5 pawn and then d6 too`],get:[`otevřené diagonály na bílého krále, kterému tah f4 otevřel dveře`,`open diagonals towards the white king, whose door was opened by f4`],
+m:`f4 {Bílý: Birdovo zahájení. Oslabuje diagonálu ke králi.|White: Bird's Opening. It weakens the diagonal to his king.} e5 {Tah gambitu! Hned nabízíš pěšce.|The gambit move! You offer a pawn at once.}`,
+acc:`fxe5 {Bílý bere.|White takes.} d6 {Nabízíš druhého pěšce, abys otevřel střelce.|You offer a second pawn to open your bishop.} exd6 {Bílý bere.|White takes.} Bxd6 {Střelec míří na h2. Hrozí Dh4+ a mat!|The bishop aims at h2. ...Qh4+ and mate is threatened!} Nf3 {Bílý musí hlídat h4.|White has to guard h4.} g5 {Pěšec půjde na g4 a odežene obránce.|The pawn will go to g4 and drive the defender away.}`,
+plan:{a:['g5g4','d8h4'],t:[`Tahem <b>g4</b> odeženeš jezdce f3 – jediného obránce. Pak <b>Dh4+</b> a útok po diagonále na g3 a h2.`,`With <b>...g4</b> you chase the f3 knight – the only defender. Then <b>...Qh4+</b> and an attack along the diagonal on g3 and h2.`]},
+dx:[`Bílý může místo braní zahrát e4 – a je z toho Královský gambit s obrácenými barvami.`,`Instead of taking, White can play e4 – and you get a King's Gambit with colours reversed.`],
+dec:`e4 {Bílý nebere – teď je to Královský gambit a pěšce nabízí on.|White declines – now it is a King's Gambit and he is the one offering a pawn.} exf4 {Bereš pěšce.|You take the pawn.} Nf3 {Bílý hlídá h4.|White guards h4.} g5 {Držíš pěšce f4.|You hold the f4 pawn.}`,
+q:{t:[`Na co černý ve Fromově gambitu míří?`,`What does Black aim at in the From Gambit?`],o:[[`Na dámské křídlo`,`The queenside`],[`Na diagonálu e1–h4 a pole g3, h2 u bílého krále`,`The e1–h4 diagonal and the g3, h2 squares near the white king`],[`Na pěšce a2`,`The a2 pawn`]],a:1,w:[`Tah 1.f4 tu diagonálu otevřel.`,`The move 1.f4 opened that diagonal.`]},
+rem:[[`Tahy: 1.f4 e5 2.fxe5 d6 3.exd6 Sxd6.`,`Moves: 1.f4 e5 2.fxe5 d6 3.exd6 Bxd6.`],[`Hrozba: Dh4+ a mat na g3.`,`Threat: ...Qh4+ and mate on g3.`],[`Po Jf3 hraj g5 a g4.`,`After Nf3 play ...g5 and ...g4.`]]},
+{c:'c_traxler',lvl:2,give:[`pěšce f7 (a klidně i věž h8)`,`the f7 pawn (and even the h8 rook)`],get:[`protiútok na pole f2 a bílého krále`,`a counterattack on f2 and the white king`],
+m:`e4 {Bílý: pěšec do středu.|White: pawn to the centre.} e5 {Ty taky.|You too.} Nf3 {Útok na e5.|Attacking e5.} Nc6 {Kryješ.|You defend.} Bc4 {Střelec míří na f7.|The bishop aims at f7.} Nf6 {Hra dvou jezdců.|The Two Knights.} Ng5 {Bílý útočí na f7 dvakrát.|White attacks f7 twice.} Bc5 {Traxlerův protiútok! Pole f7 nebráníš – míříš na f2.|The Traxler! You do not defend f7 – you aim at f2.}`,
+acc:`Nxf7 {Bílý bere – vidlička na dámu a věž.|White takes – a fork on queen and rook.} Bxf2+ {Oběť střelce! Vytáhneš bílého krále ven.|A bishop sacrifice! You drag the white king out.} Kxf2 {Král bere.|The king takes.} Nxe4+ {Jezdec bere pěšce se šachem.|The knight takes a pawn with check.} Kg1 {Král se schovává.|The king hides.} Qh4 {Dáma přichází – hrozí mat na f2.|The queen arrives – mate on f2 is threatened.} g3 {Bílý odhání dámu.|White chases the queen.} Nxg3 {Další oběť! Jezdec rozbíjí kryt krále.|Another sacrifice! The knight smashes the king's cover.}`,
+plan:{a:['g3h1','h4d4'],t:[`Bílý král je skoro nahý. Hrozí <b>Jxh1</b> i šachy dámou na <b>d4</b>. Když bílý vezme hxg3, dáma bere na g3 se šachem a útok pokračuje.`,`The white king is almost bare. You threaten <b>...Nxh1</b> and queen checks on <b>d4</b>. If White takes hxg3, the queen takes on g3 with check and the attack goes on.`]},
+dx:[`Opatrnější bílý vezme na f7 střelcem se šachem. Král jde na e7 a ty máš otevřený sloupec f.`,`A more careful White takes on f7 with the bishop, with check. Your king goes to e7 and you get the open f-file.`],
+dec:`Bxf7+ {Bílý bere střelcem se šachem.|White takes with the bishop, with check.} Ke7 {Král uhne – stojí tu bezpečně.|The king steps aside – it is safe here.} Bd5 {Střelec ustupuje do středu.|The bishop retreats to the centre.} Rf8 {Věž na otevřený sloupec f, míří na f2.|The rook takes the open f-file, aiming at f2.} O-O {Bílý rošuje.|White castles.} d6 {Otevíráš střelce c8 a útočíš dál.|You open the c8 bishop and keep attacking.}`,
+q:{t:[`Co černý dělá po 5.Jxf7?`,`What does Black do after 5.Nxf7?`],o:[[`Obětuje střelce na f2 se šachem`,`Sacrifices the bishop on f2 with check`],[`Uhne dámou`,`Moves the queen away`],[`Vezme jezdce králem`,`Takes the knight with the king`]],a:0,w:[`Po Sxf2+ a Jxe4+ má černý velmi nebezpečný útok.`,`After ...Bxf2+ and ...Nxe4+ Black has a very dangerous attack.`]},
+rem:[[`Tahy: 1.e4 e5 2.Jf3 Jc6 3.Sc4 Jf6 4.Jg5 Sc5.`,`Moves: 1.e4 e5 2.Nf3 Nc6 3.Bc4 Nf6 4.Ng5 Bc5.`],[`Po Jxf7 hraj Sxf2+ a Jxe4+.`,`After Nxf7 play ...Bxf2+ and ...Nxe4+.`],[`Po Sxf7+ hraj Ke7 a Vf8.`,`After Bxf7+ play ...Ke7 and ...Rf8.`]]},
+{c:'c_elephant',give:[`pěšce d5`,`the d5 pawn`],get:[`rychlý vývin a prostor ve středu – ale proti přesné hře je gambit riskantní`,`fast development and space in the centre – but the gambit is risky against accurate play`],
+m:`e4 {Bílý: pěšec do středu.|White: pawn to the centre.} e5 {Ty taky.|You too.} Nf3 {Útok na e5.|Attacking e5.} d5 {Tah gambitu! Místo krytí pěšce udeříš do středu.|The gambit move! Instead of defending, you strike in the centre.}`,
+acc:`exd5 {Bílý bere.|White takes.} Bd6 {Kryješ e5 a vyvíjíš střelce.|You defend e5 and develop the bishop.} d4 {Bílý útočí na e5.|White attacks e5.} e4 {Pěšec postoupí a napadá jezdce.|The pawn advances and attacks the knight.} Ne5 {Jezdec skočí do středu.|The knight jumps into the centre.} Nf6 {Vyvíjíš jezdce a útočíš na pěšce d5.|You develop and attack the d5 pawn.}`,
+plan:{a:['e8g8','f6d5'],t:[`Udělej <b>rošádu</b> a pěšce <b>d5</b> si vezmi zpět jezdcem. Pěšec e4 ti dává prostor na královském křídle.`,`<b>Castle</b> and win the <b>d5</b> pawn back with the knight. The e4 pawn gives you space on the kingside.`]},
+dx:[`Bílý může vzít pěšce e5 jezdcem.`,`White can take the e5 pawn with the knight instead.`],
+dec:`Nxe5 {Bílý bere pěšce e5.|White takes the e5 pawn.} Bd6 {Útočíš na jezdce.|You attack the knight.} d4 {Bílý jezdce podpírá.|White supports the knight.} dxe4 {Bereš pěšce e4 – materiál je vyrovnaný.|You take the e4 pawn – material is level.}`,
+q:{t:[`Co je pravda o Sloním gambitu?`,`What is true about the Elephant Gambit?`],o:[[`Je to nejbezpečnější zahájení`,`It is the safest opening`],[`Je riskantní, ale překvapí – černý získá rychlý vývin`,`It is risky but surprising – Black gets fast development`],[`Bílý musí pěšce vrátit`,`White must return the pawn`]],a:1,w:[`Hodí se hlavně na rychlé partie.`,`It suits fast games best.`]},
+rem:[[`Tahy: 1.e4 e5 2.Jf3 d5.`,`Moves: 1.e4 e5 2.Nf3 d5.`],[`Po exd5 hraj Sd6, pak e4.`,`After exd5 play ...Bd6, then ...e4.`],[`Rošáda a pěšce d5 zpět jezdcem.`,`Castle and win d5 back with the knight.`]]},
+{c:'c_latvian',give:[`pěšce e5`,`the e5 pawn`],get:[`otevřený sloupec f a ostrou hru plnou pastí – gambit je ale hodně riskantní`,`an open f-file and sharp play full of traps – but the gambit is very risky`],
+m:`e4 {Bílý: pěšec do středu.|White: pawn to the centre.} e5 {Ty taky.|You too.} Nf3 {Útok na e5.|Attacking e5.} f5 {Tah gambitu! Královský gambit za černé.|The gambit move! A King's Gambit as Black.}`,
+acc:`Nxe5 {Bílý bere pěšce.|White takes the pawn.} Qf6 {Dáma útočí na jezdce a kryje krále.|The queen attacks the knight and shields the king.} d4 {Bílý jezdce podpírá.|White supports the knight.} d6 {Odháníš jezdce.|You chase the knight.} Nc4 {Jezdec ustoupí.|The knight retreats.} fxe4 {Bereš pěšce zpět – materiál je vyrovnaný.|You win the pawn back – material is level.} Nc3 {Bílý útočí na e4.|White attacks e4.} Qg6 {Dáma kryje e4 a míří na g2.|The queen defends e4 and eyes g2.}`,
+plan:{a:['g8f6','g6g2'],t:[`Dáma na g6 tlačí na <b>g2</b> a brání bílému vyvinout střelce f1. Vyveď jezdce na <b>f6</b>, střelce na e7 a udělej rošádu.`,`The queen on g6 presses on <b>g2</b> and makes it hard for White to develop the f1 bishop. Bring the knight to <b>f6</b>, the bishop to e7 and castle.`]},
+dx:[`Bílý může vzít pěšce f5 místo e5.`,`White can take the f5 pawn instead of e5.`],
+dec:`exf5 {Bílý bere druhého pěšce.|White takes the other pawn.} e4 {Pěšec odhání jezdce.|The pawn chases the knight.} Ne5 {Jezdec skočí do středu.|The knight jumps to the centre.} Nf6 {Vyvíjíš jezdce a hlídáš h5.|You develop and guard h5.} Be2 {Bílý hrozí šachem na h5.|White threatens a check on h5.} d6 {Odháníš jezdce.|You chase the knight.}`,
+q:{t:[`Kam jde černá dáma po 3.Jxe5?`,`Where does the black queen go after 3.Nxe5?`],o:[[`Na f6 – útočí na jezdce a kryje krále před šachem z h5`,`To f6 – it attacks the knight and shields the king from a check on h5`],[`Na h4`,`To h4`],[`Zůstane na d8`,`It stays on d8`]],a:0,w:[`Bez Df6 by přišlo Dh5+ a černý by měl velké potíže.`,`Without ...Qf6, Qh5+ would cause Black big trouble.`]},
+rem:[[`Tahy: 1.e4 e5 2.Jf3 f5.`,`Moves: 1.e4 e5 2.Nf3 f5.`],[`Po Jxe5 hraj Df6, pak d6 a fxe4.`,`After Nxe5 play ...Qf6, then ...d6 and ...fxe4.`],[`Dáma na g6 tlačí na g2.`,`The queen on g6 presses on g2.`]]},
+{c:'c_halloween',give:[`celého jezdce za pěšce`,`a whole knight for a pawn`],get:[`pěšce ve středu, kteří honí černé jezdce zpátky domů`,`centre pawns that chase the black knights back home`],
+m:`e4 {Pěšec do středu.|Pawn to the centre.} e5 {Černý taky.|Black too.} Nf3 {Útok na e5.|Attacking e5.} Nc6 {Černý kryje.|Black defends.} Nc3 {Druhý jezdec.|The second knight.} Nf6 {Hra čtyř jezdců.|The Four Knights.} Nxe5 {Tah gambitu! Obětuješ jezdce za pěšce.|The gambit move! You sacrifice a knight for a pawn.}`,
+acc:`Nxe5 {Černý jezdce vzal.|Black took the knight.} d4 {Pěšec napadá jezdce a bere střed.|The pawn attacks the knight and takes the centre.} Ng6 {Jezdec ustupuje.|The knight retreats.} e5 {Teď honíš druhého jezdce.|Now you chase the other knight.} Ng8 {Jezdec se vrací domů.|The knight goes back home.} Bc4 {Střelec míří na f7.|The bishop aims at f7.}`,
+plan:{a:['d1f3','c4f7'],t:[`Dáma na <b>f3</b> a hrozí mat na <b>f7</b>. Černý má figuru navíc, ale oba jezdci ztratili spoustu času. Hraj rychle a útoč.`,`Queen to <b>f3</b>, threatening mate on <b>f7</b>. Black is a piece up, but both knights have lost a lot of time. Play fast and attack.`]},
+dx:[`Jezdec může ustoupit i na c6. Pak ho pěšci honí dál.`,`The knight can also retreat to c6. Then your pawns keep chasing it.`],
+df:`e4 e5 Nf3 Nc6 Nc3 Nf6 Nxe5 Nxe5 d4`,
+dec:`Nc6 {Jezdec ustoupil na c6.|The knight retreated to c6.} d5 {Honíš ho dál.|You chase it again.} Ne5 {Jezdec skočí do středu.|The knight jumps to the centre.} f4 {A znovu!|And again!} Ng6 {Jezdec utíká.|The knight runs.} e5 {Teď druhého jezdce.|Now the other knight.} Ng8 {Zpátky domů.|Back home.} d6 {Pěšec svírá černou pozici.|The pawn cramps Black's position.}`,
+q:{t:[`Co bílý za jezdce v Halloweenském gambitu dostane?`,`What does White get for the knight in the Halloween Gambit?`],o:[[`Dámu`,`A queen`],[`Silné pěšce ve středu, kteří honí černé jezdce, a čas na útok`,`Strong centre pawns that chase the black knights, and time to attack`],[`Tři pěšce`,`Three pawns`]],a:1,w:[`Černí jezdci se vracejí domů a bílý mezitím útočí.`,`The black knights go home while White attacks.`]},
+rem:[[`Tahy: 1.e4 e5 2.Jf3 Jc6 3.Jc3 Jf6 4.Jxe5.`,`Moves: 1.e4 e5 2.Nf3 Nc6 3.Nc3 Nf6 4.Nxe5.`],[`Po Jxe5 hraj d4 a pak e5.`,`After ...Nxe5 play d4 and then e5.`],[`Sc4, Df3 a útok na f7.`,`Bc4, Qf3 and an attack on f7.`]]},
+{c:'c_tennison',give:[`pěšce e4`,`the e4 pawn`],get:[`rychlý vývin a zákeřné pasti na f7`,`fast development and sneaky traps on f7`],
+m:`Nf3 {Vyvíjíš jezdce.|You develop a knight.} d5 {Černý bere střed.|Black takes the centre.} e4 {Tah gambitu! Nabízíš pěšce.|The gambit move! You offer a pawn.}`,
+acc:`dxe4 {Černý bere a napadá jezdce.|Black takes and attacks the knight.} Ng5 {Jezdec uhne a útočí na e4.|The knight moves and attacks e4.} Nf6 {Černý kryje pěšce.|Black defends the pawn.} d3 {Nabízíš výměnu, abys otevřel střelce.|You offer a trade to open your bishop.} exd3 {Černý bere.|Black takes.} Bxd3 {Střelec je venku a past je nastražená.|The bishop is out and the trap is set.}`,
+plan:{a:['g5f7','d3g6'],t:[`Past: když černý zahraje přirozené <b>h6??</b>, přijde <b>Jxf7!</b> Kxf7 a <b>Sg6+!</b> – střelec odláká krále a tvoje dáma vezme dámu na d8.`,`The trap: if Black plays the natural <b>...h6??</b>, you play <b>Nxf7!</b> Kxf7 and <b>Bg6+!</b> – the bishop deflects the king and your queen takes the queen on d8.`]},
+dx:[`Černý může pěšce nebrat a postoupit kolem.`,`Black can decline and push past.`],
+dec:`d4 {Černý nebere a postupuje.|Black declines and advances.} Bc4 {Střelec na aktivní diagonálu.|The bishop takes an active diagonal.} Nc6 {Černý se vyvíjí.|Black develops.} d3 {Otevíráš druhého střelce.|You open your other bishop.}`,
+q:{t:[`Jakou past bílý v Tennisonově gambitu chystá?`,`Which trap does White set in the Tennison Gambit?`],o:[[`Jxf7 a Sg6+ – vyhraje dámu`,`Nxf7 and Bg6+ – winning the queen`],[`Mat na h2`,`Mate on h2`],[`Chycení věže a8`,`Trapping the a8 rook`]],a:0,w:[`Sg6+ odláká krále od dámy d8.`,`Bg6+ deflects the king from the queen on d8.`]},
+rem:[[`Tahy: 1.Jf3 d5 2.e4.`,`Moves: 1.Nf3 d5 2.e4.`],[`Po dxe4 hraj Jg5, pak d3 a Sxd3.`,`After ...dxe4 play Ng5, then d3 and Bxd3.`],[`Past: h6?? Jxf7! Kxf7 Sg6+!`,`Trap: ...h6?? Nxf7! Kxf7 Bg6+!`]]},
+{c:'c_blumenfeld',lvl:2,give:[`pěšce b5`,`the b5 pawn`],get:[`obrovský pěšcový střed`,`a huge pawn centre`],
+m:`d4 {Bílý: pěšec do středu.|White: pawn to the centre.} Nf6 {Vyvíjíš jezdce.|You develop a knight.} c4 {Bílý bere místo.|White grabs space.} e6 {Otevíráš střelce f8.|You open the f8 bishop.} Nf3 {Bílý se vyvíjí.|White develops.} c5 {Útočíš na d4.|You attack d4.} d5 {Bílý postoupí.|White advances.} b5 {Tah gambitu! Podkopáváš pěšce c4, který drží d5.|The gambit move! You undermine the c4 pawn that supports d5.}`,
+acc:`dxe6 {Bílý bere.|White takes.} fxe6 {Bereš pěšcem f – otevře se sloupec f a přibude pěšec ve středu.|Take with the f-pawn – it opens the f-file and adds a centre pawn.} cxb5 {Bílý bere pěšce b5.|White takes the b5 pawn.} d5 {Máš mohutný střed: pěšci c5, d5, e6.|You have a massive centre: pawns on c5, d5 and e6.}`,
+plan:{a:['f8d6','e8g8'],t:[`Střelec na <b>d6</b>, rošáda, druhý střelec na b7 a pak postup <b>e5</b>. Tvůj střed bere bílým figurám všechna dobrá pole.`,`Bishop to <b>d6</b>, castle, the other bishop to b7 and then push <b>...e5</b>. Your centre takes all the good squares from White's pieces.`]},
+dx:[`Silní hráči pěšce neberou a zahrají Sg5.`,`Strong players do not take and play Bg5 instead.`],
+dec:`Bg5 {Bílý nebere a váže jezdce.|White declines and pins the knight.} exd5 {Bereš ve středu.|You take in the centre.} cxd5 {Bílý bere zpět.|White recaptures.} h6 {Ptáš se střelce.|You question the bishop.} Bxf6 {Bílý mění.|White trades.} Qxf6 {Dáma bere a máš dvojici střelců.|The queen recaptures and you have the bishop pair.}`,
+q:{t:[`Co černý za pěšce b5 dostane?`,`What does Black get for the b5 pawn?`],o:[[`Útok na h2`,`An attack on h2`],[`Silný pěšcový střed (c5, d5, e6)`,`A strong pawn centre (c5, d5, e6)`],[`Věž`,`A rook`]],a:1,w:[`Střed pak podpoří útok figur.`,`The centre then supports a piece attack.`]},
+rem:[[`Tahy: 1.d4 Jf6 2.c4 e6 3.Jf3 c5 4.d5 b5.`,`Moves: 1.d4 Nf6 2.c4 e6 3.Nf3 c5 4.d5 b5.`],[`Po dxe6 ber fxe6, po cxb5 hraj d5.`,`After dxe6 play ...fxe6, after cxb5 play ...d5.`],[`Plán: Sd6, rošáda, Sb7, e5.`,`Plan: ...Bd6, castle, ...Bb7, ...e5.`]]},
+{c:'c_marshall_slav',lvl:2,give:[`pěšce e4 a pak i d4`,`the e4 pawn and then d4 too`],get:[`vládu nad černými poli a černého krále, který nemůže rošovat`,`control of the dark squares and a black king that cannot castle`],
+m:`d4 {Pěšec do středu.|Pawn to the centre.} d5 {Černý taky.|Black too.} c4 {Dámský gambit.|The Queen's Gambit.} c6 {Slovanská obrana: černý kryje d5.|The Slav: Black supports d5.} Nc3 {Tlak na d5.|Pressure on d5.} e6 {Černý staví pevnou stěnu.|Black builds a solid wall.} e4 {Tah gambitu! Otevíráš střed.|The gambit move! You open the centre.}`,
+acc:`dxe4 {Černý bere.|Black takes.} Nxe4 {Jezdec bere zpět.|The knight recaptures.} Bb4+ {Šach.|Check.} Bd2 {Kryješ střelcem a nabízíš pěšce d4.|You block with the bishop and offer the d4 pawn.} Qxd4 {Černý bere pěšce.|Black takes the pawn.} Bxb4 {Bereš střelce.|You take the bishop.} Qxe4+ {Dáma bere jezdce se šachem.|The queen takes the knight with check.} Be2 {Kryješ šach. Máš dva střelce a černá pole patří tobě.|You block the check. You have two bishops and the dark squares are yours.}`,
+plan:{a:['b4d6','d1d6'],t:[`Černý má pěšce navíc, ale tvůj střelec z b4 hlídá pole f8 – <b>černý nemůže rošovat</b>. Střelec nebo dáma přijdou na <b>d6</b> a černý král zůstane uprostřed.`,`Black is a pawn up, but your bishop on b4 controls f8 – <b>Black cannot castle</b>. The bishop or queen lands on <b>d6</b> and the black king stays in the centre.`]},
+dx:[`Černý může místo braní zahrát Sb4 a držet střed zavřený.`,`Instead of taking, Black can play ...Bb4 and keep the centre closed.`],
+dec:`Bb4 {Černý nebere a váže jezdce.|Black declines and pins the knight.} e5 {Bereš prostor.|You gain space.} c5 {Černý útočí na d4.|Black attacks d4.} a3 {Ptáš se střelce.|You question the bishop.} Bxc3+ {Černý mění.|Black trades.} bxc3 {Bereš pěšcem – máš dvojici střelců a silný střed.|You take with the pawn – you have the bishop pair and a strong centre.}`,
+q:{t:[`Proč v téhle pozici černý nemůže udělat malou rošádu?`,`Why can Black not castle kingside in this position?`],o:[[`Protože už táhl králem`,`Because he has already moved his king`],[`Bílý střelec z b4 hlídá pole f8`,`The white bishop on b4 controls f8`],[`Protože nemá věž`,`Because he has no rook`]],a:1,w:[`Král nesmí při rošádě přejít přes napadené pole.`,`The king may not cross an attacked square when castling.`]},
+rem:[[`Tahy: 1.d4 d5 2.c4 c6 3.Jc3 e6 4.e4.`,`Moves: 1.d4 d5 2.c4 c6 3.Nc3 e6 4.e4.`],[`Po Sb4+ hraj Sd2! a po Dxd4 Sxb4.`,`After ...Bb4+ play Bd2! and after ...Qxd4 Bxb4.`],[`Cíl: černá pole a pole d6.`,`Targets: the dark squares and d6.`]]},
+{c:'c_belgrade',lvl:2,give:[`pěšce d4 (a často i e4)`,`the d4 pawn (and often e4 too)`],get:[`silného jezdce na d5 a rychlou hru figur`,`a strong knight on d5 and fast piece play`],
+m:`e4 {Pěšec do středu.|Pawn to the centre.} e5 {Černý taky.|Black too.} Nf3 {Útok na e5.|Attacking e5.} Nc6 {Černý kryje.|Black defends.} Nc3 {Druhý jezdec.|The second knight.} Nf6 {Hra čtyř jezdců.|The Four Knights.} d4 {Otevíráš střed.|You open the centre.} exd4 {Černý bere.|Black takes.} Nd5 {Tah gambitu! Místo braní skočíš jezdcem do středu.|The gambit move! Instead of recapturing, you jump the knight into the centre.}`,
+acc:`Nxe4 {Černý bere druhého pěšce.|Black takes a second pawn.} Qe2 {Dáma napadá jezdce na otevřeném sloupci e.|The queen attacks the knight on the open e-file.} f5 {Černý jezdce kryje.|Black defends the knight.} Ng5 {Další útočník na jezdce e4.|Another attacker on the e4 knight.}`,
+plan:{a:['g5e4','d5c7'],t:[`Na jezdce e4 útočí dáma i jezdec. Zároveň visí vidlička <b>Jxc7+</b>. Černý má dva pěšce navíc, ale musí hrát velmi přesně.`,`Queen and knight both attack the e4 knight. The fork <b>Nxc7+</b> is also in the air. Black is two pawns up but must play very precisely.`]},
+dx:[`Klidná a nejlepší odpověď černého je vyvinout střelce na e7.`,`Black's calm and best reply is to develop the bishop to e7.`],
+dec:`Be7 {Černý se vyvíjí a nic nebere.|Black develops and takes nothing.} Bf4 {Útočíš na pěšce c7.|You attack the c7 pawn.} d6 {Černý ho kryje.|Black defends it.} Nxd4 {Bereš pěšce zpět.|You win the pawn back.} O-O {Černý rošuje – hra je vyrovnaná.|Black castles – the game is level.}`,
+q:{t:[`Co je zvláštního na tahu 5.Jd5?`,`What is special about the move 5.Nd5?`],o:[[`Bílý nebere pěšce d4 a jezdcem skočí do středu`,`White does not recapture d4 and jumps the knight into the centre`],[`Je to šach`,`It is check`],[`Bere dámu`,`It takes the queen`]],a:0,w:[`Jezdec na d5 hrozí vidličkou na c7 a ruší černému vývin.`,`The knight on d5 threatens a fork on c7 and disturbs Black's development.`]},
+rem:[[`Tahy: 1.e4 e5 2.Jf3 Jc6 3.Jc3 Jf6 4.d4 exd4 5.Jd5.`,`Moves: 1.e4 e5 2.Nf3 Nc6 3.Nc3 Nf6 4.d4 exd4 5.Nd5.`],[`Po Jxe4 hraj De2 a Jg5.`,`After ...Nxe4 play Qe2 and Ng5.`],[`Po Se7 hraj Sf4 a Jxd4.`,`After ...Be7 play Bf4 and Nxd4.`]]},
+{c:'c_urusov',give:[`pěšce e4`,`the e4 pawn`],get:[`náskok ve vývinu a útok na krále uprostřed`,`a lead in development and an attack on the king in the centre`],
+m:`e4 {Pěšec do středu.|Pawn to the centre.} e5 {Černý taky.|Black too.} Bc4 {Střelcova hra: střelec míří na f7.|The Bishop's Opening: the bishop aims at f7.} Nf6 {Černý útočí na e4.|Black attacks e4.} d4 {Tah gambitu! Otevíráš střed a pěšce e4 nekryješ.|The gambit move! You open the centre and leave e4 undefended.}`,
+acc:`exd4 {Černý bere.|Black takes.} Nf3 {Vyvíjíš jezdce a nabízíš pěšce e4.|You develop and offer the e4 pawn.} Nxe4 {Černý bere.|Black takes.} Qxd4 {Dáma bere a napadá jezdce i pěšce g7.|The queen takes and attacks the knight and the g7 pawn.} Nf6 {Jezdec se vrací.|The knight goes back.} Bg5 {Vazba na jezdce.|A pin on the knight.} Be7 {Černý vazbu ruší.|Black breaks the pin.} Nc3 {Všechny figury jsou venku.|All your pieces are out.}`,
+plan:{a:['e1c1','h1e1'],t:[`<b>Velká rošáda</b> a věže na sloupce d a e. Máš o pěšce méně, ale všechny figury ve hře a černý ještě ani nerošoval.`,`<b>Castle queenside</b> and put rooks on the d- and e-files. You are a pawn down, but all your pieces are in play and Black has not even castled yet.`]},
+dx:[`Černý nemusí brát pěšce e4 – může vyvinout jezdce na c6.`,`Black does not have to take e4 – he can develop the knight to c6.`],
+df:`e4 e5 Bc4 Nf6 d4 exd4 Nf3`,
+dec:`Nc6 {Černý nebere a vyvíjí se.|Black declines and develops.} O-O {Král do bezpečí.|King to safety.} Nxe4 {Teď černý bere.|Now Black takes.} Re1 {Věž váže jezdce proti králi.|The rook pins the knight against the king.} d5 {Černý jezdce kryje a napadá střelce.|Black defends the knight and attacks the bishop.}`,
+q:{t:[`Co bílý za pěšce v Urusovově gambitu dostane?`,`What does White get for the pawn in the Urusov Gambit?`],o:[[`Náskok ve vývinu a útok`,`A lead in development and an attack`],[`Koncovku s pěšcem navíc`,`An endgame a pawn up`],[`Nic`,`Nothing`]],a:0,w:[`Dáma na d4, střelci na c4 a g5, jezdci venku – a velká rošáda.`,`Queen on d4, bishops on c4 and g5, knights out – and queenside castling.`]},
+rem:[[`Tahy: 1.e4 e5 2.Sc4 Jf6 3.d4.`,`Moves: 1.e4 e5 2.Bc4 Nf6 3.d4.`],[`Po exd4 hraj Jf3; po Jxe4 Dxd4.`,`After ...exd4 play Nf3; after ...Nxe4 Qxd4.`],[`Pak Sg5, Jc3 a velká rošáda.`,`Then Bg5, Nc3 and castle queenside.`]]},
+{c:'c_jerome',give:[`střelce a potom i jezdce`,`a bishop and then a knight too`],get:[`černého krále vytaženého ven – gambit je ale nekorektní a funguje jen na překvapení`,`the black king dragged out – but the gambit is unsound and works only by surprise`],
+m:`e4 {Pěšec do středu.|Pawn to the centre.} e5 {Černý taky.|Black too.} Nf3 {Útok na e5.|Attacking e5.} Nc6 {Černý kryje.|Black defends.} Bc4 {Italská hra.|The Italian Game.} Bc5 {Černý taky vyvíjí střelce.|Black develops his bishop too.} Bxf7+ {Tah gambitu! Obětuješ střelce, abys vytáhl krále.|The gambit move! You sacrifice the bishop to drag out the king.}`,
+acc:`Kxf7 {Král bere.|The king takes.} Nxe5+ {Druhá oběť – jezdec bere se šachem.|A second sacrifice – the knight takes with check.} Nxe5 {Černý bere jezdce.|Black takes the knight.} Qh5+ {Šach dámou: vidlička na krále a jezdce e5.|A queen check: a fork on the king and the e5 knight.} Ke6 {Král kryje jezdce – a jde do středu.|The king defends the knight – and walks into the centre.} Qf5+ {Další šach.|Another check.} Kd6 {Král utíká dál.|The king runs on.}`,
+plan:{a:['f2f4','d2d4'],t:[`Černý král stojí na d6! Útoč pěšci <b>f4</b> a <b>d4</b> na svázané figury. Pozor: černý má dvě figury navíc – když se ubrání, vyhraje.`,`The black king is on d6! Attack the tied-up pieces with the pawns <b>f4</b> and <b>d4</b>. Beware: Black is two pieces up – if he defends, he wins.`]},
+dx:[`Černý nemusí střelce brát – může uhnout králem.`,`Black does not have to take the bishop – he can step aside with the king.`],
+dec:`Kf8 {Král nebere a uhne.|The king declines and steps aside.} Bb3 {Střelec ustoupí. Máš pěšce navíc a černý nemůže rošovat.|The bishop retreats. You are a pawn up and Black cannot castle.} Nf6 {Černý se vyvíjí.|Black develops.} d3 {Kryješ e4 a otevíráš střelce.|You defend e4 and open your bishop.}`,
+q:{t:[`Co je pravda o Jeronýmově gambitu?`,`What is true about the Jerome Gambit?`],o:[[`Je to nejlepší tah v Italské hře`,`It is the best move in the Italian Game`],[`Je nekorektní – funguje hlavně jako překvapení v rychlých partiích`,`It is unsound – it works mainly as a surprise in fast games`],[`Bílý vždy vyhraje dámu`,`White always wins the queen`]],a:1,w:[`Bílý dává dvě figury. Když se černý nelekne, stojí na výhru.`,`White gives two pieces. If Black keeps calm, he is winning.`]},
+rem:[[`Tahy: 1.e4 e5 2.Jf3 Jc6 3.Sc4 Sc5 4.Sxf7+.`,`Moves: 1.e4 e5 2.Nf3 Nc6 3.Bc4 Bc5 4.Bxf7+.`],[`Po Kxf7 hraj Jxe5+ a Dh5+.`,`After ...Kxf7 play Nxe5+ and Qh5+.`],[`Jen pro zábavu – gambit není korektní.`,`Just for fun – the gambit is not sound.`]]},
+{c:'c_milner',lvl:2,give:[`pěšce d4`,`the d4 pawn`],get:[`náskok ve vývinu a útok – černá dáma ztratí čas`,`a lead in development and an attack – the black queen loses time`],
+m:`e4 {Pěšec do středu.|Pawn to the centre.} e6 {Francouzská obrana.|The French Defence.} d4 {Druhý pěšec do středu.|A second pawn in the centre.} d5 {Černý útočí na e4.|Black attacks e4.} e5 {Pěšec postoupí a bere prostor.|The pawn advances and gains space.} c5 {Černý útočí na d4.|Black attacks d4.} c3 {Kryješ d4.|You support d4.} Nc6 {Další útok na d4.|More pressure on d4.} Nf3 {Další obránce.|Another defender.} Qb6 {Třetí útok na d4.|A third attacker on d4.} Bd3 {Tah gambitu! Vyvíjíš střelce a pěšce d4 necháš.|The gambit move! You develop the bishop and let the d4 pawn go.}`,
+acc:`cxd4 {Černý bere.|Black takes.} cxd4 {Bereš zpět.|You recapture.} Bd7 {Důležité! Po Jxd4?? by přišlo Jxd4 Dxd4 a Sb5+ s výhrou dámy.|Important! After ...Nxd4?? comes Nxd4 Qxd4 and Bb5+ winning the queen.} O-O {Rošáda – teď už pěšec d4 opravdu visí.|Castling – now the d4 pawn really hangs.} Nxd4 {Černý bere.|Black takes.} Nxd4 {Měníš jezdce.|You trade knights.} Qxd4 {Dáma bere pěšce.|The queen takes the pawn.} Nc3 {Vyvíjíš jezdce – hrozí Jb5.|You develop the knight – Nb5 is threatened.}`,
+plan:{a:['c3b5','d1e2'],t:[`Jezdec míří na <b>b5</b> (útok na dámu a pole c7 a d6), dáma na <b>e2</b>, věže na c1 a d1. Černý má pěšce navíc, ale skoro nic vyvinutého.`,`The knight heads to <b>b5</b> (hitting the queen and the c7 and d6 squares), the queen to <b>e2</b>, rooks to c1 and d1. Black is a pawn up with almost nothing developed.`]},
+dx:[`Černý může napětí ve středu držet a pěšce nebrat.`,`Black can keep the tension in the centre and not take.`],
+dec:`Bd7 {Černý nebere a vyvíjí střelce.|Black declines and develops the bishop.} dxc5 {Bereš ty.|You take.} Bxc5 {Střelec bere zpět.|The bishop recaptures.} O-O {Král do bezpečí.|King to safety.}`,
+q:{t:[`Proč černý nemůže po 6...cxd4 7.cxd4 hned vzít 7...Jxd4?`,`Why can Black not take 7...Nxd4 right after 6...cxd4 7.cxd4?`],o:[[`Po Jxd4 Dxd4 přijde Sb5+ a černý ztratí dámu`,`After Nxd4 Qxd4 comes Bb5+ and Black loses his queen`],[`Protože je to šach`,`Because it is check`],[`Může, je to nejlepší tah`,`He can, it is the best move`]],a:0,w:[`Střelec dá šach a odkryje dámu d1, která vezme dámu na d4.`,`The bishop gives check and uncovers the d1 queen, which takes the queen on d4.`]},
+rem:[[`Tahy: 1.e4 e6 2.d4 d5 3.e5 c5 4.c3 Jc6 5.Jf3 Db6 6.Sd3.`,`Moves: 1.e4 e6 2.d4 d5 3.e5 c5 4.c3 Nc6 5.Nf3 Qb6 6.Bd3.`],[`Past: Jxd4?? Jxd4 Dxd4 Sb5+!`,`Trap: ...Nxd4?? Nxd4 Qxd4 Bb5+!`],[`Po Sd7 hraj rošádu, pak Jc3.`,`After ...Bd7 castle, then Nc3.`]]},
+{c:'c_cochrane',give:[`jezdce na f7`,`a knight on f7`],get:[`dva pěšce, silný střed a černého krále bez rošády`,`two pawns, a strong centre and a black king that cannot castle`],
+m:`e4 {Pěšec do středu.|Pawn to the centre.} e5 {Černý taky.|Black too.} Nf3 {Útok na e5.|Attacking e5.} Nf6 {Ruská obrana.|The Petrov.} Nxe5 {Bereš pěšce.|You take the pawn.} d6 {Černý odhání jezdce.|Black chases the knight.} Nxf7 {Tah gambitu! Místo ústupu obětuješ jezdce.|The gambit move! Instead of retreating, you sacrifice the knight.}`,
+acc:`Kxf7 {Král bere – už nemůže rošovat.|The king takes – it can no longer castle.} d4 {Stavíš velký střed.|You build a big centre.} Be7 {Černý se vyvíjí.|Black develops.} Nc3 {Jezdec do hry.|The knight comes out.} Re8 {Černý chce krále schovat ručně.|Black wants to tuck the king away by hand.} Bc4+ {Šach! Střelec se vyvíjí s tempem.|Check! The bishop develops with tempo.}`,
+plan:{a:['e1g1','f2f4'],t:[`Udělej <b>rošádu</b> a pošli pěšce <b>f4</b> a e5 dopředu. Máš za jezdce dva pěšce, střed a útok na krále.`,`<b>Castle</b> and send the <b>f4</b> and e5 pawns forward. For the knight you have two pawns, the centre and an attack on the king.`]},
+dx:[`Černý může hned udeřit do tvého středu tahem c5.`,`Black can hit your centre at once with ...c5.`],
+df:`e4 e5 Nf3 Nf6 Nxe5 d6 Nxf7 Kxf7 d4`,
+dec:`c5 {Černý útočí na d4.|Black attacks d4.} dxc5 {Bereš.|You take.} Nc6 {Černý se vyvíjí.|Black develops.} Bc4+ {Šach s vývinem.|A developing check.} Be6 {Černý kryje střelcem.|Black blocks with the bishop.} Bxe6+ {Měníš.|You trade.} Kxe6 {Král musel brát a stojí uprostřed.|The king had to take and stands in the middle.}`,
+q:{t:[`Co bílý za jezdce v Cochranově gambitu dostane?`,`What does White get for the knight in the Cochrane Gambit?`],o:[[`Dámu`,`A queen`],[`Dva pěšce, střed a krále soupeře bez rošády`,`Two pawns, the centre and an enemy king that cannot castle`],[`Jistý mat`,`A certain mate`]],a:1,w:[`Černý král zůstane dlouho v nebezpečí.`,`The black king stays in danger for a long time.`]},
+rem:[[`Tahy: 1.e4 e5 2.Jf3 Jf6 3.Jxe5 d6 4.Jxf7.`,`Moves: 1.e4 e5 2.Nf3 Nf6 3.Nxe5 d6 4.Nxf7.`],[`Po Kxf7 hraj d4, Jc3, Sc4+.`,`After ...Kxf7 play d4, Nc3, Bc4+.`],[`Pak rošáda a pěšci f4, e5.`,`Then castle and push f4, e5.`]]},
+{c:'c_icelandic',give:[`pěšce e6`,`the e6 pawn`],get:[`rychlý vývin a otevřené sloupce d a e proti bílému králi`,`fast development and open d- and e-files against the white king`],
+m:`e4 {Bílý: pěšec do středu.|White: pawn to the centre.} d5 {Skandinávská obrana.|The Scandinavian.} exd5 {Bílý bere.|White takes.} Nf6 {Pěšce vezmeš později jezdcem.|You will take the pawn later with the knight.} c4 {Bílý si pěšce drží.|White holds on to the pawn.} e6 {Tah gambitu! Nabízíš pěšce za rychlý vývin.|The gambit move! You offer a pawn for fast development.}`,
+acc:`dxe6 {Bílý bere.|White takes.} Bxe6 {Střelec je vyvinutý a míří na c4.|The bishop is developed and eyes c4.} d4 {Bílý staví střed.|White builds a centre.} Bb4+ {Šach s vývinem.|A developing check.} Bd2 {Bílý kryje.|White blocks.} Qe7 {Dáma na sloupec e, proti bílému králi.|The queen takes the e-file, facing the white king.}`,
+plan:{a:['b8c6','e8c8'],t:[`Jezdec na <b>c6</b> a <b>velká rošáda</b> – věž pak tlačí na pěšce d4. Bílý král stojí pořád uprostřed na otevřeném sloupci.`,`Knight to <b>c6</b> and <b>castle queenside</b> – the rook then presses on d4. The white king is still in the middle on an open file.`]},
+dx:[`Bílý může pěšce nebrat a jen se vyvíjet.`,`White can decline and simply develop.`],
+dec:`d4 {Bílý nebere.|White declines.} exd5 {Bereš pěšce zpět.|You win the pawn back.} Nc3 {Bílý se vyvíjí.|White develops.} Bb4 {Vazba na jezdce – hra je vyrovnaná.|A pin on the knight – the game is level.}`,
+q:{t:[`Co černý za pěšce e6 dostane?`,`What does Black get for the e6 pawn?`],o:[[`Rychlý vývin a otevřené sloupce proti králi`,`Fast development and open files against the king`],[`Druhého střelce`,`A second bishop`],[`Nic`,`Nothing`]],a:0,w:[`Se6, Sb4+, De7, Jc6 a velká rošáda – všechno s tempem.`,`...Be6, ...Bb4+, ...Qe7, ...Nc6 and castling long – all with tempo.`]},
+rem:[[`Tahy: 1.e4 d5 2.exd5 Jf6 3.c4 e6.`,`Moves: 1.e4 d5 2.exd5 Nf6 3.c4 e6.`],[`Po dxe6 hraj Sxe6, pak Sb4+ a De7.`,`After dxe6 play ...Bxe6, then ...Bb4+ and ...Qe7.`],[`Jc6 a velká rošáda.`,`...Nc6 and castle queenside.`]]},
+{c:'c_grob',give:[`pěšce g4`,`the g4 pawn`],get:[`tlak střelce g2 a dámy na pole b7 a d5`,`pressure from the g2 bishop and the queen on b7 and d5`],
+m:`g4 {Grobovo zahájení: zvláštní tah, který soupeře překvapí.|The Grob: an odd move that surprises opponents.} d5 {Černý bere střed a napadá pěšce g4.|Black takes the centre and attacks the g4 pawn.} Bg2 {Střelec na dlouhou diagonálu – pěšce g4 necháš.|The bishop takes the long diagonal – you leave g4 hanging.} Bxg4 {Černý bere.|Black takes.} c4 {Tah gambitu! Útočíš na d5 a otevíráš cestu dámě na b3.|The gambit move! You attack d5 and open the queen's path to b3.}`,
+acc:`c6 {Černý kryje d5.|Black supports d5.} cxd5 {Bereš.|You take.} cxd5 {Černý bere zpět.|Black recaptures.} Qb3 {Dáma útočí na b7 i d5 najednou!|The queen attacks b7 and d5 at the same time!}`,
+plan:{a:['b3b7','g2d5'],t:[`Dvojitý útok: dáma míří na <b>b7</b>, střelec s dámou na <b>d5</b>. Černý střelec odešel na g4, takže pěšce b7 nikdo nehlídá.`,`A double attack: the queen aims at <b>b7</b>, bishop and queen at <b>d5</b>. Black's bishop left for g4, so nobody guards b7.`]},
+dx:[`Opatrný černý pěšce g4 nebere a staví pevný střed.`,`A careful Black does not take g4 and builds a solid centre.`],
+df:`g4 d5 Bg2`,
+dec:`c6 {Černý nebere a kryje d5.|Black declines and supports d5.} h3 {Kryješ pěšce g4.|You defend the g4 pawn.} e5 {Černý má silný střed.|Black has a strong centre.} d3 {Otevíráš střelce c1.|You open the c1 bishop.}`,
+q:{t:[`Na co bílý v Grobově gambitu útočí?`,`What does White attack in the Grob Gambit?`],o:[[`Na pole h7`,`The h7 square`],[`Na pěšce b7 a d5 (střelec g2 + dáma b3)`,`The b7 and d5 pawns (bishop on g2 + queen on b3)`],[`Na pěšce a7`,`The a7 pawn`]],a:1,w:[`Střelec c8 odešel brát na g4 a přestal hlídat b7.`,`The c8 bishop left to capture on g4 and stopped guarding b7.`]},
+rem:[[`Tahy: 1.g4 d5 2.Sg2 Sxg4 3.c4.`,`Moves: 1.g4 d5 2.Bg2 Bxg4 3.c4.`],[`Po c6 hraj cxd5 a Db3.`,`After ...c6 play cxd5 and Qb3.`],[`Cíl: pole b7 a d5.`,`Targets: b7 and d5.`]]},
+/*SBS_END*/];
+const TRAPS=[
+{c:'c_kg',t:[
+ {s:'b',m:`e4 e5 f4 Bc5 {Černý gambit odmítl. Pěšec e5 vypadá, že je zadarmo…|Black declined the gambit. The e5 pawn looks free…} fxe5 {Chyba! Bílý otevřel diagonálu ke svému králi.|A mistake! White has opened the diagonal to his own king.} Qh4+ {Šach, který jezdec na f3 nehlídá.|A check the knight is not there to stop.} g3 {Po Ke2 by přišel mat Dxe4.|After Ke2 comes Qxe4 mate.} Qxe4+ {Vidlička: král a věž h1.|A fork: king and the h1 rook.} Qe2 Qxh1 {Černý vyhrál věž.|Black has won a rook.}`,x:[`<b>Past č. 1 – na tebe!</b> Po 2...Sc5 nesmíš brát pěšce e5. Zahraj si to tentokrát <b>za černého</b>, ať vidíš, jak se chyba trestá.`,`<b>Trap 1 – set for you!</b> After 2...Bc5 you must not take the e5 pawn. This time play it <b>as Black</b> to see how the mistake is punished.`]},
+ {s:'w',m:`e4 e5 f4 f6 {Chyba: černý kryje e5, ale otevírá diagonálu ke králi.|A mistake: Black defends e5 but opens the diagonal to his king.} fxe5 fxe5 {Druhá chyba – teď to přijde.|A second mistake – here it comes.} Qh5+ {Šach! Po g6 padne pěšec e5 se šachem a pak věž h8.|Check! After ...g6 the e5 pawn falls with check and then the h8 rook.} Ke7 Qxe5+ {Král musí ven.|The king has to come out.} Kf7 Bc4+ {Další figura do útoku se šachem – černý král nepřežije.|Another piece joins with check – the black king will not survive.}`,x:[`<b>Past č. 2 – na soupeře.</b> Když černý kryje pěšce e5 tahem f6, potrestej to dámou na h5.`,`<b>Trap 2 – for your opponent.</b> If Black defends e5 with ...f6, punish it with the queen on h5.`]}],
+p:[{f:`e4 e5 f4 f6 fxe5 fxe5 Qh5+ g6`,sol:`Qxe5+ Qe7 Qxh8`,x:[`Černý šach pokryl pěšcem g6. Najdi tah, který vyhraje věž.`,`Black blocked the check with ...g6. Find the move that wins a rook.`]},
+ {f:`e4 e5 f4 Bc5 fxe5 Qh4+ Ke2`,sol:`Qxe4#`,mate:1,x:[`Hraješ za černého. Bílý po šachu uhnul králem na e2. Dej mat jedním tahem!`,`You are Black. White stepped to e2 after the check. Give mate in one!`]}]},
+{c:'c_qga',t:[
+ {s:'w',m:`d4 d5 c4 dxc4 e3 b5 {Černý chce pěšce c4 udržet.|Black wants to keep the c4 pawn.} a4 {Podkopáváš pěšce b5.|You undermine the b5 pawn.} a6 {Vypadá to logicky, ale je to chyba!|It looks logical, but it is a mistake!} axb5 {Pěšec a6 teď nemůže brát zpět – proč, najdeš v úloze.|The a6 pawn cannot recapture now – you will find out why in the puzzle.}`,x:[`<b>Past č. 1: vazba na sloupci a.</b> Černý drží pěšce c4 tahy b5 a a6.`,`<b>Trap 1: the pin on the a-file.</b> Black holds the c4 pawn with ...b5 and ...a6.`]},
+ {s:'w',m:`d4 d5 c4 dxc4 e3 b5 a4 c6 {Černý kryje b5 pěšcem c.|Black supports b5 with the c-pawn.} axb5 cxb5 {Teď je otevřená dlouhá diagonála k věži a8.|Now the long diagonal to the a8 rook is open.} Qf3 {Dáma míří na a8! Černý ztratí figuru.|The queen aims at a8! Black loses a piece.}`,x:[`<b>Past č. 2: dáma na f3.</b> Když černý kryje b5 tahem c6, otevře se diagonála.`,`<b>Trap 2: the queen on f3.</b> When Black supports b5 with ...c6, a diagonal opens.`]}],
+p:[{f:`d4 d5 c4 dxc4 e3 b5 a4 a6 axb5 axb5`,sol:`Rxa8`,x:[`Černý přece jen vzal zpět na b5. Co teď?`,`Black recaptured on b5 after all. What now?`]},
+ {f:`d4 d5 c4 dxc4 e3 b5 a4 c6 axb5 cxb5 Qf3 Nc6`,sol:`Qxc6+`,x:[`Černý zakryl věž jezdcem. Jenže jezdce nic nekryje…`,`Black shielded the rook with the knight. But nothing protects the knight…`]}]},
+{c:'c_evans',t:[
+ {s:'w',m:`e4 e5 Nf3 Nc6 Bc4 Bc5 b4 Bxb4 c3 Ba5 d4 d6 Qb3 {Útok na f7.|An attack on f7.} Qe7 {Chyba! Správně je Dd7. Dáma teď nekryje diagonálu a4–e8.|A mistake! ...Qd7 is correct. The queen no longer covers the a4–e8 diagonal.} d5 {Pěšec odhání jezdce, který kryl střelce a5 před šachem z a4.|The pawn chases the knight that shielded the a5 bishop from a check on a4.} Nb8 {Jezdec ustoupil domů.|The knight retreats home.} Qa4+ {Šach a zároveň útok na střelce a5!|Check, and an attack on the a5 bishop!} Bd7 Qxa5 {Vyhrál jsi střelce.|You have won the bishop.}`,x:[`<b>Past č. 1: dvojitý úder dámou.</b> Střelec na a5 není ničím krytý – stačí odehnat jezdce a dát šach na a4.`,`<b>Trap 1: the queen's double attack.</b> The bishop on a5 is unprotected – chase the knight away and give a check on a4.`]},
+ {s:'w',m:`e4 e5 Nf3 Nc6 Bc4 Bc5 b4 Bxb4 c3 Ba5 d4 d6 Qb3 Qe7 d5 Nd8 {Jezdec ustoupil jinam – nepomůže to.|The knight retreats elsewhere – it does not help.} Qa4+ {Stejný šach.|The same check.} Bd7 Qxa5 {A střelec je zase tvůj. (Nejlepší obrana je Jd4 – pak černý za střelce dostane aspoň pár pěšců.)|And the bishop is yours again. (The best defence is ...Nd4 – then Black at least gets a few pawns for the bishop.)}`,x:[`<b>Past č. 2: jiný ústup jezdce.</b> Stejný trik funguje i po ústupu na d8.`,`<b>Trap 2: a different knight retreat.</b> The same trick works after the retreat to d8 as well.`]}],
+p:[{f:`e4 e5 Nf3 Nc6 Bc4 Bc5 b4 Bxb4 c3 Ba5 d4 d6 Qb3 Qe7 d5 Nb8`,sol:`Qa4+ Bd7 Qxa5`,alt:['Qb5+'],x:[`Jezdec ustoupil na b8. Najdi šach, kterým napadneš i střelce a5.`,`The knight went back to b8. Find the check that also attacks the a5 bishop.`]},
+ {f:`e4 e5 Nf3 Nc6 Bc4 Bc5 b4 Bxb4 c3 Ba5 d4 d6 Qb3 Qe7 d5 Nd8`,sol:`Qa4+ Bd7 Qxa5`,alt:['Qb5+'],x:[`Jezdec ustoupil na d8 a střelec a5 je nekrytý. Najdi šach, který ho vyhraje.`,`The knight went back to d8 and the a5 bishop is unprotected. Find the check that wins it.`]}]},
+{c:'c_danish',t:[
+ {s:'w',m:`e4 e5 d4 exd4 c3 dxc3 Bc4 cxb2 Bxb2 Qg5 {Černá dáma vyráží na lov pěšců.|The black queen goes pawn hunting.} Nf3 {Vývin s útokem na dámu.|Development with an attack on the queen.} Qxg2 {Chamtivost.|Greed.} Rg1 {Věž s tempem na otevřený sloupec.|The rook takes the open file with tempo.} Qh3 Bxf7+ {Střelce nejde vzít – viz další tahy.|The bishop cannot be taken – see what follows.} Kxf7 Ng5+ {Vidlička na krále a dámu!|A fork on king and queen!} Ke8 Nxh3 {Dáma je tvoje.|The queen is yours.}`,x:[`<b>Past č. 1: chamtivá dáma.</b> Soupeř má dva pěšce navíc a chce třetího. Ukaž mu, proč se to nedělá.`,`<b>Trap 1: the greedy queen.</b> Your opponent is two pawns up and wants a third. Show him why that is a bad idea.`]},
+ {s:'w',m:`e4 e5 d4 exd4 c3 dxc3 Bc4 cxb2 Bxb2 d5 {Nejlepší obrana: černý vrací pěšce, aby se vyvinul.|The best defence: Black gives a pawn back to develop.} Bxd5 Nf6 {Pozor – jezdec napadá střelce a ten kryje dámu.|Careful – the knight attacks the bishop, and the bishop shields the queen.} Bxf7+ {Trik! Král musí brát a dáma d8 zůstane nekrytá.|A trick! The king must take and the d8 queen is left unprotected.} Kxf7 Qxd8 Bb4+ {Proti-trik: šach, který odkryje věž na tvou dámu.|A counter-trick: a check that uncovers the rook against your queen.} Qd2 Bxd2+ Nxd2 {Dámy jsou pryč a materiál je vyrovnaný.|The queens are gone and material is level.}`,x:[`<b>Trik č. 2: dáma za dámu.</b> Tohle není past, ale nejlepší obrana černého. Musíš ji znát, ať tě nepřekvapí.`,`<b>Trick 2: queen for queen.</b> This is not a trap but Black's best defence. Know it so it does not surprise you.`]}],
+p:[{f:`e4 e5 d4 exd4 c3 dxc3 Bc4 cxb2 Bxb2 Qg5 Nf3 Qxg2`,sol:`Rg1`,x:[`Dáma vzala pěšce g2. Najdi tah, který ji zažene a zapojí další figuru.`,`The queen took on g2. Find the move that chases it and brings another piece in.`]},
+ {f:`e4 e5 d4 exd4 c3 dxc3 Bc4 cxb2 Bxb2 Qg5 Nf3 Qxg2 Rg1 Qh3 Bxf7+ Kxf7`,sol:`Ng5+ Ke8 Nxh3`,x:[`Král vzal střelce. Najdi vidličku!`,`The king took the bishop. Find the fork!`]}]},
+{c:'c_smith',t:[
+ {s:'w',m:`e4 c5 d4 cxd4 c3 dxc3 Nxc3 Nc6 Nf3 d6 Bc4 Nf6 {Přirozený tah, ale tady nepřesný.|A natural move, but inaccurate here.} e5 {Zákeřný tah! Pěšec napadá jezdce i pěšce d6.|A sneaky move! The pawn hits the knight and the d6 pawn.} Nxe5 {Chyba!|A mistake!} Nxe5 dxe5 Bxf7+ {Král musí brát a přestane krýt dámu.|The king must take and stops protecting the queen.} Kxf7 Qxd8 {Vyhrál jsi dámu.|You have won the queen.}`,x:[`<b>Past č. 1: Sxf7+ a dáma padne.</b> Připomenutí nejznámější pasti gambitu.`,`<b>Trap 1: Bxf7+ and the queen falls.</b> A reminder of the gambit's best-known trap.`]},
+ {s:'w',m:`e4 c5 d4 cxd4 c3 dxc3 Nxc3 Nc6 Nf3 d6 Bc4 Nf6 e5 dxe5 {Černý vzal pěšcem.|Black took with the pawn.} Qxd8+ Nxd8 {Král brát nechtěl, aby neztratil rošádu.|The king did not want to take and lose castling.} Nb5 {Hrozí vidlička Jc7+.|The fork Nc7+ is threatened.} Rb8 Nxe5 {Teď jezdec hlídá pole d7 – hrozí Jc7 mat!|Now the knight guards d7 – Nc7 mate is threatened!}`,x:[`<b>Past č. 2: mat jezdcem.</b> Stejná pozice, ale černý bere na e5 pěšcem.`,`<b>Trap 2: the knight mate.</b> The same position, but Black takes on e5 with the pawn.`]},
+ {s:'b',m:`e4 c5 d4 cxd4 c3 dxc3 Nxc3 Nc6 Nf3 e6 Bc4 Qc7 {Dáma míří na h2.|The queen aims at h2.} O-O Nf6 Qe2 Ng4 {Jezdec míří na h2 taky. Hrozí Jd4!|The knight aims at h2 too. ...Nd4! is threatened.}`,x:[`<b>Past č. 3 – na tebe (Sibiřská past).</b> Zahraj si ji <b>za černého</b>, ať ji poznáš. Co přijde po chybě h3, najdeš v úloze.`,`<b>Trap 3 – set for you (the Siberian Trap).</b> Play it <b>as Black</b> so you recognise it. What follows the mistake h3 is in the puzzle.`]}],
+p:[{f:`e4 c5 d4 cxd4 c3 dxc3 Nxc3 Nc6 Nf3 d6 Bc4 Nf6 e5 dxe5 Qxd8+ Nxd8 Nb5 Rb8 Nxe5 a6`,sol:`Nc7#`,mate:1,x:[`Černý napadl jezdce pěšcem a6. Dej mat jedním tahem!`,`Black attacked the knight with ...a6. Give mate in one!`]},
+ {f:`e4 c5 d4 cxd4 c3 dxc3 Nxc3 Nc6 Nf3 e6 Bc4 Qc7 O-O Nf6 Qe2 Ng4 h3`,sol:`Nd4 Nxd4 Qh2#`,x:[`Hraješ za černého. Bílý zahrál h3?? Najdi tah, který odláká obránce pole h2.`,`You are Black. White played h3?? Find the move that lures away the defender of h2.`]}]},
+{c:'c_scotch',t:[
+ {s:'w',m:`e4 e5 Nf3 Nc6 d4 exd4 Bc4 Nf6 O-O Nxe4 {Černý bere druhého pěšce.|Black takes a second pawn.} Re1 {Vazba na sloupci e.|A pin on the e-file.} d5 Bxd5 {Oběť střelce!|A bishop sacrifice!} Qxd5 Nc3 {Jezdce nejde vzít: pěšec d4 i jezdec e4 jsou ve vazbě.|The knight cannot be taken: the d4 pawn and the e4 knight are both pinned.}`,x:[`<b>Trik č. 1: jezdec, kterého nejde vzít.</b> Slavný obrat – dáma d5 musí utéct a ty si vezmeš jezdce e4 zpátky.`,`<b>Trick 1: the knight that cannot be taken.</b> A famous idea – the d5 queen must run and you win back the e4 knight.`]},
+ {s:'w',m:`e4 e5 Nf3 Nc6 d4 exd4 Bc4 Be7 {Opatrný tah, ale…|A careful move, but…} c3 dxc3 {Chyba! Otevřel se sloupec d.|A mistake! The d-file has opened.} Qd5 {Hrozí mat na f7!|Mate on f7 is threatened!} Nh6 {Jediná obrana.|The only defence.} Bxh6 {Bereš obránce. Získáš figuru za dva pěšce.|You take the defender. You get a piece for two pawns.}`,x:[`<b>Past č. 2: dáma na d5.</b> Když černý po Se7 vezme na c3, hrozí rovnou mat.`,`<b>Trap 2: the queen on d5.</b> If Black takes on c3 after ...Be7, mate is threatened at once.`]}],
+p:[{f:`e4 e5 Nf3 Nc6 d4 exd4 Bc4 Nf6 O-O Nxe4 Re1 d5 Bxd5 Qxd5 Nc3 dxc3`,sol:`Qxd5`,x:[`Černý jezdce přece jen vzal. Proč to nešlo?`,`Black took the knight after all. Why was that impossible?`]},
+ {f:`e4 e5 Nf3 Nc6 d4 exd4 Bc4 Bc5 c3 dxc3 Bxf7+ Kxf7`,sol:`Qd5+`,x:[`Obětoval jsi střelce na f7. Najdi šach, který zároveň napadne střelce c5 – figuru si tím vezmeš zpátky.`,`You sacrificed the bishop on f7. Find the check that also attacks the c5 bishop – that wins the piece back.`]}]},
+{c:'c_vienna',t:[
+ {s:'w',m:`e4 e5 Nc3 Nf6 f4 exf4 {Chyba č. 1.|Mistake number 1.} e5 Qe7 {Vazba na pěšce e5.|A pin on the e5 pawn.} Qe2 {Rušíš vazbu – jezdec musí domů.|You break the pin – the knight must go home.} Ng8 Nf3 d6 {Chyba č. 2!|Mistake number 2!} Nd5 {Jezdec napadá dámu a míří na c7.|The knight attacks the queen and aims at c7.} Qd8 Nxc7+ {Oběť! Dáma musí brát.|A sacrifice! The queen must take.} Qxc7 exd6+ {Odtažný šach dámou z e2 – a pěšec napadá dámu.|A discovered check from the queen on e2 – and the pawn attacks the queen.} Be7 dxc7 {Vyhrál jsi dámu.|You have won the queen.}`,x:[`<b>Past č. 1: odtažný šach.</b> Když černý vezme na f4, jeho figury se zamotají.`,`<b>Trap 1: the discovered check.</b> When Black takes on f4, his pieces get tangled.`]},
+ {s:'w',m:`e4 e5 Nc3 Nf6 f4 exf4 e5 Ne4 {Jezdec utekl dopředu – chyba.|The knight ran forward – a mistake.} Nxe4 {Prostě ho vezmeš.|You simply take it.} Qh4+ {Černý doufal v tenhle šach.|Black was hoping for this check.} Nf2 {Jezdec šach pokryje a figura ti zůstane.|The knight blocks the check and you keep the extra piece.}`,x:[`<b>Chyba č. 2: jezdec nemá kam.</b> Po 4.e5 má jezdec f6 jediný bezpečný ústup – domů na g8.`,`<b>Mistake 2: the knight has nowhere to go.</b> After 4.e5 the f6 knight has only one safe retreat – home to g8.`]}],
+p:[{f:`e4 e5 Nc3 Nf6 f4 exf4 e5 Qe7 Qe2 Ng8 Nf3 d6`,sol:`Nd5`,x:[`Černý zahrál d6. Najdi skok jezdcem, který rozhodne partii.`,`Black played ...d6. Find the knight jump that decides the game.`]},
+ {f:`e4 e5 Nc3 Nf6 f4 exf4 e5 Nh5`,sol:`Qxh5`,x:[`Jezdec utekl na h5. Je tam v bezpečí?`,`The knight ran to h5. Is it safe there?`]}]},
+{c:'c_budapest',t:[
+ {s:'b',m:`d4 Nf6 c4 e5 dxe5 Ng4 Bf4 Nc6 Nf3 Bb4+ Nbd2 Qe7 a3 {Bílý napadl střelce.|White attacks the bishop.} Ngxe5 {Střelce necháš stát! Když ho bílý vezme, dostane mat.|You leave the bishop hanging! If White takes it, he gets mated.}`,x:[`<b>Past č. 1: mat na d3.</b> Nejslavnější past Budapešťského gambitu. Jak mat vypadá, najdeš v úloze.`,`<b>Trap 1: the mate on d3.</b> The most famous Budapest trap. You will find the mate itself in the puzzle.`]},
+ {s:'b',m:`d4 Nf6 c4 e5 d5 {Bílý gambit odmítl.|White declined the gambit.} Bc5 Bg5 {Vazba na jezdce? Ne tak docela…|A pin on the knight? Not quite…} Ne4 {Jezdec uskočí! Napadá střelce g5 a s tvým střelcem míří na f2.|The knight jumps away! It attacks the g5 bishop and, with your bishop, aims at f2.}`,x:[`<b>Past č. 2: falešná vazba.</b> Když bílý vezme tvou dámu, dostane mat (najdeš v úloze).`,`<b>Trap 2: the fake pin.</b> If White takes your queen, he gets mated (see the puzzle).`]}],
+p:[{f:`d4 Nf6 c4 e5 dxe5 Ng4 Bf4 Nc6 Nf3 Bb4+ Nbd2 Qe7 a3 Ngxe5 axb4`,sol:`Nd3#`,mate:1,x:[`Bílý střelce vzal. Dej mat jedním tahem!`,`White took the bishop. Give mate in one!`]},
+ {f:`d4 Nf6 c4 e5 d5 Bc5 Bg5 Ne4 Bxd8`,sol:`Bxf2#`,mate:1,x:[`Bílý vzal dámu. Dej mat jedním tahem!`,`White took the queen. Give mate in one!`]}]},
+{c:'c_benko',t:[
+ {s:'w',m:`d4 Nf6 c4 c5 d5 b5 cxb5 a6 Nc3 {Bílý nebere a vyvíjí jezdce.|White does not take and develops the knight.} axb5 e4 {Nabízí pěšce e4.|He offers the e4 pawn.} b4 Nb5 Nxe4 {Černý pěšce vzal – a jde do pasti.|Black took the pawn – and walks into the trap.} Qe2 {Dáma napadá jezdce a váže pěšce e7.|The queen attacks the knight and pins the e7 pawn.}`,x:[`<b>Past č. 1 – na tebe!</b> Zahraj si ji <b>za bílého</b>, ať ji poznáš. Když jezdec z e4 ustoupí na f6, přijde mat (najdeš v úloze).`,`<b>Trap 1 – set for you!</b> Play it <b>as White</b> so you recognise it. If the knight retreats from e4 to f6, it is mate (see the puzzle).`]},
+ {s:'w',m:`d4 Nf6 c4 c5 d5 b5 cxb5 a6 Nc3 axb5 e4 b4 Nb5 d6 {Správný tah: černý hlídá pole d6.|The right move: Black guards d6.} Bf4 {Bílý na d6 přidává tlak.|White adds pressure on d6.} Nxe4 {Riskantní – bezpečnější je pěšce nebrat.|Risky – it is safer not to take the pawn.} Qe2 {Stejná vazba na sloupci e. Jezdec nesmí ustoupit na f6 – černého tu drží jen přesný tah g5!|The same pin on the e-file. The knight must not retreat to f6 – only the precise ...g5! holds for Black.}`,x:[`<b>Past č. 2 – stejný motiv.</b> I po d6 je braní na e4 nebezpečné. Zase <b>za bílého</b>.`,`<b>Trap 2 – the same idea.</b> Even after ...d6 taking on e4 is dangerous. Again <b>as White</b>.`]}],
+p:[{f:`d4 Nf6 c4 c5 d5 b5 cxb5 a6 Nc3 axb5 e4 b4 Nb5 Nxe4 Qe2 Nf6`,sol:`Nd6#`,mate:1,x:[`Hraješ za bílého. Jezdec ustoupil na f6. Dej mat jedním tahem!`,`You are White. The knight retreated to f6. Give mate in one!`]},
+ {f:`d4 Nf6 c4 c5 d5 b5 cxb5 a6 Nc3 axb5 e4 b4 Nb5 d6 Bf4 Nxe4 Qe2 Nf6`,sol:`Nxd6+`,x:[`Hraješ za bílého. Pěšec e7 je ve vazbě. Najdi úder jezdcem.`,`You are White. The e7 pawn is pinned. Find the knight strike.`]}]},
+{c:'c_englund',t:[
+ {s:'b',m:`d4 e5 dxe5 Nc6 Nf3 Qe7 Bf4 Qb4+ Bd2 Qxb2 Bc3 {Chyba! Vypadá to, že bílý chytil dámu.|A mistake! It looks as if White has trapped the queen.}`,x:[`<b>Past č. 1: hlavní past gambitu.</b> Bílý napadl tvou dámu střelcem. Co teď, najdeš v první úloze.`,`<b>Trap 1: the main trap of the gambit.</b> White attacked your queen with the bishop. What to do now is in the first puzzle.`]},
+ {s:'b',m:`d4 e5 dxe5 Nc6 Nf3 Qe7 Bf4 Qb4+ Qd2 {Bílý kryje šach dámou a nabízí výměnu.|White blocks with the queen and offers a trade.} Qxb2 {Dámy neměníš – bereš pěšce a hrozíš věži.|You do not trade – you take the pawn and threaten the rook.} Qc3 {Bílý brání věž…|White defends the rook…}`,x:[`<b>Past č. 2: bílý kryje šach dámou.</b> I tady má černý vítězný tah (druhá úloha).`,`<b>Trap 2: White blocks with the queen.</b> Black has a winning move here too (second puzzle).`]},
+ {s:'w',m:`d4 e5 dxe5 Nc6 Nf3 Qe7 Bf4 Qb4+ Bd2 Qxb2 Nc3 {Správný tah! Jezdec kryje věž a chystá Vb1.|The right move! The knight covers the rook and prepares Rb1.} Bb4 Rb1 {Dáma musí utéct.|The queen has to run.} Qa3 Nd5 {Jezdec napadá střelce a míří na c7. Bílý stojí lépe.|The knight attacks the bishop and aims at c7. White is better.}`,x:[`<b>Pozor – takhle past vyvrátí zkušený soupeř.</b> Zahraj si to <b>za bílého</b>, ať víš, co ti hrozí.`,`<b>Careful – this is how an experienced opponent refutes the trap.</b> Play it <b>as White</b> to see what you risk.`]}],
+p:[{f:`d4 e5 dxe5 Nc6 Nf3 Qe7 Bf4 Qb4+ Bd2 Qxb2 Bc3`,sol:`Bb4 Qd2 Bxc3 Qxc3 Qc1#`,x:[`Dáma je napadená. Neutíkej – najdi vazbu, která vyhrává!`,`Your queen is attacked. Do not run – find the winning pin!`]},
+ {f:`d4 e5 dxe5 Nc6 Nf3 Qe7 Bf4 Qb4+ Qd2 Qxb2 Qc3`,sol:`Bb4`,x:[`Bílá dáma kryje věž. Najdi tah, který dámu vyhraje.`,`The white queen defends the rook. Find the move that wins the queen.`]}]},
+{c:'c_stafford',t:[
+ {s:'b',m:`e4 e5 Nf3 Nf6 Nxe5 Nc6 Nxc6 dxc6 d3 Bc5 Bg5 {Vypadá to jako silná vazba…|It looks like a strong pin…} Nxe4 {Oběť dámy!|A queen sacrifice!} Bxd8 {Bílý dámu vzal – a dostane mat.|White took the queen – and gets mated.} Bxf2+ Ke2 Bg4# {Mat! Král nemá kam.|Mate! The king has nowhere to go.}`,x:[`<b>Past č. 1: oběť dámy po Sg5.</b> Nejslavnější past Staffordu.`,`<b>Trap 1: the queen sacrifice after Bg5.</b> The most famous Stafford trap.`]},
+ {s:'b',m:`e4 e5 Nf3 Nf6 Nxe5 Nc6 Nxc6 dxc6 e5 {Bílý odhání jezdce.|White chases the knight.} Ne4 d3 {Chce jezdce vyhnat – chyba.|He wants to kick the knight – a mistake.} Bc5 {Jezdce necháš stát! Hrozí Sxf2+.|You leave the knight hanging! ...Bxf2+ is threatened.} dxe4 {Bílý bere jezdce.|White takes the knight.} Bxf2+ {Král musí na e2 a přestane krýt dámu.|The king must go to e2 and stops guarding the queen.} Ke2 Bg4+ {Šach – a dáma d1 padne.|Check – and the d1 queen falls.} Kxf2 Qxd1 {Vyhrál jsi dámu.|You have won the queen.}`,x:[`<b>Past č. 2: po 5.e5.</b> Stejný motiv: střelec bere na f2 a druhý dává šach z g4.`,`<b>Trap 2: after 5.e5.</b> The same idea: one bishop takes on f2 and the other checks from g4.`]}],
+p:[{f:`e4 e5 Nf3 Nf6 Nxe5 Nc6 Nxc6 dxc6 d3 Bc5 Bg5 Nxe4 Bxd8`,sol:`Bxf2+ Ke2 Bg4#`,mateIn:2,x:[`Bílý vzal dámu. Dej mat druhým tahem!`,`White took the queen. Give mate in two!`]},
+ {f:`e4 e5 Nf3 Nf6 Nxe5 Nc6 Nxc6 dxc6 d3 Bc5 Bg5 Nxe4 dxe4`,sol:`Bxf2+ Ke2 Bg4+ Kxf2 Qxd1`,x:[`Bílý vzal jezdce místo dámy. Najdi cestu, jak vyhrát dámu.`,`White took the knight instead of the queen. Find the way to win the queen.`]}]},
+{c:'c_fried',t:[
+ {s:'w',m:`e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 h6 {Častá chyba začátečníků: jezdce odhánět je pozdě.|A common beginner mistake: it is too late to chase the knight.} Nxf7 {Vidlička na dámu a věž.|A fork on queen and rook.} Qe7 Nxh8 {Vyhrál jsi věž a pěšce.|You have won a rook and a pawn.}`,x:[`<b>Chyba č. 1: černý nebrání f7.</b> Po 4.Jg5 musí černý hrát d5. Když zahraje něco jiného, ber na f7.`,`<b>Mistake 1: Black does not defend f7.</b> After 4.Ng5 Black must play ...d5. If he plays something else, take on f7.`]},
+ {s:'w',m:`e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Nxd5 Nxf7 Kxf7 Qf3+ {Král má tři ústupy. Správně je jen Ke6 – kryje jezdce d5.|The king has three retreats. Only ...Ke6 is right – it protects the d5 knight.}`,x:[`<b>Past č. 2: kam s králem?</b> Po Df3+ soupeři často ustoupí králem špatně. Co po Ke8 a Kg8, najdeš v úlohách.`,`<b>Trap 2: where does the king go?</b> After Qf3+ opponents often retreat the wrong way. What follows ...Ke8 and ...Kg8 is in the puzzles.`]}],
+p:[{f:`e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Nxd5 Nxf7 Kxf7 Qf3+ Ke8`,sol:`Bxd5`,x:[`Král ustoupil na e8. Jezdce d5 už nic nekryje dost. Čím ho vezmeš?`,`The king went back to e8. The d5 knight is no longer defended enough. What do you take it with?`]},
+ {f:`e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Nxd5 Nxf7 Kxf7 Qf3+ Kg8`,sol:`Bxd5+ Qxd5 Qxd5+ Be6 Qxe6#`,mateIn:3,x:[`Král ustoupil na g8. Dej mat nejpozději třetím tahem!`,`The king went to g8. Give mate in three moves at most!`]}]},
+/*TRAPS_END*/];
+(function build10a(){
+  const sp=(s,k)=>s.replace(/\{([^}|]*)\|([^}]*)\}/g,(m,a,b)=>'{'+(k?b:a)+'}'),san=s=>parseLine(s).map(x=>x.san).join(' ');
+  /* přehraje tahy → {fen, last: 'e2e4'} nebo null */
+  const run=(moves,fen)=>{const g=new Chess(fen||START_FEN);let last='';for(const x of parseLine(moves)){const m=g.findSan(x.san);if(!m){console.warn('10a: chybný tah',x.san,'v',san(moves));return null}last=sqName(m.from)+sqName(m.to);g.make(m)}return{fen:g.fen(),last}};
+  const add=l=>{l.cat='gambits';l.crs=1;LESSONS.push(l)};
+  COURSES.forEach(c=>{c.req=c.lessons.slice()});
+  for(const d of SBS){
+    const c=COURSES.find(x=>x.id===d.c);if(!c)continue;
+    const w=c.final.side==='w',full=d.m+(d.acc?' '+d.acc:''),G=run(d.m),A=run(full),D=run(d.df||d.m);if(!G||!A||!D||!run(d.dec,D.fen))continue;
+    const id=c.lessons[0]+'_0',cs=[],en=[];
+    const P=(o,e)=>{cs.push(o);en.push(e)};
+    P({t:'text',side:c.final.side,fen:G.fen,arrows:[G.last],text:`<b>Gambit</b> = v zahájení schválně nabídneš pěšce (někdy i figuru), abys rychleji vyvinul figury a mohl útočit.<br><br><b>${c.title}</b> hraješ za <b>${w?'bílé':'černé'}</b>. Dáváš: ${d.give[0]}. Dostaneš: ${d.get[0]}.<br><br>Šipka na šachovnici ukazuje tah gambitu. Teď si tahy projdeme jeden po druhém.`},
+      {text:`A <b>gambit</b> means you offer a pawn (sometimes a piece) in the opening on purpose, to develop faster and attack.<br><br>You play the <b>${c.en}</b> as <b>${w?'White':'Black'}</b>. You give: ${d.give[1]}. You get: ${d.get[1]}.<br><br>The arrow on the board shows the gambit move. Now let us go through the moves one at a time.`});
+    P({t:'line',side:c.final.side,moves:sp(full,0),text:`<b>Tah po tahu.</b> Zahraj vždy tah, který svítí šipkou – pod šachovnicí se hned dozvíš, proč se hraje. Tahy soupeře se zahrají samy.`},
+      {moves:sp(full,1),text:`<b>Move by move.</b> Always play the move shown by the arrow – under the board you read at once why it is played. The opponent's moves are played for you.`});
+    P({t:'text',side:c.final.side,fen:A.fen,arrows:d.plan.a,text:`💡 <b>Jak dál – tvůj plán:</b> ${d.plan.t[0]}`},{text:`💡 <b>What next – your plan:</b> ${d.plan.t[1]}`});
+    P({t:'line',fen:D.fen,side:c.final.side,moves:sp(d.dec,0),text:`🤷 <b>A co když soupeř zahraje jinak?</b> ${d.dx[0]} Přehraj si to.`},
+      {moves:sp(d.dec,1),text:`🤷 <b>What if the opponent plays differently?</b> ${d.dx[1]} Play it through.`});
+    P({t:'quiz',side:c.final.side,fen:A.fen,text:d.q.t[0],opts:d.q.o.map(x=>x[0]),a:d.q.a,why:d.q.w[0]},{text:d.q.t[1],opts:d.q.o.map(x=>x[1]),why:d.q.w[1]});
+    P({t:'line',side:c.final.side,recall:1,moves:san(full),text:`🧠 <b>Teď zpaměti.</b> Zahraj celou variantu ještě jednou – tentokrát bez šipek. Když si nevzpomeneš, klepni na Nápověda.`},
+      {moves:san(full),text:`🧠 <b>Now from memory.</b> Play the whole line once more – this time without arrows. If you cannot remember, tap Hint.`});
+    P({t:'text',side:c.final.side,fen:G.fen,arrows:[G.last],text:`📌 <b>Zapamatuj si:</b><ul>${d.rem.map(x=>`<li>${x[0]}</li>`).join('')}</ul>Další lekce ve složce jdou víc do hloubky – a na konci tě čeká finále proti botovi.`},
+      {text:`📌 <b>Remember:</b><ul>${d.rem.map(x=>`<li>${x[1]}</li>`).join('')}</ul>The next lessons in this folder go deeper – and a final game against a bot waits at the end.`});
+    add({id,sbs:1,title:c.title+': krok po kroku',len:'long',lvl:d.lvl||1,tags:c.title.toLowerCase()+' krok po kroku začátek úvod pro začátečníky tah po tahu',desc:'Začni tady: gambit tah po tahu, u každého tahu vysvětlení proč.',steps:cs,
+      en:{title:c.en+': step by step',desc:'Start here: the gambit move by move, with the reason for every move.',tags:c.en.toLowerCase()+' step by step beginner intro start move by move',steps:en}});
+    c.lessons.unshift(id);c.sbs=1;c.get=d.get;
+  }
+  for(const d of TRAPS){
+    const c=COURSES.find(x=>x.id===d.c);if(!c)continue;
+    const id=c.req[0]+'_t',cs=[],en=[],P=(o,e)=>{cs.push(o);en.push(e)};let ok=true;
+    const G=run(c.final.moves),nt=d.t.length,np=d.p.length;
+    P({t:'text',side:c.final.side,fen:G&&G.fen,text:`🪤 V gambitech často rozhodne jediný nepozorný tah. Projdeme <b>${nt} ${nt<5?'typické pasti':'typických pastí'}</b> a pak tě čekají <b>${np} úlohy</b>. U každé pasti uvidíš, který tah byl chyba a jak ji potrestat.`},
+      {text:`🪤 In gambits a single careless move often decides the game. We will go through <b>${nt} typical traps</b>, then <b>${np} puzzles</b> wait for you. For every trap you will see which move was the mistake and how to punish it.`});
+    for(const t of d.t){const F=t.f?run(t.f):null;if((t.f&&!F)||!run(t.m,F&&F.fen)){ok=false;break}
+      const o={t:'line',side:t.s,moves:sp(t.m,0),text:t.x[0]};if(F)o.fen=F.fen;P(o,{moves:sp(t.m,1),text:t.x[1]})}
+    for(const p of d.p){const F=run(p.f);if(!F||!run(p.sol,F.fen)){ok=false;break}
+      const o={t:'puzzle',fen:F.fen,sol:p.sol,text:p.x[0]};if(p.mate)o.mate=1;if(p.mateIn)o.mateIn=p.mateIn;if(p.alt)o.alt=p.alt;P(o,{text:p.x[1]})}
+    if(!ok)continue;
+    add({id,trp:1,title:c.title+': typické pasti a chyby',len:'long',lvl:2,tags:c.title.toLowerCase()+' pasti chyby léčky trik',desc:`${nt} ${nt<5?'pasti':'pastí'}, které musíš znát, a ${np} úlohy na procvičení.`,steps:cs,
+      en:{title:c.en+': typical traps and mistakes',desc:`${nt} traps you must know and ${np} puzzles to practise.`,tags:c.en.toLowerCase()+' traps mistakes tricks',steps:en}});
+    c.lessons.push(id);c.trp=1;
+  }
+  /* původní lekce složek, které začínaly rovnou tahy/úlohou, dostanou úvodní krok „co tě čeká“ (česky i anglicky) */
+  for(const c of COURSES)for(const id of c.req){
+    const l=LESSONS.find(x=>x.id===id);if(!l||!l.steps.length||l.steps[0].t==='text'||l.steps[0].intro)continue;
+    const n=t=>l.steps.filter(s=>s.t===t).length,nl=n('line'),np=n('puzzle'),nq=n('quiz'),npl=n('play'),a=[],b=[];
+    if(nl){a.push(nl>1?`${nl}× přehraješ tahy podle šipek`:'přehraješ si tahy podle šipek');b.push(nl>1?`you replay ${nl} lines following the arrows`:'you replay the moves following the arrows')}
+    if(np){a.push(np>1?`vyřešíš ${np} úlohy`:'vyřešíš 1 úlohu');b.push(np>1?`you solve ${np} puzzles`:'you solve 1 puzzle')}
+    if(nq){a.push(nq>1?`odpovíš na ${nq} otázky`:'odpovíš na 1 otázku');b.push(nq>1?`you answer ${nq} questions`:'you answer 1 question')}
+    if(npl){a.push('dohraješ pozici proti počítači');b.push('you play a position out against the computer')}
+    const G=run(c.final.moves),E=[LESSONS_EN[id],l.en].filter(Boolean),ed=(E.find(e=>e.desc)||{}).desc||l.desc;
+    const st={t:'text',intro:1,side:c.final.side,text:`📌 <b>Co tě v téhle lekci čeká:</b> ${l.desc}<br><br>Postup: ${a.join(', ')}.`};if(G)st.fen=G.fen;
+    l.steps.unshift(st);E.forEach(e=>{if(e.steps)e.steps.unshift({text:`📌 <b>What this lesson is about:</b> ${ed}<br><br>How it goes: ${b.join(', ')}.`})});
+  }
+})();
 /* iterace 8d: Super těžké úlohy (★★★★★) – 3 lekce, všechny úlohy ověřené motorem (maty přesně N tahů bez kratšího matu, kombinace = nejlepší tah s odstupem) */
 const SUPER_LESSONS=[
 {id:'t_super1',cat:'tactics',sup:1,title:'Super těžké: mat třemi tahy',len:'long',lvl:5,tags:'super těžké úlohy mat třemi tahy oběť dámy oběť věže dvojitý šach tichý tah nevýhoda tahu réti nesmrtelná partie anderssen kombinace taktika hard',desc:'6 úloh pro mistry: oběti dámy, věže i střelce a jeden tichý tah.',steps:[
@@ -5436,7 +5962,7 @@ function renderHome(){
 function lessonRow(l,opt){
   opt=opt||{};const cf=!opt.num&&COURSE_OF[l.id]&&courseById(COURSE_OF[l.id]);
   return `<button class="lesson ${opt.next?'next':''}" data-lesson="${l.id}"><div class="ic ${opt.num?'num':''}">${opt.num||CATS[l.cat].ic}</div><div style="flex:1"><div class="t">${esc(lT(l,'title'))}</div><div class="d">${esc(lT(l,'desc'))}</div>
-   <div style="margin-top:5px"><span class="tag ${l.len}">${l.len==='short'?tr('⏱ krátká','⏱ short'):tr('📖 dlouhá','📖 long')}</span>${cf?`<span class="tag acc">📂 ${esc(cT(cf))}</span>`:`<span class="tag">${nN(CATS[l.cat])}</span>`}<span class="tag">${'★'.repeat(l.lvl)}</span>${opt.next&&!S.done[l.id]?`<span class="tag acc">▶ ${tr('další','next')}</span>`:''}</div></div>${S.done[l.id]?'<span class="done">✔</span>':''}</button>`;
+   <div style="margin-top:5px"><span class="tag ${l.len}">${l.len==='short'?tr('⏱ krátká','⏱ short'):tr('📖 dlouhá','📖 long')}</span>${cf?`<span class="tag acc">📂 ${esc(cT(cf))}</span>`:`<span class="tag">${nN(CATS[l.cat])}</span>`}<span class="tag">${'★'.repeat(l.lvl)}</span>${opt.num&&l.sbs?`<span class="tag start">🚩 ${tr('začni tady','start here')}</span>`:''}${opt.num&&l.trp?`<span class="tag acc">⭐ ${tr('navíc','bonus')}</span>`:''}${opt.next&&!S.done[l.id]?`<span class="tag acc">▶ ${tr('další','next')}</span>`:''}</div></div>${S.done[l.id]?'<span class="done">✔</span>':''}</button>`;
 }
 
 /* =========================================================
@@ -5451,12 +5977,49 @@ const cD=c=>S.lang==='en'&&c.descEn?c.descEn:c.desc;
 const courseById=id=>COURSES.find(c=>c.id===id);
 function courseHay(c){return norm([c.title,c.en,c.desc,c.descEn,'slozka folder gambit',...c.lessons.map(id=>{const l=LESSONS.find(x=>x.id===id);return l?lT(l,'title')+' '+l.title:''})].join(' '))}
 function courseState(c){const n=c.lessons.filter(id=>S.done[id]).length;const fin=!!(S.courses[c.id]&&S.courses[c.id].done);
-  return{n,all:n>=c.lessons.length,fin,done:fin,pct:(n+(fin?1:0))/(c.lessons.length+1)*100}}
+  /* 10a: finále odemykají „povinné“ lekce c.req (původní 3) – Krok po kroku a Pasti jsou navíc, ať nikdo o odemčené finále nepřijde */
+  const rq=c.req||c.lessons,rn=rq.filter(id=>S.done[id]).length;
+  return{n,rn,rq:rq.length,all:rn>=rq.length,fin,done:fin,pct:(n+(fin?1:0))/(c.lessons.length+1)*100}}
+/* ---------- 10a: náhled složky = pozice po tazích gambitu (final.moves přehrané motorem), výřez 5×5 kolem tahu gambitu / celá 8×8 ---------- */
+const _CPOS={},_CTH={};
+function coursePos(c){
+  if(c.id in _CPOS)return _CPOS[c.id];let r=null;
+  try{const g=new Chess(START_FEN);let last=null;for(const s of c.final.moves.split(' ')){const m=g.findSan(s);if(!m)throw 0;g.make(m);last=m}
+    if(last)r={b:Array.prototype.slice.call(g.b),from:last.from,to:last.to}}catch(e){r=null}
+  return _CPOS[c.id]=r}
+function courseThumb(c,big){
+  const P=coursePos(c);if(!P)return '';
+  const bsid=S.boardSet||'theme',ps=S.pieceSet||'classic',key=[c.id,bsid,ps,S.design,S.theme,big?1:0].join('|');
+  if(_CTH[key])return _CTH[key];
+  try{
+    const B=BOARDS.find(x=>x.id===bsid)||BOARDS[0],D=designPal(),L=B.l||D.sqL,Dk=B.d||D.sqD,flip=c.final.side==='b',n=big?8:5;
+    let r0=0,c0=0;
+    if(!big){r0=Math.max(0,Math.min(3,Math.round(((P.from>>4)+(P.to>>4))/2)-2));c0=Math.max(0,Math.min(3,Math.round(((P.from&7)+(P.to&7))/2)-2))}
+    const inW=s=>(s>>4)>=r0&&(s>>4)<r0+n&&(s&7)>=c0&&(s&7)<c0+n;
+    const xy=s=>{let r=(s>>4)-r0,f=(s&7)-c0;if(flip){r=n-1-r;f=n-1-f}return[f+.5,r+.5]};
+    let h='';
+    for(let dr=0;dr<n;dr++)for(let dc=0;dc<n;dc++){const r=r0+(flip?n-1-dr:dr),f=c0+(flip?n-1-dc:dc),sq=r*16+f,p=P.b[sq];
+      h+=`<i class="${(r+f)%2?'d':'l'}${sq===P.from||sq===P.to?' h':''}">${p?pieceHTML(p,ps):''}</i>`}
+    let ar='';
+    if(inW(P.from)&&inW(P.to)){const[x1,y1]=xy(P.from),[x2,y2]=xy(P.to),dx=x2-x1,dy=y2-y1,l=Math.hypot(dx,dy)||1,ex=x2-dx/l*.42,ey=y2-dy/l*.42,id='cah'+c.id+(big?'b':'');
+      ar=`<svg class="ca" viewBox="0 0 ${n} ${n}"><defs><marker id="${id}" markerWidth="3" markerHeight="3" refX="1.5" refY="1.5" orient="auto"><path d="M0 0 L3 1.5 L0 3Z" fill="#1f9d57"/></marker></defs><line x1="${x1}" y1="${y1}" x2="${ex}" y2="${ey}" stroke="#1f9d57" stroke-width="${big?.2:.17}" stroke-linecap="round" marker-end="url(#${id})"/></svg>`}
+    return _CTH[key]=`<div class="cth" style="--n:${n};--tl:${L};--td:${Dk}"><div class="g">${h}</div>${ar}</div>`;
+  }catch(e){return ''}
+}
+/* náhled + stav: ✔ u dokončené složky, jinak kroužek postupu */
+function courseThumbW(c,s,big){
+  const t=courseThumb(c,big);
+  if(!t)return big?`<div class="fic">${c.ic||'⚔️'}</div>`:`<div class="cthw"><div class="ic">📂<small>${c.ic||'⚔️'}</small></div></div>`;
+  const C=2*Math.PI*8,p=Math.max(0,Math.min(100,s.pct));
+  const ring=s.done?`<span class="cring ok">✔</span>`:p>0?`<span class="cring"><svg viewBox="0 0 22 22"><circle cx="11" cy="11" r="8" fill="none" stroke="var(--hair)" stroke-width="3"/><circle cx="11" cy="11" r="8" fill="none" stroke="var(--acc)" stroke-width="3" stroke-linecap="round" stroke-dasharray="${(C*p/100).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 11 11)"/></svg></span>`:'';
+  return `<div class="cthw ${big?'big':''}">${t}${ring}</div>`}
 /* bot pro finále: úroveň nejblíž tvému Elo (o kousek níž) */
 function courseBot(){let best={b:0,l:0,d:1e9};const t=S.elo-40;BOTS.forEach(b=>b.levels.forEach((e,l)=>{const d=Math.abs(e-t)+(e>S.elo?15:0);if(d<best.d)best={b:b.id,l,d}}));return best}
-function courseRow(c){const s=courseState(c);
-  return `<button class="lesson folder ${s.done?'fdone':''}" data-course="${c.id}"><div class="ic">📂<small>${c.ic||'⚔️'}</small></div><div style="flex:1;min-width:0"><div class="t">${esc(cT(c))}</div><div class="d">${esc(cD(c))}</div>
-   <div style="margin-top:5px"><span class="tag">📘 ${s.n}/${c.lessons.length} ${plx(c.lessons.length,'lekce','lekce','lekcí','lesson','lessons')}</span><span class="tag ${s.fin?'short':s.all?'acc':''}">🏁 ${s.fin?tr('finále ✔','final ✔'):s.all?tr('finále čeká!','final ready!'):tr('finále 🔒','final 🔒')}</span></div>${bar('c_'+c.id,s.pct)}</div>${s.done?'<span class="done">✔</span>':''}</button>`;
+function courseRow(c,i){const s=courseState(c);
+  /* 10a: místo ikony 📂 náhled pozice gambitu – líně (seznam je dlouhý), prvních pár hned */
+  const th=`<div class="cthb">${lazyHTML(()=>courseThumbW(c,s),typeof i==='number'&&i<6)}</div>`;
+  return `<button class="lesson folder ${s.done?'fdone':''}" data-course="${c.id}">${th}<div style="flex:1;min-width:0"><div class="t">${esc(cT(c))}</div><div class="d">${esc(cD(c))}</div>
+   <div style="margin-top:5px"><span class="tag">📘 ${s.n}/${c.lessons.length} ${plx(c.lessons.length,'lekce','lekce','lekcí','lesson','lessons')}</span><span class="tag ${s.fin?'short':s.all?'acc':''}">🏁 ${s.fin?tr('finále ✔','final ✔'):s.all?tr('finále čeká!','final ready!'):tr('finále 🔒','final 🔒')}</span></div>${bar('c_'+c.id,s.pct)}</div></button>`;
 }
 /* videa ke gambitům: jen odkaz na VYHLEDÁVÁNÍ YouTube (konkrétní videa neověříme) */
 function ytSearchURL(c){return 'https://www.youtube.com/results?search_query='+encodeURIComponent((c.en||c.title)+' chess explained').replace(/%20/g,'+')}
@@ -5465,13 +6028,24 @@ function videoCard(c,compact){
   if(compact)return `<div class="small muted" style="margin-top:10px">📺 ${tr('Video s vysvětlením','Video explanation')}: <b>${esc(c.en)}</b> · ${tr('potřebuješ internet','needs internet')}</div>${a}`;
   return `<div class="card"><h3 style="margin:0 0 4px">📺 ${tr('Video s vysvětlením','Video explanation')}</h3><div class="small muted">${tr(`Najde na YouTube videa o gambitu <b>${esc(c.en)}</b> (anglicky). Potřebuješ internet.`,`Finds YouTube videos about the <b>${esc(c.en)}</b>. Needs internet.`)}</div>${a}</div>`;
 }
+/* 10a: „Co se naučíš“ – poskládané z dat složky */
+const numMoves=s=>s.split(' ').map((m,i)=>(i%2?'':(i/2+1)+'.')+m).join(' ');
+const reqNums=c=>{const a=c.req.map(id=>c.lessons.indexOf(id)+1);return a.length>2&&a[a.length-1]-a[0]===a.length-1?a[0]+'–'+a[a.length-1]:a.join(', ')};
+function courseLearn(c){
+  const w=c.final.side==='w',it=[tr(`Tahy gambitu <b>${numMoves(c.final.moves)}</b> – jeden po druhém a proč se hrají`,`The gambit moves <b>${numMoves(c.final.moves)}</b> – one at a time, and why they are played`)];
+  if(c.get)it.push(tr(`Co za to ${w?'bílý':'černý'} dostane: ${c.get[0]}`,`What ${w?'White':'Black'} gets for it: ${c.get[1]}`));
+  if(c.sbs)it.push(tr('Co dělat, když soupeř gambit odmítne','What to do when the opponent declines'));
+  if(c.trp)it.push(tr('Typické pasti a chyby – na soupeře i na tebe','Typical traps and mistakes – for the opponent and for you'));
+  it.push(tr(`Finále: zahraješ gambit za ${w?'bílé':'černé'} proti botovi`,`The final: you play the gambit as ${w?'White':'Black'} against a bot`));
+  return `<div class="card" style="margin-top:14px"><h3 style="margin:0">🎯 ${tr('Co se naučíš','What you’ll learn')}</h3><ul class="clearn">${it.map(x=>`<li>${x}</li>`).join('')}</ul></div>`}
 function renderCourse(c){
   const s=courseState(c),side=c.final.side,cb=courseBot(),bot=BOTS[cb.b],e=bot.levels[cb.l];
   const nextId=c.lessons.find(id=>!S.done[id]);
   let h=topbar('📂 '+tr('Složka','Folder'));
   h+=`<button class="btn ghost sm" id="cBack" style="width:auto;margin:2px 0 8px">← ${tr('Zpět na gambity','Back to gambits')}</button>`;
-  h+=`<div class="card"><div class="chero"><div class="fic">${c.ic||'⚔️'}</div><div style="min-width:0"><h2 style="margin:0">${esc(cT(c))}</h2><div class="small muted" style="margin-top:3px">${esc(cD(c))}</div></div></div>
+  h+=`<div class="card"><div class="chero">${courseThumbW(c,s,1)}<div style="min-width:0"><h2 style="margin:0">${esc(cT(c))}</h2><div class="small muted" style="margin-top:3px">${esc(cD(c))}</div></div></div>
     ${bar('cc_'+c.id,s.pct,'margin-top:12px')}<div class="small muted" style="margin-top:5px">${tr('Lekce','Lessons')} ${s.n}/${c.lessons.length} · ${tr('Finále','Final')} ${s.fin?'✔':s.all?'⏳':'🔒'}</div></div>`;
+  h+=courseLearn(c);
   h+=`<div class="sechead">${pc('b')} ${tr('LEKCE – POPOŘADĚ','LESSONS – IN ORDER')}</div>`;
   c.lessons.forEach((id,i)=>{const l=LESSONS.find(x=>x.id===id);if(l)h+=lessonRow(l,{num:i+1,next:id===nextId})});
   h+=videoCard(c);
@@ -5479,7 +6053,7 @@ function renderCourse(c){
   h+=`<div class="card finalcard ${s.all?'':'locked'}"><h3 style="margin:0 0 6px">${s.all?'⚔️':'🔒'} ${tr('Finálová partie','Final game')}</h3>
     <div class="small">${tr(`Zahraj <b>${esc(cT(c))}</b> proti botovi za ${side==='w'?'bílé':'černé'}. Na začátku musíš zahrát přesně tahy gambitu, pak se hraje normálně. Vyhraj nebo uhraj remízu!`,`Play the <b>${esc(cT(c))}</b> against a bot as ${side==='w'?'White':'Black'}. You must play the exact gambit moves first, then the game goes on normally. Win or draw!`)}</div>
     <div class="botcard" style="margin-top:10px"><div class="av" style="width:58px;height:70px">${avatarSVG(bot.look)}</div><div style="flex:1"><b>${bot.name}</b> · ${tr('úroveň','level')} ${cb.l+1}<div class="small muted">${e} Elo – ${tr('podle tvého Elo','matched to your Elo')} (${S.elo})</div>${eloChips(e)}</div></div>
-    ${s.all?`<button class="btn" id="cFinal" style="margin-top:10px">${s.fin?tr('🔁 Zahrát finále znovu','🔁 Play the final again'):tr('⚔️ Hrát finále','⚔️ Play the final')}</button>`:`<div class="small muted" style="margin-top:10px">🔒 ${tr(`Odemkne se po dokončení všech ${c.lessons.length} lekcí (${s.n}/${c.lessons.length}).`,`Unlocks after you finish all ${c.lessons.length} lessons (${s.n}/${c.lessons.length}).`)}</div>`}
+    ${s.all?`<button class="btn" id="cFinal" style="margin-top:10px">${s.fin?tr('🔁 Zahrát finále znovu','🔁 Play the final again'):tr('⚔️ Hrát finále','⚔️ Play the final')}</button>`:`<div class="small muted" style="margin-top:10px">🔒 ${c.req?tr(`Odemkne se po lekcích ${reqNums(c)} (hotovo ${s.rn}/${s.rq}). Lekce „Krok po kroku“ je nejlepší začátek.`,`Unlocks after lessons ${reqNums(c)} (${s.rn}/${s.rq} done). “Step by step” is the best place to start.`):tr(`Odemkne se po dokončení všech ${c.lessons.length} lekcí (${s.n}/${c.lessons.length}).`,`Unlocks after you finish all ${c.lessons.length} lessons (${s.n}/${c.lessons.length}).`)}</div>`}
     ${s.fin?`<div class="small" style="color:var(--good);margin-top:8px">✔ ${tr('Složka dokončená!','Folder complete!')}</div>`:''}</div>`;
   app.innerHTML=h;
   $('#cBack').onclick=()=>{U.course=null;render();window.scrollTo(0,0)};
@@ -5496,7 +6070,7 @@ function renderLearn(){
    <div class="chips">${[['all',tr('Všechny délky','Any length')],['short',tr('⏱ Krátké','⏱ Short')],['long',tr('📖 Dlouhé','📖 Long')]].map(([k,n])=>`<button class="chip ${S.lenPref===k?'on':''}" data-len="${k}">${n}</button>`).join('')}</div>
    <div id="list"></div>`;
   app.innerHTML=h;
-  const list=()=>{
+  const list=()=>{lazyReset();
     const q=norm(U.learnQ.trim()),words=q?q.split(/\s+/):[];
     const gamb=U.learnCat==='all'||U.learnCat==='gambits';
     let arr=LESSONS.filter(l=>(U.learnCat==='all'||l.cat===U.learnCat)&&(S.lenPref==='all'||l.len===S.lenPref)&&(!q||words.every(w=>lessonHay(l).includes(w))));
@@ -5507,7 +6081,7 @@ function renderLearn(){
     const fHTML=folders.length?`<div class="sechead">📂 ${tr('SLOŽKY GAMBITŮ','GAMBIT FOLDERS')} · ${fdone}/${folders.length}</div>`+folders.map(courseRow).join(''):'';
     let body='';
     if(q)body=fHTML+(arr.length&&folders.length?`<div class="sechead">${pc('b')} ${tr('LEKCE','LESSONS')}</div>`:'')+arr.map(lessonRow).join('');
-    else if(U.learnCat==='gambits')body=`<div class="small muted" style="margin:4px 2px 0">${tr('Každý gambit má svou složku: 3 lekce a na konci finálovou partii s botem.','Every gambit has its own folder: 3 lessons and a final game against a bot.')}</div>`+fHTML;
+    else if(U.learnCat==='gambits')body=`<div class="small muted" style="margin:4px 2px 0">${tr('Každý gambit má svou složku: začni lekcí „Krok po kroku“, pak další lekce a na konci finálová partie s botem.','Every gambit has its own folder: start with “Step by step”, then more lessons and a final game against a bot.')}</div>`+fHTML;
     else{const gi=LESSONS.filter(l=>!l.crs).findIndex(l=>l.cat==='gambits');let put=false;
       let sh=0;arr.forEach(l=>{if(!put&&LESSONS.indexOf(l)>gi&&gi>=0){body+=fHTML;put=true}if(l.sup&&!sh){sh=1;body+=`<div class="sechead">💀 ${tr('SUPER TĚŽKÉ ÚLOHY','SUPER HARD PUZZLES')} · ★★★★★</div>`}body+=lessonRow(l)});if(!put)body+=fHTML}
     const cnt=!arr.length&&folders.length?`${folders.length} ${plx(folders.length,'složka','složky','složek','folder','folders')} · ${tr('hotovo','done')} ${fdone}`:`${arr.length} ${plx(arr.length,'lekce','lekce','lekcí','lesson','lessons')} · ${tr('hotovo','done')} ${done}`+(folders.length?` · ${folders.length} ${plx(folders.length,'složka','složky','složek','folder','folders')}`:'');
@@ -5515,6 +6089,7 @@ function renderLearn(){
       +`<div class="card"><h3>📺 ${tr('Chceš víc?','Want more?')}</h3><div class="small muted">${tr('Šachová videa na YouTube (anglicky, potřebuješ internet):','Chess videos on YouTube (needs internet):')}</div><a href="https://www.youtube.com/@GothamChess" target="_blank" rel="noopener" class="btn sec sm" style="margin-top:10px;text-decoration:none">GothamChess – Levy Rozman ↗</a></div>`;
     $('#list').querySelectorAll('[data-lesson]').forEach(b=>b.onclick=()=>startLesson(b.dataset.lesson));
     $('#list').querySelectorAll('[data-course]').forEach(b=>b.onclick=()=>{U.course=b.dataset.course;render();window.scrollTo(0,0)});
+    lazyBind($('#list'));
   };
   list();
   $('#q').oninput=e=>{U.learnQ=e.target.value;list()};
@@ -5529,10 +6104,12 @@ let LS=null;
 function parseLine(str){const out=[];const re=/\{([^}]*)\}|(\S+)/g;let m;while((m=re.exec(str))){if(m[1]!==undefined){if(out.length)out[out.length-1].note=m[1]}else out.push({san:m[2]})}return out}
 function startLesson(id){
   const l=LESSONS.find(x=>x.id===id);LS={l,i:0};U.screen='lesson';_barPrev.ls=0;$('#nav').style.display='none';setupStep();window.scrollTo(0,0);
+  if(!S.lhelp)setTimeout(()=>{if(LS&&!S.lhelp)lessonHelp(1)},350);  // 10a: úplně první lekce = krátké vysvětlení, jak lekce fungují
 }
 function setupStep(){
   const st=lStep(LS.l,LS.i);  // s anglickým textem, je-li S.lang==="en"
-  Object.assign(LS,{st,g:null,moves:null,p:0,wrongs:0,hint:null,wrong:-1,last:null,msg:'',mt:'',ok:false,picked:null,userMoves:0,busy:false});
+  Object.assign(LS,{st,g:null,moves:null,p:0,wrongs:0,hint:null,wrong:-1,last:null,msg:'',mt:'',ok:false,picked:null,userMoves:0,busy:false,mine:'',shown:0});
+  if(LS.i===0)LS.side=null;if((st.t==='text'||st.t==='quiz')&&st.side)LS.side=st.side;  // 10a: natočení šachovnice u textu/kvízu (jinak podle minulého kroku nebo strany na tahu)
   if(st.fen||st.t==='line'||st.t==='puzzle'||st.t==='play')LS.g=new Chess(st.fen||START_FEN);
   if(st.t==='line'){LS.moves=parseLine(st.moves);LS.side=st.side||'w'}
   if(st.t==='puzzle'){LS.moves=st.sol.split(' ').map(s=>({san:s}));LS.side=LS.g.turn}
@@ -5544,22 +6121,33 @@ function setupStep(){
 }
 function renderLesson(){
   const st=LS.st,l=LS.l,n=l.steps.length;enter('L'+l.id+LS.i);
-  let h=`<div class="top"><button class="iconbtn" id="xl">✕</button><div style="flex:1;margin:0 12px">${bar("ls",LS.i/n*100)}</div><span class="small muted">${LS.i+1}/${n}</span></div>`;
-  h+=`<div class="small muted">${CATS[l.cat].ic} ${esc(lT(l,'title'))}</div>`;
-  if(st.text)h+=`<div class="say">${st.text}</div>`;
-  if(LS.g)h+=`<div class="boardwrap" id="bw"></div>`;
+  let h=`<div class="top"><button class="iconbtn" id="xl">✕</button><div style="flex:1;margin:0 12px">${bar("ls",LS.i/n*100)}</div><button class="iconbtn" id="lhelp" aria-label="${tr('Nápověda k lekcím','Lesson help')}" style="font-weight:800">?</button></div>`;
+  const sideOn=LS.side&&(st.t==='line'||st.t==='puzzle'||st.t==='play');
+  h+=`<div class="lmeta"><span class="lt">${CATS[l.cat].ic} ${esc(lT(l,'title'))}</span><span class="ls">${sideOn?`<i class="sd ${LS.side}"></i>${tr('hraješ za '+(LS.side==='w'?'bílé':'černé'),'you are '+(LS.side==='w'?'White':'Black'))} · `:''}${tr('Krok','Step')} ${LS.i+1} ${tr('z','of')} ${n}</span></div>`;
+  /* 10a: jakmile se v „line“ začne táhnout, úvodní text se schová – ať je pod šachovnicí vidět vysvětlení tahu bez rolování */
+  if(st.text&&!(st.t==='line'&&LS.userMoves>0))h+=`<div class="say">${st.text}</div>`;
+  h+=lsGuide();
+  /* 10a: v kroku „line“ svítí tah, který má hráč zahrát (šipka + pole); u „recall“ až po nápovědě / 2 chybách */
+  let lhint=LS.hint,larr=st.t==='text'||st.t==='quiz'?st.arrows:null;
+  if(st.t==='line'&&!LS.ok&&!LS.busy&&LS.g.turn===LS.side&&LS.moves[LS.p]){const e=LS.g.findSan(LS.moves[LS.p].san);
+    if(e&&(!st.recall||LS.hint)){lhint=[e.from,e.to];larr=[sqName(e.from)+sqName(e.to)]}}
+  if(LS.g)h+=`<div class="boardwrap${st.t==='line'?' lpulse':''}" id="bw"></div>`;
   if(st.t==='quiz'){h+=st.opts.map((o,i)=>`<button class="opt ${LS.picked===i?(i===st.a?'on':''):''}" data-qi="${i}" style="${LS.picked===i?(i===st.a?'border-color:var(--good)':'border-color:var(--bad)'):''}">${esc(o)}</button>`).join('')}
   if(LS.msg){const nm=LS.msg!==LS._shown;LS._shown=LS.msg;h+=`<div class="say ${LS.mt} ${nm?"anim":""}">${LS.msg}</div>`}
   h+=`<div class="row" style="margin-top:8px">`;
-  if(!LS.ok&&(st.t==='line'||st.t==='puzzle'||st.t==='play'))h+=`<button class="btn sec" id="hintB">💡 ${tr('Nápověda','Hint')}</button>`;
+  if(!LS.ok&&(st.t==='puzzle'||st.t==='play'||(st.t==='line'&&st.recall)))h+=`<button class="btn sec" id="hintB">💡 ${tr('Nápověda','Hint')}</button>`;
+  if(!LS.ok&&(st.t==='line'||st.t==='puzzle'))h+=`<button class="btn sec" id="showB">▶ ${tr('Ukaž mi to','Show me')}</button>`;
   if(!LS.ok&&st.t==='play')h+=`<button class="btn sec" id="rstB">↺ ${tr('Znovu','Retry')}</button>`;
   if(LS.ok)h+=`<button class="btn pop" id="nextB">${LS.i===n-1?(l.daily?tr("Hotovo 🎉","Done 🎉"):tr("Dokončit lekci 🎉","Finish lesson 🎉")):tr('Pokračovat →','Continue →')}</button>`;
   h+='</div>';
   setAppKeep(h,'#bw');
   $('#xl').onclick=()=>{LS=null;U.screen=null;render()};
+  $('#lhelp').onclick=()=>lessonHelp();
+  if($('#showB'))$('#showB').onclick=lsShow;
   if(LS.g){
     const flip=(LS.side||LS.g.turn)==='b';
-    LS.ctl=boardCtl($('#bw'),{g:LS.g,flip,arrows:st.t==='text'||(st.t==='quiz')?st.arrows:null,last:LS.last,hint:LS.hint,wrong:LS.wrong,
+    $('#bw').classList.toggle('lpulse',st.t==='line');
+    LS.ctl=boardCtl($('#bw'),{g:LS.g,flip,arrows:larr,last:LS.last,hint:lhint,wrong:LS.wrong,
       mySide:()=>(!LS.ok&&!LS.busy&&(st.t==='line'||st.t==='puzzle'||st.t==='play'))?LS.side:null,onMove:lsMove});
   }
   app.querySelectorAll('[data-qi]').forEach(b=>b.onclick=()=>{if(LS.ok)return;const i=+b.dataset.qi;LS.picked=i;
@@ -5574,8 +6162,11 @@ function autoPlay(){
   if(LS.p>=LS.moves.length){stepSolved();return}
   if(LS.g.turn===LS.side)return;
   const m=LS.g.findSan(LS.moves[LS.p].san);if(!m){console.warn('Chybný tah v lekci',LS.l.id,LS.moves[LS.p].san);LS.ok=true;renderLesson();return}
+  const ow=LS.st.t==='line'?mvWords(LS.g,m):'';
   LS.g.make(m);sfxMove(LS.g,m);LS.last=m;const note=LS.moves[LS.p].note;LS.p++;
-  if(note){LS.msg='💬 '+note;LS.mt=''}
+  /* 10a: v „line“ zůstane vidět i tvůj poslední tah s vysvětlením (LS.mine) a pod ním odpověď soupeře slovy */
+  if(LS.st.t==='line'){LS.msg=(LS.mine||'')+`<div class="lmv opp">💬 <b>${tr('Soupeř','Opponent')}: ${ow}</b>${note?' – '+note:''}</div>`;LS.mine='';LS.mt=''}
+  else if(note){LS.msg='💬 '+note;LS.mt=''}
   if(LS.p>=LS.moves.length){stepSolved();return}
   renderLesson();
 }
@@ -5592,13 +6183,19 @@ function lsMove(m){
   let ok=cl(san)===cl(exp.san)||(st.alt&&LS.p===0&&st.alt.map(cl).includes(cl(san)));
   if(!ok&&st.mate&&LS.p===LS.moves.length-1){g.make(m);ok=g.inCheck()&&g.moves().length===0;g.undo()}
   if(!ok){
-    LS.wrongs++;LS.wrong=m.to;vib();
-    LS.msg=LS.wrongs>=2?tr('❌ Ještě ne. Zeleně jsem ti ukázal správný tah.','❌ Not yet. The correct move is shown in green.'):tr('❌ Tenhle tah to není. Zkus to znovu.','❌ That is not the move. Try again.');LS.mt='bad';
-    if(LS.wrongs>=2){const e=g.findSan(exp.san);if(e)LS.hint=[e.from,e.to]}
+    LS.wrongs++;LS.wrong=m.to;vib();const e=g.findSan(exp.san);
+    /* 10a: v „line“ řekni, co se čeká (figura + pole); u „recall“ napoprvé jen figuru */
+    if(st.t==='line'&&e)LS.msg='🤔 '+tr('To není ono – ','Not quite – ')+mvWant(g,e,!st.recall||LS.wrongs>=2)+(LS.wrongs>=2?tr(' Správný tah svítí zeleně.',' The right move glows green.'):tr(' Zkus to znovu.',' Try again.'));
+    else LS.msg=LS.wrongs>=2?tr('🤔 Ještě ne. Zeleně jsem ti ukázal správný tah – nebo klepni na „Ukaž mi to“.','🤔 Not yet. The correct move is shown in green – or tap “Show me”.'):tr('🤔 Tenhle tah to není. Zkus najít lepší.','🤔 That is not the move. Look for a better one.');
+    LS.mt='bad';
+    if(LS.wrongs>=2&&e)LS.hint=[e.from,e.to];
     renderLesson();setTimeout(()=>{if(LS){LS.wrong=-1;LS.ctl&&(LS.ctl.o.wrong=-1,LS.ctl.draw())}},600);return;
   }
+  const myW=st.t==='line'?mvWords(g,m):'';if(st.t==='line')LS.userMoves++;
   g.make(m);sfxMove(g,m);LS.last=m;LS.p++;LS.wrongs=0;LS.hint=null;
-  LS.msg=exp.note?'✅ '+exp.note:tr('✅ Správně!','✅ Correct!');LS.mt='good';
+  if(st.t==='line'){LS.mine=`<div class="lmv">✅ <b>${LS.shown?tr('Ukázka','Shown'):tr('Ty','You')}: ${myW}</b>${exp.note?`<span class="why"><b>${tr('Proč','Why')}:</b> ${exp.note}</span>`:''}</div>`;LS.msg=LS.mine}
+  else LS.msg=exp.note?'✅ '+exp.note:tr('✅ Správně!','✅ Correct!');
+  LS.shown=0;LS.mt='good';
   if(LS.p>=LS.moves.length){stepSolved();return}
   LS.busy=true;renderLesson();setTimeout(()=>{if(!LS)return;LS.busy=false;autoPlay()},650);
 }
@@ -5628,9 +6225,101 @@ function mateStepMove(m){
 function stepSolved(){
   if(LS.ok)return;LS.ok=true;
   if(LS.st.t==='puzzle'){S.st.puzzles++;save();sfxEnd('win')}
-  if(!LS.msg||LS.mt!=='good'||LS.st.t==='line'){const last=LS.moves[LS.moves.length-1];LS.msg=tr('🎉 Hotovo!','🎉 Done!')+(last.note?' '+last.note:'');LS.mt='good'}
+  if(LS.st.t==='line'){LS.msg=(LS.msg||'')+`<div class="lmv">🎉 ${tr('Tahy máš za sebou – klepni na Pokračovat.','That is the whole line – tap Continue.')}</div>`;LS.mine='';LS.mt='good'}
+  else if(!LS.msg||LS.mt!=='good'){const last=LS.moves[LS.moves.length-1];LS.msg=tr('🎉 Hotovo!','🎉 Done!')+(last.note?' '+last.note:'');LS.mt='good'}
   renderLesson();
 }
+/* ---------- iterace 10a: pokyny v lekci, tah slovy, „Ukaž mi to“, nápověda k lekcím, slovníček ---------- */
+const PCN={cs:{p:['pěšec','pěšcem'],n:['jezdec','jezdcem'],b:['střelec','střelcem'],r:['věž','věží'],q:['dáma','dámou'],k:['král','králem']},
+  en:{p:'pawn',n:'knight',b:'bishop',r:'rook',q:'queen',k:'king'}};
+const mvCastle=(g,m)=>g.b[m.from].toLowerCase()==='k'&&Math.abs((m.from&7)-(m.to&7))===2;
+/* tah slovy („pěšec z e2 na e4“); g = pozice PŘED tahem */
+function mvWords(g,m){
+  const t=g.b[m.from].toLowerCase(),f=sqName(m.from),to=sqName(m.to),en=S.lang==='en';
+  if(mvCastle(g,m)){const sh=(m.to&7)>(m.from&7);return en?`${sh?'short':'long'} castling (king ${f} → ${to})`:`${sh?'malá':'velká'} rošáda (král z ${f} na ${to})`}
+  const cap=!!g.b[m.to]||(t==='p'&&(m.from&7)!==(m.to&7));
+  let s=en?`${PCN.en[t]} from ${f} ${cap?'takes on':'to'} ${to}`:`${PCN.cs[t][0]} z ${f} ${cap?'bere na':'na'} ${to}`;
+  if(m.promo){const pt=m.promo.toLowerCase();s+=en?` and becomes a ${PCN.en[pt]}`:` a promění se (${PCN.cs[pt][0]})`}
+  return s}
+/* „hledáme tah jezdcem na f3“ */
+function mvWant(g,m,full){
+  const t=g.b[m.from].toLowerCase(),to=sqName(m.to),en=S.lang==='en';
+  if(mvCastle(g,m))return en?'we want castling.':'hledáme rošádu.';
+  return en?`we want a ${PCN.en[t]} move${full?' to '+to:''}.`:`hledáme tah ${PCN.cs[t][1]}${full?' na '+to:''}.`}
+function lsShow(){
+  if(!LS||LS.ok||LS.busy||!LS.moves||LS.g.turn!==LS.side||!LS.moves[LS.p])return;
+  const e=LS.g.findSan(LS.moves[LS.p].san);if(!e)return;if(LS.ctl)LS.ctl.clear();LS.shown=1;lsMove(e)}
+function lsGuide(){
+  const st=LS.st,T=st.t,w=LS.side==='w',sd=tr(w?'bílého':'černého',w?'White':'Black');let ic='📖',t='',sub='',me=0;
+  if(T==='text')t=LS.i===LS.l.steps.length-1?tr('Přečti si to a dokonči lekci','Read this and finish the lesson'):tr('Přečti si to a klepni na Pokračovat','Read this, then tap Continue');
+  else if(T==='quiz'){ic=LS.ok?'✅':'❓';t=LS.ok?tr('Správně! Klepni na Pokračovat','Correct! Tap Continue'):tr('Vyber správnou odpověď','Pick the right answer');me=!LS.ok}
+  else if(LS.ok){ic='✅';t=tr('Hotovo! Klepni na Pokračovat','Done! Tap Continue')}
+  else if(T==='line'){
+    const mine=LS.g.turn===LS.side&&!LS.busy,exp=LS.moves[LS.p],m=mine&&exp&&LS.g.findSan(exp.san);
+    if(!m){ic='👀';t=tr('Sleduj: teď táhne soupeř…','Watch: the opponent is moving…')}
+    else if(st.recall&&!LS.hint){ic='🧠';me=1;t=tr(`Teď ty, zpaměti: zahraj další tah za ${sd}`,`Your turn, from memory: play the next move for ${sd}`);sub=tr('Nevíš? Klepni na Nápověda nebo Ukaž mi to.','Stuck? Tap Hint or Show me.')}
+    else{ic='👉';me=1;t=tr('Teď ty: zahraj ','Your turn: play ')+`<b>${mvWords(LS.g,m)}</b>`;sub=tr('Klepni na figuru, která svítí, a pak na cílové pole (ukazuje ho šipka).','Tap the glowing piece, then the target square (the arrow points to it).')}
+  }
+  else if(T==='puzzle'){ic='🧩';const own=Math.ceil(st.sol.split(' ').length/2),mt=/#$/.test(st.sol)||st.mate;
+    if(LS.busy||LS.g.turn!==LS.side){t=tr('Soupeř odpovídá…','The opponent replies…')}
+    else{me=1;
+      if(st.mateIn){t=tr(`Najdi mat za ${sd}`,`Find the checkmate for ${sd}`);sub=st.mateIn===1?tr('Cíl: mat jedním tahem.','Goal: mate in one move.'):tr(`Cíl: dát mat nejpozději ${st.mateIn}. tahem.`,`Goal: checkmate in ${st.mateIn} moves at most.`)}
+      else if(mt){t=tr(`Najdi mat za ${sd}`,`Find the checkmate for ${sd}`);sub=own>1?tr(`Cíl: mat ${own}. tahem (soupeř mezitím odpovídá).`,`Goal: mate in ${own} moves (the opponent replies in between).`):tr('Cíl: mat jedním tahem.','Goal: mate in one move.')}
+      else{t=tr(`Najdi správný tah za ${sd}`,`Find the right move for ${sd}`);sub=tr('Co přesně hledáš, je napsáno nahoře.','What exactly to look for is written above.')+(own>1?tr(` Řešení má ${own} ${pl(own,'tvůj tah','tvoje tahy','tvých tahů')} – soupeř mezitím odpovídá.`,` The solution has ${own} of your moves – the opponent replies in between.`):'')}}
+  }
+  else if(T==='play'){ic='♟';me=!LS.busy;t=tr(`Dohraj to proti počítači za ${sd}`,`Play it out against the computer as ${sd}`);
+    sub=st.goal==='promote'?tr(`Cíl: doveď pěšce do dámy${st.limit?` (nejvýš ${st.limit} tahů)`:''}.`,`Goal: promote your pawn to a queen${st.limit?` (${st.limit} moves at most)`:''}.`):tr(`Cíl: dej mat${st.limit?` nejvýš ${st.limit} tahy`:''}.`,`Goal: checkmate${st.limit?` within ${st.limit} moves`:''}.`)}
+  return `<div class="lguide ${me?'me':''}"><span class="gi">${ic}</span><div class="gt">${t}${sub?`<small>${sub}</small>`:''}</div></div>`}
+const LHELP=[
+ ['👆','Klepni na figuru, pak na pole','Tap a piece, then a square','Figurou netáhneš prstem. Nejdřív na ni <b>klepni</b> – ukážou se tečky, kam může. Pak klepni na pole, kam má jít.','You do not drag pieces. <b>Tap</b> a piece first – dots show where it can go. Then tap the square you want.'],
+ ['➡️','Šipka a zelená pole ukazují tah','Arrows and green squares show the move','Nad šachovnicí je vždy napsané, co máš teď udělat. Když svítí <b>zelená šipka</b>, zahraj přesně ten tah. Po tahu se pod šachovnicí dozvíš, <b>proč</b> se hraje.','Above the board you always see what to do now. When a <b>green arrow</b> glows, play exactly that move. After the move you read <b>why</b> it is played.'],
+ ['💡','Nevíš? Nápověda a „Ukaž mi to“','Stuck? Hint and “Show me”','<b>💡 Nápověda</b> rozsvítí správný tah. <b>▶ Ukaž mi to</b> ho zahraje za tebe. Chyba nevadí – nic se neodečítá. Tlačítko <b>?</b> nahoře tohle okno otevře znovu a je v něm i <b>slovníček</b>.','<b>💡 Hint</b> lights up the right move. <b>▶ Show me</b> plays it for you. Mistakes cost nothing. The <b>?</b> button at the top reopens this window and also holds the <b>glossary</b>.']];
+function lessonHelp(first){
+  let k=0;const o=modal('','lhm'),box=o.querySelector('.modal');
+  if(!S.lhelp){S.lhelp=1;save()}
+  const draw=()=>{const c=LHELP[k];
+    box.innerHTML=`<div class="small muted" style="letter-spacing:.08em;font-weight:800">${tr('JAK FUNGUJÍ LEKCE','HOW LESSONS WORK')} · ${k+1}/${LHELP.length}</div><div class="big" style="margin:14px 0 8px">${c[0]}</div><h3>${tr(c[1],c[2])}</h3><p class="lhp">${tr(c[3],c[4])}</p>
+      <div class="lhd">${LHELP.map((x,i)=>`<i class="${i===k?'on':''}"></i>`).join('')}</div>
+      <div class="row">${k>0?`<button class="btn sec" id="lhP" style="flex:0 0 auto;width:auto">←</button>`:''}<button class="btn" id="lhN">${k<LHELP.length-1?tr('Další →','Next →'):tr('Rozumím 👍','Got it 👍')}</button></div>
+      <button class="btn ghost sm" id="lhG" style="margin-top:10px">📖 ${tr('Slovníček šachových slov','Glossary of chess words')}</button>${first?'':`<div><button class="btn ghost sm" id="lhX" style="margin-top:2px">${tr('Zavřít','Close')}</button></div>`}`;
+    box.querySelector('#lhN').onclick=()=>{if(k<LHELP.length-1){k++;draw()}else o.remove()};
+    if(k>0)box.querySelector('#lhP').onclick=()=>{k--;draw()};
+    box.querySelector('#lhG').onclick=()=>{o.remove();glossary()};
+    if(!first)box.querySelector('#lhX').onclick=()=>o.remove()};
+  draw();return o}
+const GLOSS=[
+ ['Gambit','Gambit','V zahájení schválně nabídneš pěšce (někdy i figuru), abys rychleji vyvinul figury a mohl útočit.','You offer a pawn (sometimes a piece) in the opening on purpose to develop faster and attack.'],
+ ['Protigambit','Countergambit','Gambit, kterým odpovídá černý – často na gambit bílého.','A gambit played by Black – often as an answer to White’s gambit.'],
+ ['Přijatý / odmítnutý gambit','Accepted / declined gambit','Přijatý = soupeř nabízeného pěšce vezme. Odmítnutý = nevezme a hraje jinak.','Accepted = the opponent takes the offered pawn. Declined = he does not and plays something else.'],
+ ['Vývin','Development','Dostat figury ze základní řady na dobrá pole. Kdo je vyvinutý dřív, může útočit.','Getting pieces off the back rank to good squares. Whoever develops first can attack.'],
+ ['Tempo','Tempo','Jeden tah = jedno tempo. „Získat tempo“ = udělat užitečný tah a přitom soupeře donutit k ústupu.','One move = one tempo. “Gaining a tempo” = making a useful move while forcing the opponent to retreat.'],
+ ['Centrum (střed)','Centre','Pole e4, d4, e5, d5. Figury ve středu dosáhnou všude – proto se o něj bojuje.','The squares e4, d4, e5, d5. Pieces in the centre reach everywhere – that is why both sides fight for it.'],
+ ['Oběť','Sacrifice','Schválně dáš materiál (pěšce, figuru), protože za to dostaneš něco cennějšího – útok, mat.','You give up material on purpose because you get something better – an attack or mate.'],
+ ['Kompenzace','Compensation','To, co máš za obětovaný materiál: vývin, střed, útok, otevřené linie.','What you get for the sacrificed material: development, centre, attack, open lines.'],
+ ['Iniciativa','Initiative','Ty hrozíš, soupeř se jen brání. Kdo má iniciativu, určuje, co se na šachovnici děje.','You make threats and the opponent only defends. The side with the initiative runs the game.'],
+ ['Materiál','Material','Součet figur: pěšec 1, jezdec 3, střelec 3, věž 5, dáma 9.','The sum of the pieces: pawn 1, knight 3, bishop 3, rook 5, queen 9.'],
+ ['Rošáda','Castling','Král skočí o dvě pole k věži a věž ho přeskočí. Schová krále a zapojí věž.','The king jumps two squares towards a rook and the rook hops over. It hides the king and activates the rook.'],
+ ['Šach','Check','Král je napadený a musí se hned zachránit.','The king is attacked and must be saved at once.'],
+ ['Mat','Checkmate','Král je v šachu a nemá žádnou záchranu. Konec partie.','The king is in check with no way out. The game is over.'],
+ ['Vazba','Pin','Figura se nemůže (nebo nechce) pohnout, protože za ní stojí cennější figura.','A piece cannot (or should not) move because a more valuable piece stands behind it.'],
+ ['Vidlička','Fork','Jedna figura napadne dvě věci najednou – jednu z nich soupeř ztratí.','One piece attacks two things at once – the opponent loses one of them.'],
+ ['Dvojitý útok','Double attack','Jeden tah vytvoří dvě hrozby zároveň.','One move creates two threats at the same time.'],
+ ['Odtažný šach','Discovered check','Figura uhne a šach dá ta, která stála za ní.','A piece moves away and the piece behind it gives check.'],
+ ['Výměna','Exchange (trade)','Vezmeš figuru a soupeř ti vezme stejně cennou.','You take a piece and the opponent takes one of the same value.'],
+ ['Kvalita','The exchange','Rozdíl mezi věží a lehkou figurou. „Vyhrát kvalitu“ = získat věž za jezdce nebo střelce.','The difference between a rook and a minor piece. “Winning the exchange” = getting a rook for a knight or bishop.'],
+ ['Lehká a těžká figura','Minor and major piece','Lehké figury jsou jezdec a střelec, těžké věž a dáma.','Minor pieces are the knight and bishop; major pieces are the rook and queen.'],
+ ['Otevřený sloupec','Open file','Sloupec bez pěšců – dálnice pro věže.','A file with no pawns – a highway for rooks.'],
+ ['Diagonála','Diagonal','Šikmá řada polí. Po ní chodí střelec a dáma.','A slanted line of squares. Bishops and queens travel along it.'],
+ ['Slabé pole f7 / f2','Weak square f7 / f2','Pěšec vedle krále, kterého na začátku hlídá jen král. Častý cíl gambitů.','The pawn next to the king, guarded only by the king at the start. A common target in gambits.'],
+ ['Past','Trap','Tah, který vypadá jako chyba, ale když soupeř „návnadu“ vezme, prohraje.','A move that looks like a mistake – if the opponent takes the bait, he loses.'],
+ ['Hrubka','Blunder','Velká chyba, která ztrácí figuru nebo partii.','A big mistake that loses a piece or the game.'],
+ ['Fianchetto','Fianchetto','Střelec na g2/b2 (g7/b7) za pěšcem – míří přes celou šachovnici.','A bishop on g2/b2 (g7/b7) behind a pawn – it aims across the whole board.'],
+ ['Volný pěšec','Passed pawn','Pěšec, kterému v cestě do dámy nestojí žádný soupeřův pěšec.','A pawn with no enemy pawn able to stop it on its way to promotion.'],
+ ['Hlavní varianta','Main line','Nejčastější a nejlépe prověřené tahy daného zahájení.','The most common and best-tested moves of an opening.']];
+function glossary(){
+  const o=modal(`<h3 style="margin:0 0 2px">📖 ${tr('Slovníček','Glossary')}</h3><div class="small muted">${tr('Slova, která potkáš v lekcích','Words you meet in the lessons')}</div>
+    <div class="gll">${GLOSS.map(x=>`<div class="gl"><b>${tr(x[0],x[1])}</b>${tr(x[2],x[3])}</div>`).join('')}</div><button class="btn" id="glX">${tr('Zavřít','Close')}</button>`,'glm');
+  o.querySelector('#glX').onclick=()=>o.remove();return o}
 function playStepMove(m){
   const st=LS.st,g=LS.g;g.make(m);sfxMove(g,m);LS.last=m;LS.hint=null;LS.userMoves++;
   if(st.goal==='promote'&&m.promo){LS.ok=true;LS.msg=tr('🎉 Pěšec je v dámě! Výborně.','🎉 The pawn became a queen! Well done.');LS.mt='good';renderLesson();return}
@@ -6654,6 +7343,7 @@ function renderProfile(){
     <div class="dgrid">${DESIGNS.map(d=>{const p=d[S.theme==='light'?'l':'d'];return `<button class="dsw ${S.design===d.id?'on':''}" data-design="${d.id}"><i style="background:repeating-conic-gradient(rgba(255,255,255,.07) 0 25%,transparent 0 50%) 0 0/14px 14px,linear-gradient(150deg,${p.hero1},${p.hero2})"><em style="background:repeating-conic-gradient(${p.sqD} 0 25%,${p.sqL} 0 50%) 0 0/11px 11px"></em><b style="background:${p.acc}"></b></i>${tr(d.n,d.en)}</button>`}).join('')}</div>
     <div class="sect">${tr('Ikona aplikace','App icon')}</div>
     <div class="dgrid icgrid">${APP_ICONS.map(ic=>`<button class="dsw ${(S.appIcon||'king')===ic.id?'on':''}" data-appicon="${ic.id}"><span class="icprev">${lazyHTML(()=>ic.svg)}</span>${tr(ic.n,ic.en)}</button>`).join('')}</div>
+    <div class="small muted" style="margin-top:10px;line-height:1.45">📱 ${iconHintTxt()}</div>
 <div class="setrow"><span>${tr('Figurky a šachovnice','Pieces & boards')}</span><button class="btn sec sm" onclick="U.tab='wardrobe';U.slot='pieces';render();window.scrollTo(0,0)">${tr('Vybrat','Choose')} ♞</button></div>
     <div class="sect">${tr('Hráč','Player')}</div>
     <div class="setrow"><span>${tr('Jméno','Name')}</span><button class="btn sec sm" id="ren">${esc(S.name)} ✎</button></div>
@@ -6670,7 +7360,7 @@ function renderProfile(){
   if($('#perfT'))$('#perfT').onclick=()=>{S.perf=!perfOn();save();applyTheme();renderProfile()};
   app.querySelectorAll('[data-anim]').forEach(b=>b.onclick=()=>{S.anim=b.dataset.anim;save();applyTheme();renderProfile()});
   bindReminder();if($('#sndT'))$('#sndT').onclick=()=>{S.sound=S.sound===false;save();renderProfile();if(S.sound)sfxKnock(curMat(),{vol:.7})};
-  app.querySelectorAll('[data-appicon]').forEach(b=>b.onclick=()=>{S.appIcon=b.dataset.appicon;save();setAppIcons();renderProfile();toast(tr('✅ Ikona změněna','✅ Icon changed'))});
+  app.querySelectorAll('[data-appicon]').forEach(b=>b.onclick=()=>{S.appIcon=b.dataset.appicon;save();setAppIcons();renderProfile();if(MF_OK||IS_STANDALONE)toast('✅ '+tr('Ikona změněna','Icon changed')+'<br><span style="font-weight:500;font-size:13px">📱 '+iconHintTxt()+'</span>',9000);else toast(tr('✅ Ikona změněna','✅ Icon changed'))});
   app.querySelectorAll('[data-ach]').forEach(b=>b.onclick=()=>{const a=ACHS.find(x=>x.id===b.dataset.ach);
     toast(S.ach[a.id]?`${a.ic} ${esc(nN(a))}<br><span class="small muted">✅ ${tr('Získáno','Earned')} – ${esc(aD(a))}</span>`:`🔒 ${esc(nN(a))}<br><span class="small muted">${tr('Jak získat','How to earn')}: ${esc(aD(a))}${a.p?' ('+Math.min(Math.floor(a.p(S)[0]),a.p(S)[1])+' / '+a.p(S)[1]+')':''}</span>`,3000)});
   $('#pAv').onclick=()=>{U.tab='wardrobe';render();window.scrollTo(0,0)};
@@ -6722,6 +7412,29 @@ function bindReminder(){
     o.querySelector('#f').onclick=()=>{try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/calendar'}));a.download='simple-chess-pripominka.ics';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);toast(tr('📥 Otevři soubor ze Stažených','📥 Open the file from Downloads'))}catch(e){toast(tr('Stahování tady nejde – použij Kopírovat nebo Google Kalendář','Download does not work here – use Copy or Google Calendar'))}};
   };
 }
+/* ---------- 10b: manifest pro „Přidat na plochu“ (Android Chrome) ----------
+   Android si ikonu zástupce zapeče ve chvíli, kdy se apka přidává na plochu – pozdější změna v Nastavení ji nezmění.
+   Proto se pro zvolenou ikonu skládá manifest (data: adresa, ikony 192 a 512 px „any“ + „maskable“ vykreslené přes canvas)
+   a ikona 192 px se ukládá do localStorage, aby malý manifest byl na místě hned při dalším načtení (skript v <head>). Jen na http(s) mimo claude.ai. */
+const MF_OK=(()=>{try{return /^https?:$/.test(location.protocol)&&!IN_CLAUDE}catch(e){return false}})();
+const MF_KEY='simplechess_icon';
+const IS_STANDALONE=(()=>{try{return (window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true}catch(e){return false}})();
+function iconPNG(img,size,bg,pad){const c=document.createElement('canvas');c.width=c.height=size;const x=c.getContext('2d');x.fillStyle=bg;x.fillRect(0,0,size,size);const p=Math.round(size*(pad||0));x.drawImage(img,p,p,size-2*p,size-2*p);return c.toDataURL('image/png')}
+function setManifest(ic,img){
+  if(!MF_OK)return;
+  try{
+    const P=designPal(),base=location.origin+location.pathname,scope=base.slice(0,base.lastIndexOf('/')+1);
+    const a192=iconPNG(img,192,ic.bg),a512=iconPNG(img,512,ic.bg),m192=iconPNG(img,192,ic.bg,.1),m512=iconPNG(img,512,ic.bg,.1);
+    const mf={name:'Simple Chess',short_name:'Simple Chess',id:base,start_url:base,scope,display:'standalone',orientation:'portrait',background_color:P.bg,theme_color:P.bg,lang:S.lang==='en'?'en':'cs',
+      icons:[{src:a192,sizes:'192x192',type:'image/png',purpose:'any'},{src:a512,sizes:'512x512',type:'image/png',purpose:'any'},{src:m192,sizes:'192x192',type:'image/png',purpose:'maskable'},{src:m512,sizes:'512x512',type:'image/png',purpose:'maskable'}]};
+    const href='data:application/manifest+json;charset=utf-8,'+encodeURIComponent(JSON.stringify(mf));
+    let l=document.getElementById('mflink');if(!l){l=document.createElement('link');l.rel='manifest';l.id='mflink';document.head.appendChild(l)}
+    l.href=href;
+    /* do úložiště jen malá ikona 192 px (≈ 90 kB) – z ní si skript v <head> při příštím načtení hned složí malý manifest; plný (s 512 px) ho pak nahradí */
+    try{const pack=JSON.stringify({id:ic.id,bg:P.bg,p192:a192});if(pack.length<300000)localStorage.setItem(MF_KEY,pack);else localStorage.removeItem(MF_KEY)}catch(e){}
+  }catch(e){}
+}
+const iconHintTxt=()=>tr('Ikona na ploše telefonu se nastaví ve chvíli, kdy si apku na plochu přidáš – později se sama nezmění. Jak ji změnit: 1) vyber ikonu tady, 2) odeber starou ikonu z plochy, 3) v Chromu ⋮ → „Přidat na plochu“ znovu.','The home-screen icon is set at the moment you add the app – it does not change by itself later. To change it: 1) pick the icon here, 2) remove the old icon from the home screen, 3) in Chrome ⋮ → “Add to Home screen” again.');
 /* ---------- ikonka aplikace (favicon + ikona na plochu iPhonu) ---------- */
 function setAppIcons(){
   const ic=APP_ICONS.find(i=>i.id===S.appIcon)||APP_ICONS[0];ICON_SVG=ic.svg;
@@ -6731,7 +7444,8 @@ function setAppIcons(){
     img.onload=()=>{try{const c=document.createElement('canvas');c.width=c.height=180;const x=c.getContext('2d');
       x.fillStyle=ic.bg;x.fillRect(0,0,180,180);x.drawImage(img,0,0,180,180);$('#touchicon').href=c.toDataURL('image/png');
       // PNG 192 px pro Android Chrome („Přidat na plochu“ bere největší ikonu)
-      const c2=document.createElement('canvas');c2.width=c2.height=192;const y=c2.getContext('2d');y.fillStyle=ic.bg;y.fillRect(0,0,192,192);y.drawImage(img,0,0,192,192);$('#favpng').href=c2.toDataURL('image/png')}catch(e){}};
+      const c2=document.createElement('canvas');c2.width=c2.height=192;const y=c2.getContext('2d');y.fillStyle=ic.bg;y.fillRect(0,0,192,192);y.drawImage(img,0,0,192,192);$('#favpng').href=c2.toDataURL('image/png')}catch(e){}
+      setManifest(ic,img)};
     img.src=uri;
   }catch(e){}
 }
@@ -7237,7 +7951,7 @@ window.addEventListener('online',()=>{if(!U.screen&&U.tab==='match')renderMatch(
 window.addEventListener('offline',()=>{if(!U.screen&&U.tab==='match')renderMatch()});
 
 /* ---------- start ---------- */
-window.__app={MT,MT_CHAT,MT_DBG,mtSend,mtRecv,mtProbe,mtDcLost,mtRtcClose,mtGen,mtNorm,mtFmt,mtBoot,mtAvail,mtLook,mtName,mtTopics,mtEnd,mtPersist,mtJoin,mtOpen,renderMatch,P_DBG,ENG,engWorker,engCancel,botMoveA,bestMoveA,searchRootA,perftA,perft,save,saveNow,perfOn,tcCur,tcNorm,tcLabel,clkFmt,clkLeft,clkFlag,clkTick,drawBoard,renderWardrobe,renderLearn,avatarSVG,FACE_VB,POSE_VB,mateFind,mateDefFails,mateDefense,isMated,botChatAfter,openName,chatLine,renderHome,renderProfile,get S(){return S},cElo,MATS,BOARD_MAT,sfxKnock,sfxMove,sfxEnd,sfxNote,sfxOffline,musWin,musLose,musDraw,musStop,curMat,tmParts,tmShort,tmBreakHTML,tmGet,tmFmt,CHAT,botSay,logGame,tN,condInfo,XST,renderPlay,botTurn,userGameMove,checkEnd,setRisky,get RISKY(){return RISKY},IDB,quickBackupBar,restoreModal,COURSES,COURSE_LESSONS,COURSE_OF,startCourseGame,courseState,endGame,U,render,botCfg,searchRoot,evaluate,DESIGNS,BOARDS,PIECESETS,ACHS,TITLES,RANKS,setDesign,applyTheme,eloDelta,rankUpModal,Chess,LESSONS,LESSONS_EN,ITEMS,BOTS,botMove,bestMove,parseLine,startLesson,startGame,checkRewards,lStep,lT,setLang,STORE_OK,get G(){return G},get LS(){return LS}};
+window.__app={SBS,TRAPS,parseLine,lessonHelp,glossary,courseThumb,coursePos,mvWords,lsShow,MT,MT_CHAT,MT_DBG,mtSend,mtRecv,mtProbe,mtDcLost,mtRtcClose,mtGen,mtNorm,mtFmt,mtBoot,mtAvail,mtLook,mtName,mtTopics,mtEnd,mtPersist,mtJoin,mtOpen,renderMatch,P_DBG,ENG,engWorker,engCancel,botMoveA,bestMoveA,searchRootA,perftA,perft,save,saveNow,perfOn,tcCur,tcNorm,tcLabel,clkFmt,clkLeft,clkFlag,clkTick,drawBoard,renderWardrobe,renderLearn,avatarSVG,FACE_VB,POSE_VB,mateFind,mateDefFails,mateDefense,isMated,botChatAfter,openName,chatLine,renderHome,renderProfile,get S(){return S},cElo,MATS,BOARD_MAT,sfxKnock,sfxMove,sfxEnd,sfxNote,sfxOffline,musWin,musLose,musDraw,musStop,curMat,tmParts,tmShort,tmBreakHTML,tmGet,tmFmt,CHAT,botSay,logGame,tN,condInfo,XST,renderPlay,botTurn,userGameMove,checkEnd,setRisky,get RISKY(){return RISKY},IDB,quickBackupBar,restoreModal,COURSES,COURSE_LESSONS,COURSE_OF,startCourseGame,courseState,endGame,U,render,botCfg,searchRoot,evaluate,DESIGNS,BOARDS,PIECESETS,ACHS,TITLES,RANKS,setDesign,applyTheme,eloDelta,rankUpModal,Chess,LESSONS,LESSONS_EN,ITEMS,BOTS,botMove,bestMove,parseLine,startLesson,startGame,checkRewards,lStep,lT,setLang,STORE_OK,get G(){return G},get LS(){return LS}};
 document.body.insertAdjacentHTML('beforeend',PIECE_DEFS);
 setAppIcons();
 render();
