@@ -958,6 +958,54 @@ body:not(.perf):not(.anim0):not(.anim1) #bw.lpulse .sq.hint:after{animation:hint
 .clearn{margin:10px 0 0;padding-left:20px;font-size:14px;line-height:1.45}
 .clearn li{margin:3px 0}
 .tag.start{background:var(--acc);color:var(--accT)}
+/* =========================================================
+   ITERACE 10c – šatník: sekce vedle náhledu, lišta dlaždic kategorií s obrázkem, stavy věcí (✓ / zámek + postup / Nové)
+   ========================================================= */
+.wst{position:sticky;top:0;z-index:6;margin:0 -18px;padding:8px 18px 4px;background:var(--bg)}
+.wst:after{content:"";position:absolute;left:0;right:0;top:100%;height:10px;background:linear-gradient(var(--bg),transparent);pointer-events:none}
+.wtop{display:flex;gap:12px;align-items:stretch}
+.avatarbox.wprev{width:82px;height:102px;flex:none;border-radius:20px;box-shadow:0 0 0 2.5px var(--acc)}
+.wsec{flex:1;min-width:0;display:grid;grid-template-rows:repeat(4,1fr);gap:2px}
+.wsb{display:flex;align-items:center;gap:7px;padding:0 10px 0 14px;border-radius:11px;background:none;border:0;color:var(--muted);font:inherit;font-size:13.5px;font-weight:700;text-align:left;position:relative;min-height:24px}
+.wsb b{flex:1;min-width:0;font-weight:inherit;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wsb .wc{font-size:11px;opacity:.85;font-variant-numeric:tabular-nums}
+.wsb.on{background:var(--surf2);color:var(--text)}
+.wsb:before{content:"";position:absolute;left:4px;top:6px;bottom:6px;width:3px;border-radius:2px;background:var(--acc);transform:scaleY(0);transition:transform .16s ease-out}
+.wsb.on:before{transform:none}
+.wdot{width:7px;height:7px;border-radius:50%;background:#ff4d5e;flex:none}
+.wrailw{margin:7px -18px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 18px,#000 calc(100% - 18px),transparent);mask-image:linear-gradient(90deg,transparent,#000 18px,#000 calc(100% - 18px),transparent)}
+.wrail{display:flex;gap:6px;overflow-x:auto;padding:2px 18px 4px;scroll-snap-type:x proximity;scroll-padding:0 18px;scrollbar-width:none;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+.wrail::-webkit-scrollbar{display:none}
+.wt{flex:1 0 62px;max-width:112px;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;gap:3px;padding:5px 2px 6px;border-radius:16px;background:none;border:0;color:var(--muted);font:inherit;position:relative}
+.wtp{width:46px;height:46px;border-radius:14px;overflow:hidden;background:var(--surf2);display:block;flex:none;position:relative;transition:box-shadow .16s ease-out}
+.wtp>svg,.wtp .lz{width:100%;height:100%;display:block}
+.wt.on{color:var(--text);background:var(--surf2)}
+.wt.on .wtp{box-shadow:0 0 0 2px var(--acc)}
+.wtn{font-size:10.5px;font-weight:700;line-height:1.15;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.wtc{font-size:9.5px;font-weight:700;opacity:.7;line-height:1;font-variant-numeric:tabular-nums}
+.wt .wdot{position:absolute;top:3px;left:calc(50% + 17px);box-shadow:0 0 0 2px var(--bg)}
+.wtk{display:grid;place-items:center;width:100%;height:100%}
+.wtk .pc.s{width:86%;height:86%;filter:none}.wtk .pc:not(.s){font-size:30px;line-height:1}
+.wtbd.mini.boardwrap{padding:3px;width:100%;height:100%;aspect-ratio:1}
+.wtbd .board{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));border-radius:4px}
+.wref{position:absolute;width:0;height:0;overflow:hidden}
+.whd{display:flex;align-items:baseline;gap:10px;margin:10px 2px 9px;font-size:12.5px;color:var(--muted);line-height:1.3}
+.whd span{flex:1}.whd b{flex:none;color:var(--text);font-size:12.5px;font-variant-numeric:tabular-nums}
+.item.on:after{content:"✓";position:absolute;top:5px;right:5px;width:19px;height:19px;border-radius:50%;background:var(--acc);color:var(--accT);font-size:12px;font-weight:900;line-height:19px;text-align:center;box-shadow:0 1px 4px rgba(0,0,0,.4);z-index:2}
+.item .nw,.trow .nw{position:absolute;top:5px;left:5px;z-index:2;font-size:9px;font-weight:800;line-height:1;padding:3px 6px;border-radius:8px;background:#1f9d57;color:#fff;box-shadow:0 1px 4px rgba(0,0,0,.35)}
+.trow .nw.st{position:static;flex:none;font-size:10px}
+.item .lk{position:absolute;top:5px;left:5px;z-index:2;font-size:9.5px;font-weight:800;line-height:1;padding:3px 6px 3px 4px;border-radius:8px;background:rgba(0,0,0,.66);color:#fff;white-space:nowrap}
+.item .lp{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.2);z-index:2}
+.item .lp i{display:block;height:100%;background:var(--acc);transform-origin:0 50%}
+.item.cosm .lp{bottom:auto;top:calc(100% - 30px)}
+.item.locked .nm{opacity:.8}
+.item.locked svg{filter:grayscale(1) brightness(.62)}
+.item.cosm.locked .board{filter:grayscale(.85) brightness(.66)}
+body.perf .item.locked svg{filter:none;opacity:.42}
+body.perf .item.cosm.locked .board{filter:none;opacity:.5}
+body.perf .wrailw{-webkit-mask-image:none;mask-image:none}
+body.anim0 .wsb:before,body.anim0 .wtp{transition:none}
+@media (max-height:520px){.wst{position:static}}
 </style>
 
 </head>
@@ -5209,30 +5257,28 @@ const PIECESETS=[
  {id:'jade',n:'Nefrit a onyx',en:'Jade & onyx',cond:'l25'},
  {id:'candy',n:'Bonbonové',en:'Candy',cond:'a:puzzles20'}
 ];
-/* pixelové figurky 11×12 (# = výplň; obrys a odlesk se dopočítají) */
+/* pixelové figurky 16×17 (iterace 10c; # = výplň, x = tmavá vnitřní kresba; obrys, odlesk a stín se dopočítají, řady stejné barvy se slučují) */
 const PIX={
- p:['...........','....###....','...#####...','...#####...','....###....','...#####...','....###....','....###....','...#####...','..#######..','.#########.','.#########.'],
- r:['...........','.##.###.##.','.#########.','.#########.','..#######..','...#####...','...#####...','...#####...','...#####...','..#######..','.#########.','.#########.'],
- n:['...........','....##.....','...####....','..######...','.###.####..','.########..','.....####..','....#####..','...######..','..#######..','.#########.','.#########.'],
- b:['.....#.....','....###....','...##.##...','...#.###...','...#####...','....###....','.....#.....','....###....','...#####...','..#######..','.#########.','.#########.'],
- q:['.#...#...#.','.#..###..#.','.##.###.##.','.#########.','..#######..','..#######..','...#####...','...#####...','..#######..','..#######..','.#########.','.#########.'],
- k:['.....#.....','....###....','.....#.....','..#######..','.#########.','.#########.','..#######..','...#####...','...#####...','..#######..','.#########.','.#########.']
+ p:['................','................','................','......####......','.....######.....','....########....','....########....','....########....','.....######.....','......####......','....########....','.....######.....','.....######.....','....########....','...##########...','..############..','..############..'],
+ r:['................','.###.######.###.','.###.######.###.','.##############.','.##############.','..xxxxxxxxxxxx..','...##########...','...####x#####...','...xxxxxxxxxx...','...##x####x##...','...xxxxxxxxxx...','...####x#####...','...##########...','..############..','..xxxxxxxxxxxx..','.##############.','.##############.'],
+ n:['................','.....#..#.......','.....######.....','....#####x##....','...#######x##...','..##x######x#...','.###########x#..','.############x..','.####..######x#.','..##..########..','.....#########..','....##########..','....#########...','...##########...','..xxxxxxxxxxxx..','.##############.','.##############.'],
+ b:['.......##.......','.......##.......','......####......','.....######.....','....#####x##....','....####x###....','....###x####....','....########....','.....######.....','....xxxxxxxx....','......####......','......####......','.....######.....','....########....','..xxxxxxxxxxxx..','.##############.','.##############.'],
+ q:['.#..#..##..#..#.','.#..#..##..#..#.','.##.##.##.##.##.','.##.########.##.','.##############.','..############..','..############..','...xxxxxxxxxx...','...##########...','....########....','.....######.....','.....######.....','....########....','....########....','..xxxxxxxxxxxx..','.##############.','.##############.'],
+ k:['.......##.......','.....######.....','.....######.....','.......##.......','..####.##.####..','.##############.','.##############.','.##############.','..xxxxxxxxxxxx..','...##########...','....########....','.....######.....','.....######.....','....########....','..xxxxxxxxxxxx..','.##############.','.##############.']
 };
 const PIX_CACHE={};
 function pixelSVG(t,w){
   const k=t+w;if(PIX_CACHE[k])return PIX_CACHE[k];
-  const g=PIX[t],H=g.length,W=g[0].length,on=(x,y)=>y>=0&&y<H&&x>=0&&x<W&&g[y][x]==='#',s=5,ox=4.5,oy=2;
-  const [fl,ol,hi,sh]=w?['#f6f6f2','#1a1a1a','#ffffff','#c9c9c0']:['#34344a','#f0f0f0','#5a5a78','#1c1c28'];
-  let o='',f='';
-  for(let y=-1;y<=H;y++)for(let x=-1;x<=W;x++){
-    const R=(c)=>`<rect x="${ox+x*s}" y="${oy+y*s}" width="${s+.05}" height="${s+.05}" fill="${c}"/>`;
-    if(on(x,y))f+=R(!on(x,y-1)||!on(x-1,y)?hi:!on(x,y+1)||!on(x+1,y)?sh:fl);
-    else if(on(x-1,y)||on(x+1,y)||on(x,y-1)||on(x,y+1))o+=R(ol);
-  }
-  return PIX_CACHE[k]=o+f;
+  const g=PIX[t],H=g.length,W=g[0].length,on=(x,y)=>y>=0&&y<H&&x>=0&&x<W&&g[y][x]!=='.',s=3,ox=5,oy=3.4;
+  const [fl,ol,hi,sh,dx]=w?['#f3f0e4','#1a1a1a','#ffffff','#b9b5a2','#77735f']:['#3a3a54','#ececf4','#6c6c92','#1e1e2c','#a4a4cc'];
+  const col=(x,y)=>on(x,y)?(g[y][x]==='x'?dx:!on(x,y-1)||!on(x-1,y)?hi:!on(x,y+1)||!on(x+1,y)?sh:fl):(on(x-1,y)||on(x+1,y)||on(x,y-1)||on(x,y+1))?ol:'';
+  let o='';
+  for(let y=-1;y<=H;y++){let x=-1;while(x<=W){const c=col(x,y);if(!c){x++;continue}let n=1;while(x+n<=W&&col(x+n,y)===c)n++;
+    o+=`<rect x="${ox+x*s}" y="${+(oy+y*s).toFixed(1)}" width="${n*s+.06}" height="${s+.06}" fill="${c}"/>`;x+=n}}
+  return PIX_CACHE[k]=o;
 }
 /* oči kreslených figurek: [x,y] (jezdec jedno oko) */
-const TOON_EYES={p:[[29,22.2],[35,22.2]],r:[[28,18.4],[36,18.4]],n:[[24.6,21]],b:[[29,24.6],[35,24.6]],q:[[28.6,28.2],[35.4,28.2]],k:[[28.4,24],[35.6,24]]};
+const TOON_EYES={p:[[29,20.4],[35,20.4]],r:[[28,17.6],[36,17.6]],n:[[25.4,22.4]],b:[[29,22.6],[35,22.6]],q:[[28.6,28.6],[35.4,28.6]],k:[[28.4,24.4],[35.6,24.4]]};
 const FLAT_D={
   p:'<circle cx="32" cy="21" r="9"/><path d="M23 49 L27 31 H37 L41 49Z"/>',
   r:'<path d="M18 49 V19 H24.5 V25 H29 V19 H35 V25 H39.5 V19 H46 V49Z"/>',
@@ -5242,102 +5288,173 @@ const FLAT_D={
   k:'<path d="M29.5 5 H34.5 V10 H39.5 V15 H34.5 V20 H29.5 V15 H24.5 V10 H29.5Z"/><path d="M19 45 C12 33 20 21 32 25 C44 21 52 33 45 45Z"/><path d="M19 45 H45 V49 H19Z"/>',
   base:'<rect x="14" y="48" width="36" height="8" rx="3"/>'
 };
+/* ploché figurky: výřezy (kreslí se barvou obrysu) */
+const FLAT_CUT={
+  p:'M26.4 31H37.6',
+  r:'M22 30H42M32 36V43',
+  n:'M26.6 19.4h.01M21 27.6L24.4 26.4',
+  b:'M36 17.6L30 25.6M25.6 37.4H38.4',
+  q:'M23.6 40.4H40.4M32 22.6v.01',
+  k:'M21.6 40.4H42.4M32 30v6'
+};
 /* styl sady: [výplň bílé, obrys bílé, výplň černé, obrys černé, tloušťka, záře] */
 const PSTYLE={
-  classic:['url(#pgW)','#1b1b1b','url(#pgB)','#000',2.2],
+  classic:['url(#pgW)','#1b1b1b','url(#pgB)','#000',2.1],
   flat:['#f7f7f4','#3a3a3a','#3b3b40','#141416',1.8],
   wood:['url(#pwW)','#6b4520','url(#pwB)','#1f0e04',2],
-  neon:['#eafcff','#18d8f5','#22102e','#ff4fd8',2.6,1],
-  metal:['url(#pmW)','#4a4f58','url(#pmB)','#3d2800',2],
-  royal:['url(#prW)','#5a4310','url(#prB)','#c9a23a',2.2],
-  cartoon:['#fffaf0','#262626','#45406a','#111018',3.2],
-  marble:['url(#pMaW)','#6d6a62','url(#pMaB)','#0c0c0e',2],
-  glass:['url(#pGlW)','#4f7099','url(#pGlB)','#a9cbff',2],
+  neon:['#d6faff','#12c8e6','#2a0f33','#ff4fd8',2.2,1],
+  metal:['url(#pmW)','#444a54','url(#pmB)','#4a3000',2],
+  royal:['url(#prW)','#5a4310','url(#prB)','#12061f',2.1],
+  cartoon:['#fffaf0','#262626','#5a5290','#14121f',3],
+  marble:['url(#pMaW)','#6d6a62','url(#pMaB)','#0c0c0e',1.9],
+  glass:['url(#pGlW)','#4f7099','url(#pGlB)','#9ec4ff',1.8],
   bronze:['url(#pBzW)','#7a4a1c','url(#pBzB)','#140a03',2],
-  gem:['url(#pGeW)','#6a0a20','url(#pGeB)','#071447',2],
-  oak:['url(#pOkW)','#5a3814','url(#pOkB)','#1a0c03',2.8],
-  chrome:['url(#pChW)','#4a525e','url(#pChB)','#000',2],
-  ivory:['url(#pIvW)','#6b5a3a','url(#pIvB)','#000',2],
-  synth:['#ffe6f6','#ff3fb4','#0d1640','#3fa2ff',2.6,1],
-  shadow:['#f4f4f0','#f4f4f0','#121214','#121214',1.2],
-  jade:['url(#pJdW)','#1f6b42','url(#pJdB)','#000',2],
-  candy:['url(#pCaW)','#c94a86','url(#pCaB)','#2b1648',2.4]
+  gem:['url(#pGeW)','#6a0a20','url(#pGeB)','#071447',1.9],
+  oak:['url(#pOkW)','#4a2c0e','url(#pOkB)','#170a02',2.6],
+  chrome:['url(#pChW)','#3a424e','url(#pChB)','#000',1.9],
+  ivory:['url(#pIvW)','#7a6238','url(#pIvB)','#000',1.8],
+  synth:['url(#pSyW)','#ff2fa8','url(#pSyB)','#3fb4ff',2.2,1],
+  shadow:['#f4f4f0','#f4f4f0','#17171a','#17171a',1.2],
+  jade:['url(#pJdW)','#1b5e3a','url(#pJdB)','#000',1.9],
+  candy:['url(#pCaW)','#c2417e','url(#pCaB)','#2b1648',2.3]
+};
+const GLY={k:'♚',q:'♛',r:'♜',b:'♝',n:'♞',p:'♟'};
+/* figurky na šachovnici (iterace 10c): soustružené siluety složené z dílů – podstavec, tělo, hlava (PD2) + prstence a límce (PRING, kreslí se navrch);
+   obrys každého dílu dělá vnitřní kresbu. Díly jsou JEDNOU v PIECE_DEFS (<g id="pS-n"> tvar, pR prstence, pD kresba, pA stíny pod límci, pH odlesky)
+   a každá figura je jen pár <use> → krátký řetězec, žádné kolize id. PIECE_D zůstává jen pro malé ikonky v UI (pc()). */
+const _PL='<path d="M15.6 57.6V54.7C15.6 52.9 17 52 18.8 52H45.2C47 52 48.4 52.9 48.4 54.7V57.6Z"/>',_RG='<rect x="18.4" y="47.8" width="27.2" height="4.6" rx="2.3"/>',
+  _SK='<path d="M26.4 38.2C26.6 42.4 24.8 45.6 21.8 48.4H42.2C39.2 45.6 37.4 42.4 37.6 38.2Z"/>',_CL='<rect x="22" y="34.4" width="20" height="4.2" rx="2.1"/>';
+const PRING={
+ p:'<rect x="20.2" y="47.8" width="23.6" height="4.6" rx="2.3"/><rect x="24" y="29.5" width="16" height="3.9" rx="1.95"/>',
+ r:_RG+'<rect x="22.4" y="22.6" width="19.2" height="3.9" rx="1.95"/>',
+ n:_RG,
+ b:_RG+'<rect x="23.2" y="34.3" width="17.6" height="3.9" rx="1.95"/><rect x="25.8" y="31.4" width="12.4" height="3.3" rx="1.65"/>',
+ q:_RG+_CL,
+ k:_RG+_CL
+};
+const PD2={
+ foot:'',
+ p:'<path d="M17.6 57.6V54.7C17.6 52.9 19 52 20.8 52H43.2C45 52 46.4 52.9 46.4 54.7V57.6Z"/><path d="M28.6 32.6C28.9 39.4 26.6 44.4 22.6 48.4H41.4C37.4 44.4 35.1 39.4 35.4 32.6Z"/><circle cx="32" cy="21.4" r="8.3"/>',
+ r:_PL+'<path d="M25 25.4C25.4 34 24.4 42 21.8 48.4H42.2C39.6 42 38.6 34 39 25.4Z"/><path d="M19.2 8.8H24.6V12.4H29.2V8.8H34.8V12.4H39.4V8.8H44.8V18.6C44.8 21.4 43 23.4 40.4 23.4H23.6C21 23.4 19.2 21.4 19.2 18.6Z"/>',
+ n:_PL+'<path d="M30 14.6L31.6 8.6C31.9 7.5 33.3 7.4 33.8 8.5L36 14.4Z"/><path d="M23 48.4C22.6 41.4 25.6 36.4 30.8 32.6C27.8 32.8 24.8 34 22.4 35.6C20.6 36.8 18.2 36.4 17.2 34.6L15.8 31.8C15.1 30.3 15.4 28.6 16.6 27.4C19.8 24.2 23 20.8 25.4 17.2L26 10.2C26.1 8.9 27.6 8.4 28.5 9.3L32.4 13.4C42.4 14.4 48.8 22.6 48 33C47.6 38.6 45.8 43.6 45.6 48.4Z"/><path d="M32 13.2C42.2 14 49 22.4 48.2 33C47.9 37.6 46.6 41.8 46 46L42.8 45.2L44.2 41L41.4 39.6L43.6 35.2L40.6 33.6L42.6 29.2L39.4 27.6L41 23.4L37.6 22L38.2 18.2L34.6 17.6Z"/>',
+ b:_PL+'<path d="M27.6 37.6C27.9 42 25.8 45.6 22.2 48.4H41.8C38.2 45.6 36.1 42 36.4 37.6Z"/><path d="M32 10.4C26.2 15.2 22.6 20.6 22.6 25.4C22.6 28.8 24.4 31.4 27 32.8H37C39.6 31.4 41.4 28.8 41.4 25.4C41.4 20.6 37.8 15.2 32 10.4Z"/><circle cx="32" cy="7.6" r="2.9"/>',
+ q:_PL+_SK+'<path d="M16.8 18.2L22.8 35H41.2L47.2 18.2L40.4 26.6L38.6 13.8L34.4 25L32 11.4L29.6 25L25.4 13.8L23.6 26.6Z"/><circle cx="16.8" cy="16" r="2.4"/><circle cx="25.4" cy="11.6" r="2.4"/><circle cx="32" cy="9" r="2.6"/><circle cx="38.6" cy="11.6" r="2.4"/><circle cx="47.2" cy="16" r="2.4"/>',
+ k:_PL+_SK+'<path d="M30.3 3.6H33.7V7.2H37.4V10.6H33.7V19H30.3V10.6H26.6V7.2H30.3Z"/><path d="M23.6 35L20.4 23.2C19.8 20.4 22.2 18.6 24.8 19.6C27 16.6 30.2 16.4 32 18.6C33.8 16.4 37 16.6 39.2 19.6C41.8 18.6 44.2 20.4 43.6 23.2L40.4 35Z"/>'
+};
+/* vnitřní kresba (barvou obrysu): drážky, cihly věže, oko/nozdra/čelist/sval jezdce, zářez mitry, čelenka s kameny */
+const PIECE_DET={
+  p:'<path d="M26.4 42C30 43.1 34 43.1 37.6 42M19.8 55H44.2"/>',
+  r:'<path d="M19.8 15.6H44.2M25.2 30.6H38.8M24.8 36H39.2M24 41.6H40M32 26.8V30.6M28.2 30.6V36M35.8 30.6V36M32 36V41.6M27.8 41.6V47.4M36.2 41.6V47.4M17.8 55H46.2"/><path d="M32 17.6v3.4" stroke-width="1.9"/>',
+  n:'<path d="M30.8 32.6C28.6 29.6 29 25.8 31.8 23.6M16.5 33.3C18 33.4 19.5 32.8 20.5 31.6M27.5 11.6L28.3 15.4M28 46.4C29.6 41 33.4 37 38.6 35M23.2 21.1C24.6 19.8 26.8 19.8 28.2 21.1M17.8 55H46.2M38.2 18.2C40 17.6 41.6 17.8 43 18.6M41 23.4C43 22.8 44.8 23 46.2 24M42.6 29.2C44.4 28.6 46 28.8 47.4 29.6M43.6 35.2C45 34.6 46.4 34.8 47.6 35.4M44.2 41C45.2 40.6 46 40.6 46.8 41"/><path d="M25.7 22.7h.01" stroke-width="3.3"/><path d="M18.2 30h.01" stroke-width="1.7"/>',
+  b:'<path d="M24.2 28.6C28.8 30.4 35.2 30.4 39.8 28.6M26.8 43.4C30 44.4 34 44.4 37.2 43.4M17.8 55H46.2"/><path d="M35.6 15.6L30.6 22.6" stroke-width="1.9"/>',
+  q:'<path d="M22 31.2H42M26 43.4C29.8 44.5 34.2 44.5 38 43.4M17.8 55H46.2"/><path d="M27 33.1h.01M32 33.1h.01M37 33.1h.01" stroke-width="1.6"/>',
+  k:'<path d="M22.3 28.6C28.4 26.6 35.6 26.6 41.7 28.6M23.1 31.8C28.8 30 35.2 30 40.9 31.8M32 19V26M26 43.4C29.8 44.5 34.2 44.5 38 43.4M17.8 55H46.2"/><path d="M27 29.3h.01M32 28.6h.01M37 29.3h.01" stroke-width="1.7"/>'
+};
+/* měkký stín pod límci, prstenci a hlavou (tmavá poloprůhledná linka) */
+const PIECE_AO={
+  p:'M26 26.8C29.6 29 34.4 29 38 26.8M28.6 34.3H35.4M22.4 53H41.6',
+  r:'M25.4 27.3H38.6M20.6 53H43.4M23.4 22.2H40.6',
+  n:'M20.6 53H43.4M24.4 47.2H44.6',
+  b:'M28 38.9H36M20.6 53H43.4M27.4 30.8H36.6',
+  q:'M26.8 39.4H37.2M20.6 53H43.4M23.4 33.8H40.6',
+  k:'M26.8 39.4H37.2M20.6 53H43.4M24.4 33.8H39.6'
+};
+/* odlesky: světlé linky vlevo nahoře + lesklé body */
+const PIECE_HI={
+  p:'M26.4 20.4A6.2 6.2 0 0 1 30.4 15.6M26.4 46.4C28.6 43 30 39 30.2 35M22.6 49.5H27.6M20 53.9H26.6M25.8 30.8H29.6',
+  r:'M21.3 10.8V19.2M31.2 10.8V13.6M41.4 10.8V13.6M27.2 46C28.4 40 28.6 34 28.1 28M20.8 49.5H27M18 53.9H25.6M24.4 23.9H29',
+  n:'M18.8 27.6C21.4 25 23.6 22.2 25.6 19.2M25.6 45.6C26 41 28.2 37.4 31.6 34.8M35.6 15.8C41.2 17.8 45 22.8 45.4 29M20.8 49.5H27M18 53.9H25.6',
+  b:'M25.6 25C25.8 21.4 27.6 17.8 30.4 14.8M26.8 46.6C28.6 44 29.8 41.2 29.8 38.8M20.8 49.5H27M18 53.9H25.6M25 35.5H29M30.9 6.6h.01',
+  q:'M20.4 23L23.2 30.6M26.8 22.4L27.4 17.6M26.4 46.6C28.2 44.2 28.8 41.6 28.6 39.2M20.8 49.5H27M18 53.9H25.6M23.8 35.7H28M31.1 8.1h.01M15.9 15.2h.01M24.5 10.8h.01M37.7 10.8h.01M46.3 15.2h.01',
+  k:'M22.8 23.2L24.8 31M26 21.6C27.2 20 28.6 19.4 30 19.6M26.4 46.6C28.2 44.2 28.8 41.6 28.6 39.2M20.8 49.5H27M18 53.9H25.6M23.8 35.7H28M31.3 5v13'
+};
+/* doplňky podle materiálu: léta dřeva (G), žilky mramoru (V), široký odlesk kovu/skla (B) */
+const PX_G={
+  p:'M30.2 34.6C30.4 39.6 29 44 26.4 47.2M33.6 34.6C33.8 40 35 44 37.4 47.2M27.6 17.4C26 20.4 26.4 24.4 28.8 27M35.4 15.6C37.6 18.6 37.8 23 35.8 26.6',
+  r:'M28.6 27.4C29 34 28.2 41 26.2 47.2M35.6 27.4C35.4 34 36.4 41 38.4 47.2M23.4 11V20M40.6 11.6V20.4',
+  n:'M27.4 46.6C28.6 40.6 32.4 36 38 33.4M33 46.8C34 42 37 38.4 41.4 36.4M21 30.6C23.6 28 26 25 27.6 21.6',
+  b:'M30.2 39C30.4 42.6 29 45.4 26.8 47.4M34 39C34 42.6 35.4 45.4 37.4 47.4M27.6 27.6C27 23.4 29 18.6 32 15M36.4 27.6C37.6 24.4 36.6 20.6 34.6 17.6',
+  q:'M30 39.4C30.2 43 28.8 45.6 26.6 47.4M34 39.4C34 43 35.4 45.6 37.6 47.4M26 30L23.4 22.6M38.4 30L40.8 22.6',
+  k:'M30 39.4C30.2 43 28.8 45.6 26.6 47.4M34 39.4C34 43 35.4 45.6 37.6 47.4M27 27L25.4 21.6M37.4 27L39 21.6'
+};
+const PX_V={
+  p:'M25.4 18.6L29 21.4L28.2 24.6L31.6 27.6M34.4 35.6L32.6 39.6L35.6 42.6L34.4 46.6',
+  r:'M21.6 13.6L26.6 17.4L25.4 20.6M36.6 27.6L33.6 33.6L36.6 38.6L34.6 46.6',
+  n:'M30.6 15.6L34.6 20.6L33 25.6L37.6 30.6L35.6 36.6L39.6 42.6M19.6 28.6L23.6 29.6',
+  b:'M27.6 17.6L30.6 21.6L28.6 25.6L32.6 30.6M34.6 38.6L32.6 42.6L35.6 46.6',
+  q:'M21.6 22.6L25.6 27.6L24.6 31.6L28.6 33.6M34.6 39.6L32.6 43.6L35.6 46.6',
+  k:'M23.6 21.6L27.6 25.6L26.2 30.6L30 33.6M34.6 39.6L32.6 43.6L35.6 46.6'
+};
+const PX_B={
+  p:['M30.6 35.4C30.8 40 29.6 44 27.8 46.8','M27.4 22.6C27 19.6 28.6 16.8 31.4 15.8'],
+  r:['M28.8 28C29.2 34.6 28.6 41 27.2 46.6','M22.6 10.6V19.4'],
+  n:['M27.6 46C28.2 40.6 30.8 36.6 34.8 33.8','M20.4 28.4C23 25.6 25.2 22.6 27 19.6'],
+  b:['M30.4 39.6C30.4 42.6 29.6 45 28.2 46.8','M26.8 25.4C26.8 21.6 28.6 18.2 31.2 15.4'],
+  q:['M30.2 39.6C30.2 42.6 29.4 45 28 46.8','M21.8 23.4L24.8 31.4'],
+  k:['M30.2 39.6C30.2 42.6 29.4 45 28 46.8','M24.2 23.4L26 31.4']
 };
 const PIECE_DEFS=`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-<linearGradient id="pgW" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d9d6cc"/></linearGradient>
-<linearGradient id="pgB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#55555c"/><stop offset=".5" stop-color="#2a2a2f"/><stop offset="1" stop-color="#121214"/></linearGradient>
-<linearGradient id="pwW" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f9e6c0"/><stop offset=".6" stop-color="#e2bd84"/><stop offset="1" stop-color="#c4955a"/></linearGradient>
-<linearGradient id="pwB" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8b5530"/><stop offset=".6" stop-color="#5a2f14"/><stop offset="1" stop-color="#341906"/></linearGradient>
-<linearGradient id="pmW" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#cfd4dc"/><stop offset="1" stop-color="#8a919c"/></linearGradient>
-<linearGradient id="pmB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0a8"/><stop offset=".45" stop-color="#dba52a"/><stop offset="1" stop-color="#7a5200"/></linearGradient>
-<linearGradient id="prW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffdf5"/><stop offset="1" stop-color="#efe2bf"/></linearGradient>
-<linearGradient id="prB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a1f5c"/><stop offset="1" stop-color="#1a0b2e"/></linearGradient>
-<linearGradient id="pShade" x1="0" y1="0" x2="1" y2=".15"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".38" stop-color="#fff" stop-opacity="0"/><stop offset=".62" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".24"/></linearGradient>
+<linearGradient id="pgW" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#f1eee4"/><stop offset="1" stop-color="#cfcbbd"/></linearGradient>
+<linearGradient id="pgB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6a6a74"/><stop offset=".4" stop-color="#3a3a42"/><stop offset="1" stop-color="#16161a"/></linearGradient>
+<linearGradient id="pwW" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fbe9c6"/><stop offset=".3" stop-color="#efd2a0"/><stop offset=".36" stop-color="#e3bf88"/><stop offset=".42" stop-color="#edcf9c"/><stop offset=".7" stop-color="#dcb47a"/><stop offset=".76" stop-color="#cfa468"/><stop offset="1" stop-color="#c0915a"/></linearGradient>
+<linearGradient id="pwB" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#99623a"/><stop offset=".3" stop-color="#7a4826"/><stop offset=".36" stop-color="#683a1c"/><stop offset=".42" stop-color="#774524"/><stop offset=".7" stop-color="#5a3016"/><stop offset=".76" stop-color="#4a2610"/><stop offset="1" stop-color="#3a1c08"/></linearGradient>
+<linearGradient id="pmW" x1="0" y1="0" x2="1" y2=".6"><stop offset="0" stop-color="#ffffff"/><stop offset=".28" stop-color="#d6dbe3"/><stop offset=".42" stop-color="#f7f9fb"/><stop offset=".62" stop-color="#aab1bd"/><stop offset="1" stop-color="#7d8592"/></linearGradient>
+<linearGradient id="pmB" x1="0" y1="0" x2="1" y2=".6"><stop offset="0" stop-color="#fff6c0"/><stop offset=".28" stop-color="#e9b93c"/><stop offset=".42" stop-color="#fff0a0"/><stop offset=".62" stop-color="#c88e16"/><stop offset="1" stop-color="#7a5200"/></linearGradient>
+<linearGradient id="prW" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffdf5"/><stop offset=".6" stop-color="#f4e9cc"/><stop offset="1" stop-color="#e0cf9f"/></linearGradient>
+<linearGradient id="prB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6a3fa6"/><stop offset=".5" stop-color="#3f1f6c"/><stop offset="1" stop-color="#1e0c38"/></linearGradient>
+<linearGradient id="prG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3b8"/><stop offset=".5" stop-color="#e2b53e"/><stop offset="1" stop-color="#9a6c10"/></linearGradient>
+<linearGradient id="pIron" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8d9299"/><stop offset=".45" stop-color="#4a4e55"/><stop offset="1" stop-color="#202226"/></linearGradient>
+<linearGradient id="pSh1" x1="0" y1="0" x2="1" y2=".2"><stop offset="0" stop-color="#fff" stop-opacity=".34"/><stop offset=".3" stop-color="#fff" stop-opacity="0"/><stop offset=".56" stop-color="#000" stop-opacity="0"/><stop offset=".88" stop-color="#000" stop-opacity=".26"/><stop offset="1" stop-color="#000" stop-opacity=".1"/></linearGradient>
+<linearGradient id="pSh2" x1="0" y1="0" x2="1" y2=".2"><stop offset="0" stop-color="#fff" stop-opacity=".3"/><stop offset=".3" stop-color="#fff" stop-opacity=".03"/><stop offset=".6" stop-color="#000" stop-opacity=".12"/><stop offset=".88" stop-color="#000" stop-opacity=".42"/><stop offset="1" stop-color="#fff" stop-opacity=".16"/></linearGradient>
+<linearGradient id="pFl" x1="0" y1="0" x2="1" y2="0"><stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset=".5" stop-color="#000" stop-opacity=".14"/></linearGradient>
+<linearGradient id="pFl2" x1="0" y1="0" x2="1" y2="0"><stop offset=".5" stop-color="#fff" stop-opacity=".13"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<radialGradient id="pCs"><stop offset="0" stop-color="#000" stop-opacity=".42"/><stop offset=".6" stop-color="#000" stop-opacity=".2"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
 <linearGradient id="pMaW" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".3" stop-color="#eeede8"/><stop offset=".33" stop-color="#bdbab2"/><stop offset=".37" stop-color="#f6f5f1"/><stop offset=".66" stop-color="#e4e2dc"/><stop offset=".69" stop-color="#c3c0b7"/><stop offset=".72" stop-color="#f0efea"/><stop offset="1" stop-color="#d6d3cb"/></linearGradient>
 <linearGradient id="pMaB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5d6066"/><stop offset=".3" stop-color="#303236"/><stop offset=".33" stop-color="#7c8088"/><stop offset=".37" stop-color="#28292d"/><stop offset=".66" stop-color="#202124"/><stop offset=".69" stop-color="#5b5e65"/><stop offset=".72" stop-color="#1d1e21"/><stop offset="1" stop-color="#121214"/></linearGradient>
-<linearGradient id="pGlW" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".95"/><stop offset=".5" stop-color="#dcecff" stop-opacity=".78"/><stop offset="1" stop-color="#a9c8ee" stop-opacity=".85"/></linearGradient>
-<linearGradient id="pGlB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a4868" stop-opacity=".95"/><stop offset=".45" stop-color="#101a34" stop-opacity=".9"/><stop offset="1" stop-color="#04070f" stop-opacity=".95"/></linearGradient>
-<linearGradient id="pBzW" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0d2"/><stop offset=".35" stop-color="#e8b878"/><stop offset=".7" stop-color="#c48446"/><stop offset="1" stop-color="#8f5a26"/></linearGradient>
-<linearGradient id="pBzB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8a6a44"/><stop offset=".4" stop-color="#4a3018"/><stop offset=".75" stop-color="#2a1a0a"/><stop offset="1" stop-color="#3f5a4a"/></linearGradient>
-<linearGradient id="pGeW" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd0da"/><stop offset=".35" stop-color="#ff5577"/><stop offset=".7" stop-color="#d0103e"/><stop offset="1" stop-color="#7a0a24"/></linearGradient>
-<linearGradient id="pGeB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8fb6ff"/><stop offset=".35" stop-color="#2f62e0"/><stop offset=".7" stop-color="#143592"/><stop offset="1" stop-color="#081a52"/></linearGradient>
-<linearGradient id="pOkW" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f3d39c"/><stop offset=".18" stop-color="#ddb072"/><stop offset=".26" stop-color="#f0cc90"/><stop offset=".5" stop-color="#d8a868"/><stop offset=".58" stop-color="#ecc68a"/><stop offset=".82" stop-color="#c99556"/><stop offset="1" stop-color="#e2b77a"/></linearGradient>
-<linearGradient id="pOkB" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7a4a26"/><stop offset=".18" stop-color="#55301a"/><stop offset=".26" stop-color="#6e4122"/><stop offset=".5" stop-color="#4a2812"/><stop offset=".58" stop-color="#633a1e"/><stop offset=".82" stop-color="#3a1e0c"/><stop offset="1" stop-color="#55301a"/></linearGradient>
-<linearGradient id="pChW" x1="0" y1="0" x2="1" y2=".25"><stop offset="0" stop-color="#ffffff"/><stop offset=".35" stop-color="#d4dae2"/><stop offset=".48" stop-color="#8d96a3"/><stop offset=".6" stop-color="#f4f7fa"/><stop offset="1" stop-color="#aeb6c1"/></linearGradient>
-<linearGradient id="pChB" x1="0" y1="0" x2="1" y2=".25"><stop offset="0" stop-color="#8e97a4"/><stop offset=".35" stop-color="#30353d"/><stop offset=".48" stop-color="#0d0f12"/><stop offset=".6" stop-color="#5e6672"/><stop offset="1" stop-color="#1c1f24"/></linearGradient>
-<linearGradient id="pIvW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffcf0"/><stop offset=".6" stop-color="#f3e8cc"/><stop offset="1" stop-color="#e2d2a8"/></linearGradient>
-<linearGradient id="pIvB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#55443a"/><stop offset=".45" stop-color="#1f1612"/><stop offset="1" stop-color="#0a0605"/></linearGradient>
-<linearGradient id="pJdW" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e2ffee"/><stop offset=".45" stop-color="#86dcae"/><stop offset="1" stop-color="#2f8f5b"/></linearGradient>
-<linearGradient id="pJdB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#55555e"/><stop offset=".45" stop-color="#202024"/><stop offset="1" stop-color="#0b0b0d"/></linearGradient>
-<linearGradient id="pCaW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3f9"/><stop offset="1" stop-color="#ffb8d8"/></linearGradient>
-<linearGradient id="pCaB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a62c4"/><stop offset="1" stop-color="#4a2a7a"/></linearGradient>
+<linearGradient id="pGlW" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".92"/><stop offset=".45" stop-color="#d5e9ff" stop-opacity=".62"/><stop offset=".55" stop-color="#eef7ff" stop-opacity=".8"/><stop offset="1" stop-color="#9cc2ee" stop-opacity=".8"/></linearGradient>
+<linearGradient id="pGlB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5a6c96" stop-opacity=".92"/><stop offset=".45" stop-color="#141f3c" stop-opacity=".82"/><stop offset=".55" stop-color="#2a3a62" stop-opacity=".88"/><stop offset="1" stop-color="#04070f" stop-opacity=".94"/></linearGradient>
+<linearGradient id="pBzW" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0d2"/><stop offset=".3" stop-color="#eebc7c"/><stop offset=".42" stop-color="#ffdcae"/><stop offset=".7" stop-color="#c48446"/><stop offset="1" stop-color="#8a5422"/></linearGradient>
+<linearGradient id="pBzB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#94724a"/><stop offset=".3" stop-color="#54381c"/><stop offset=".42" stop-color="#7a5630"/><stop offset=".72" stop-color="#2a1a0a"/><stop offset="1" stop-color="#2f4a3e"/></linearGradient>
+<linearGradient id="pGeW" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd6de"/><stop offset=".3" stop-color="#ff6482"/><stop offset=".5" stop-color="#e01a48"/><stop offset=".5" stop-color="#c40e3a"/><stop offset="1" stop-color="#78081f"/></linearGradient>
+<linearGradient id="pGeB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a4c4ff"/><stop offset=".3" stop-color="#3a6cea"/><stop offset=".5" stop-color="#1c44b0"/><stop offset=".5" stop-color="#15389a"/><stop offset="1" stop-color="#07174c"/></linearGradient>
+<linearGradient id="pOkW" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#eccb94"/><stop offset=".18" stop-color="#d4a566"/><stop offset=".26" stop-color="#e8c388"/><stop offset=".5" stop-color="#cc9c5c"/><stop offset=".58" stop-color="#e2b97c"/><stop offset=".82" stop-color="#b98648"/><stop offset="1" stop-color="#d2a468"/></linearGradient>
+<linearGradient id="pOkB" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6e4222"/><stop offset=".18" stop-color="#4c2a16"/><stop offset=".26" stop-color="#623a1e"/><stop offset=".5" stop-color="#40220e"/><stop offset=".58" stop-color="#58321a"/><stop offset=".82" stop-color="#301808"/><stop offset="1" stop-color="#4a2a14"/></linearGradient>
+<linearGradient id="pChW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eaf4ff"/><stop offset=".3" stop-color="#ffffff"/><stop offset=".5" stop-color="#b9c4d2"/><stop offset=".56" stop-color="#5d6776"/><stop offset=".62" stop-color="#a7b0bd"/><stop offset="1" stop-color="#eef1f5"/></linearGradient>
+<linearGradient id="pChB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7c8898"/><stop offset=".3" stop-color="#a9b4c4"/><stop offset=".5" stop-color="#3a424e"/><stop offset=".56" stop-color="#07080a"/><stop offset=".62" stop-color="#262b33"/><stop offset="1" stop-color="#596270"/></linearGradient>
+<linearGradient id="pIvW" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffdf2"/><stop offset=".55" stop-color="#f6ebcd"/><stop offset="1" stop-color="#dcc999"/></linearGradient>
+<linearGradient id="pIvB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6a5446"/><stop offset=".4" stop-color="#2a1d17"/><stop offset="1" stop-color="#0a0605"/></linearGradient>
+<linearGradient id="pJdW" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e6fff0"/><stop offset=".4" stop-color="#8fe0b4"/><stop offset=".7" stop-color="#48ad78"/><stop offset="1" stop-color="#22794a"/></linearGradient>
+<linearGradient id="pJdB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5c6662"/><stop offset=".4" stop-color="#1e2422"/><stop offset="1" stop-color="#070909"/></linearGradient>
+<linearGradient id="pCaW" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff6fb"/><stop offset=".55" stop-color="#ffc6e0"/><stop offset="1" stop-color="#ff96c4"/></linearGradient>
+<linearGradient id="pCaB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a47ee0"/><stop offset=".55" stop-color="#6a3fae"/><stop offset="1" stop-color="#40207a"/></linearGradient>
+<linearGradient id="pSyW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff0a8"/><stop offset=".5" stop-color="#ff9ad0"/><stop offset="1" stop-color="#ff5cb8"/></linearGradient>
+<linearGradient id="pSyB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2a8c"/><stop offset=".5" stop-color="#17205c"/><stop offset="1" stop-color="#081034"/></linearGradient>
+${'prnbqk'.split('').map(t=>`<g id="pS-${t}">${PD2[t]}${PRING[t]}</g><g id="pR-${t}">${PRING[t]}</g><g id="pD-${t}">${PIECE_DET[t]}</g><path id="pA-${t}" d="${PIECE_AO[t]}"/><path id="pH-${t}" d="${PIECE_HI[t]}"/><g id="pF-${t}">${FLAT_D[t]}${FLAT_D.base}</g>`).join('\n')}
 </defs></svg>`;
-const GLY={k:'♚',q:'♛',r:'♜',b:'♝',n:'♞',p:'♟'};
-/* figurky na šachovnici (iterace 8b): jemnější siluety složené z dílů (tělo, límec, hlava, podstavec) – obrys každého dílu dělá vnitřní kresbu;
-   PIECE_D zůstává jen pro malé ikonky v UI (pc()). Stínování: #pShade + odlesk vlevo + stín podstavce; stín pod figurou je elipsa (žádný CSS filtr). */
-const PD2={
- foot:'<rect x="19.4" y="46.2" width="25.2" height="4" rx="2"/><rect x="15.4" y="49.8" width="33.2" height="7.6" rx="3"/>',
- p:'<path d="M27 33.6 C27.6 38.6 25.6 42.6 22 46.6 H42 C38.4 42.6 36.4 38.6 37 33.6Z"/><rect x="22.8" y="30.2" width="18.4" height="3.8" rx="1.9"/><circle cx="32" cy="22.5" r="7.7"/>',
- r:'<path d="M24.4 25 C25 33 24 40 21.6 46.6 H42.4 C40 40 39 33 39.6 25Z"/><path d="M19.6 11 H24.8 V14.6 H29.2 V11 H34.8 V14.6 H39.2 V11 H44.4 V20 Q44.4 22.6 41.8 23 H22.2 Q19.6 22.6 19.6 20Z"/><rect x="22" y="22.4" width="20" height="3.6" rx="1.8"/>',
- n:'<path d="M22.4 46.6 C22.2 39 25 33.8 30.6 29.8 C27.8 30.3 24.8 31.5 22 32.8 C20 33.7 17.8 33 16.9 31.1 L15.7 28.5 C15.1 27.1 15.5 25.6 16.7 24.7 L26.6 16.6 L27 9.9 C27.1 8.7 28.5 8.2 29.3 9.1 L32.8 12.6 C42.6 13.6 48.5 21.6 47.5 31.8 C47 37 45.4 41.8 45.2 46.6Z"/>',
- b:'<path d="M27.4 36.6 C27.6 40.6 25.6 43.6 22.4 46.6 H41.6 C38.4 43.6 36.4 40.6 36.6 36.6Z"/><path d="M32 11.8 C26.2 16.4 22.8 21.6 22.8 26.8 C22.8 30.2 24.6 32.6 27 33.8 H37 C39.4 32.6 41.2 30.2 41.2 26.8 C41.2 21.6 37.8 16.4 32 11.8Z"/><rect x="24" y="33.2" width="16" height="3.8" rx="1.9"/><circle cx="32" cy="8.8" r="3"/>',
- q:'<path d="M26 36.4 C26.2 40.6 24.6 43.8 21.8 46.6 H42.2 C39.4 43.8 37.8 40.6 38 36.4Z"/><path d="M17.4 18.4 L22.8 33.2 H41.2 L46.6 18.4 L39.8 26.6 L38.2 14.6 L34.2 25.4 L32 12.4 L29.8 25.4 L25.8 14.6 L24.2 26.6Z"/><rect x="22.4" y="32.8" width="19.2" height="4" rx="2"/><circle cx="17.4" cy="16.4" r="2.3"/><circle cx="25.8" cy="12.4" r="2.3"/><circle cx="32" cy="10" r="2.5"/><circle cx="38.2" cy="12.4" r="2.3"/><circle cx="46.6" cy="16.4" r="2.3"/>',
- k:'<path d="M26 36.4 C26.2 40.6 24.6 43.8 21.8 46.6 H42.2 C39.4 43.8 37.8 40.6 38 36.4Z"/><path d="M30.3 4.6 H33.7 V8 H37.4 V11.4 H33.7 V18 H30.3 V11.4 H26.6 V8 H30.3Z"/><path d="M21.4 20.4 C21.4 18 23.6 17 25.8 17.6 L32 19.4 L38.2 17.6 C40.4 17 42.6 18 42.6 20.4 L40 33.2 H24Z"/><rect x="22.4" y="32.8" width="19.2" height="4" rx="2"/>'
-};
-/* vnitřní kresba: cihly věže, hříva a čelist jezdce, zářez mitry, pás koruny */
-const PIECE_DET={
-  p:'<path d="M27.8 37.4 C30.4 38.2 33.6 38.2 36.2 37.4"/>',
-  r:'<path d="M24.7 30.4 H39.3 M24.3 36 H39.7 M32 26.2 V30.4 M28 30.4 V36 M36 30.4 V36 M32 36 V41.4 M23 41.4 H41 M22 18.6 H42"/>',
-  n:'<path d="M35.8 13.9 L34.4 17.3 M39.6 15.9 L37.6 19.3 M42.8 19.3 L40.4 22.3 M45 23.5 L42.4 25.9 M46.2 28.3 L43.5 29.9 M46.4 33.4 L43.6 34.2 M29.3 11.5 L30.6 14.9 M29.9 29.9 C28.3 26.9 28.9 23.9 31.3 22.3 M24.6 41.4 C30 39.6 38 39.6 44.6 41.4"/>',
-  b:'<path d="M34.9 17.2 L30.3 23.4 M24.4 29.2 C29 31 35 31 39.6 29.2 M27.6 40.4 C30.4 41.2 33.6 41.2 36.4 40.4"/>',
-  q:'<path d="M23.6 30.4 H40.4 M26.4 40.4 C29.8 41.4 34.2 41.4 37.6 40.4"/><circle cx="32" cy="28.4" r="1.3"/>',
-  k:'<path d="M22.8 27.6 C28.6 25.6 35.4 25.6 41.2 27.6 M23.4 30.6 C29 28.8 35 28.8 40.6 30.6 M26.4 40.4 C29.8 41.4 34.2 41.4 37.6 40.4"/>'
-};
-/* odlesk (světlá linka na levé straně) */
-const PIECE_HI={
-  p:'M27.2 20 A5.6 5.6 0 0 1 30.8 16.6 M26.6 44.6 C28.4 41.2 29.2 37.8 29 35',
-  r:'M22.2 13.2 V19.8 M26.4 44 C27.6 38.4 27.8 32.4 27.2 27.2',
-  n:'M31.4 15.2 C37.8 16.6 42.4 21.6 42.9 28.2 M18.8 25.6 L25.6 20',
-  b:'M25.8 26.4 C26 22.6 27.8 19 30.6 16 M26.8 44.6 C28.6 42.2 29.6 39.8 29.6 37.6',
-  q:'M20.8 22.6 L23.8 30.6 M26.4 44.6 C28.2 42.2 28.6 39.8 28.4 37.6',
-  k:'M24.2 21.8 L25.8 30.6 M26.4 44.6 C28.2 42.2 28.6 39.8 28.4 37.6'
-};
-/* doplňky podle materiálu sady (léta dřeva, pruh kovu, žilky mramoru, fazety drahokamu…) */
+/* doplňky podle materiálu sady (léta dřeva, pruh kovu, žilky mramoru, fazety drahokamu, kování…) */
 function pieceExtra(set,t,w,stroke){
-  const S1=(d,c,o,sw)=>`<path d="${d}" fill="none" stroke="${c}" stroke-opacity="${o}" stroke-width="${sw||.8}" stroke-linecap="round"/>`;
-  const body=t==='n'?'M27 44 C27.6 39 30 35 34 32.4':'M30.4 37.6 C30.6 40.6 29.8 43.4 28.4 45.6';
+  const S1=(d,c,o,sw)=>`<path d="${d}" fill="none" stroke="${c}" stroke-opacity="${o}" stroke-width="${sw||.8}" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const U=(id,a)=>`<use href="#${id}-${t}" ${a}/>`,B=PX_B[t],n=t==='n';
+  const inner=(c,o,k,sw)=>`<use href="#pS-${t}" fill="none" stroke="${c}" stroke-opacity="${o}" stroke-width="${sw||.8}" transform="translate(${(32*(1-k)).toFixed(2)} ${(34*(1-k)).toFixed(2)}) scale(${k})"/>`;
   switch(set){
-    case 'wood':case 'oak':return S1('M18 52.6 C25 51.6 38 53.8 46 52.4 M17.6 55.2 C26 54.2 38 56.2 46.4 55',stroke,.45,.7)+(t==='n'?S1('M26 44.6 C28 38 33 33 39 30.4 M31 45 C33 40 37 36 42 34',stroke,.3,.7):S1('M24.4 42.6 C29 44 35 44 39.6 42.6',stroke,.4,.7));
-    case 'metal':case 'chrome':case 'bronze':return S1(body,'#fff',w?.75:.5,2.2)+S1(t==='n'?'M41.6 44.6 C41.8 40 43.2 36 43.8 32':'M35.4 37.6 C35.4 40.6 36.4 43.4 37.8 45.6','#000',.22,1.8)+S1('M18.6 52.2 H29','#fff',w?.8:.45,1.3)+S1('M38 55.6 H46','#000',.25,1.2);
-    case 'marble':return S1('M18 53 C23 51.4 27 55.6 33 53.6 S42 52 46.6 54.4'+(t==='n'?' M26 43 C30 40 31 36 36 34':' M27 40.4 C30 38.6 32 43.6 36.4 41.6'),w?'#8d8a82':'#aeb2ba',.55,.7);
-    case 'glass':return `<path d="${t==='n'?'M30 44 C30 38 33 34 38 31.6 L41 33 C37 36 35.4 40 35.4 44Z':'M30.4 37.4 C30.6 41 29.8 43.8 28.2 45.8 H35.8 C34.2 43.8 33.4 41 33.6 37.4Z'}" fill="#fff" fill-opacity="${w?.3:.14}"/><path d="M19 51.6 H45 L44 53.4 H20Z" fill="#fff" fill-opacity="${w?.45:.2}"/>`;
-    case 'gem':return S1('M22 50.6 L26.4 57 M32 50.4 V57 M42 50.6 L37.6 57'+(t==='n'?'':' M32 37.4 L27.6 46 M32 37.4 L36.4 46'),'#fff',w?.45:.4,.7)+`<path d="M32 ${t==='p'?36:t==='n'?34:38.4} l1.8 2.6 -1.8 2.6 -1.8 -2.6z" fill="#fff" opacity=".75"/>`;
-    case 'ivory':return S1('M17.6 53.6 H46.4'+(t==='n'?'':' M25.4 43.4 H38.6'),stroke,w?.4:.8,.6);
-    case 'jade':return `<ellipse cx="${t==='n'?34:30.6}" cy="${t==='n'?24:41}" rx="${t==='n'?5:2.4}" ry="${t==='n'?3:4}" fill="#fff" opacity="${w?.3:.14}" transform="rotate(${t==='n'?30:12} 32 40)"/>`+S1('M19 52 H31','#fff',w?.7:.35,1.2);
-    case 'candy':return S1(t==='n'?'M27 45 L33 34 M33 45.6 L40 33 M39.6 45.6 L44 38':'M27.4 45.6 L30.6 38 M32 45.8 L34.6 39.6','#fff',w?.75:.4,1.7)+S1('M20 55.2 L24 51.6 M27 55.4 L31 51.6 M34 55.4 L38 51.6 M41 55.4 L45 51.8','#fff',w?.7:.35,1.5);
-    case 'royal':{const g=w?'#c9a23a':'#e9c96a';return `<rect x="19.4" y="46.2" width="25.2" height="4" rx="2" fill="${g}" stroke="${w?'#5a4310':'#8a6a1c'}" stroke-width=".7"/><path d="M21 47.4 H40" stroke="#fff" stroke-opacity=".7" stroke-width=".8" stroke-linecap="round"/>`
-      +`<circle cx="32" cy="${{p:22.5,r:18.6,n:38,b:25.6,q:28.4,k:24}[t]}" r="${t==='q'?1.9:2.3}" fill="${t==='n'?'none':g}" stroke="${t==='n'?'none':'#fff'}" stroke-opacity=".6" stroke-width=".5"/>`}
-    case 'classic':return S1('M18.8 52 H30','#fff',w?.8:.3,1.2);
+    case 'classic':return '';
+    case 'wood':return S1(PX_G[t]+'M18 54.2C25 53.4 38 55.2 46 54',stroke,w?.34:.55,.7);
+    case 'oak':return S1(PX_G[t],stroke,w?.4:.6,.8)+U('pR',`fill="url(#pIron)" stroke="#111" stroke-width="1.1"`)
+      +S1(t==='p'?'M23.6 50.1h.01M32 50.1h.01M40.4 50.1h.01':'M22 50.1h.01M28.6 50.1h.01M35.4 50.1h.01M42 50.1h.01','#e8eaee',.85,1.3)+S1(t==='p'?'M22.4 48.9H41.6':'M20.6 48.9H43.4','#fff',.4,.7);
+    case 'metal':return S1(B[0],'#fff',w?.85:.7,2.4)+S1(B[1],'#fff',w?.9:.75,1.7)+S1(n?'M42 44.6C42.2 40 43.4 36 44 32':t==='r'?'M36.6 28C36.4 35 37.2 41 38.6 46.4':t==='p'?'M34.2 35.6C34.4 40 35.6 44 37.4 46.6':'M35 39.6C35 42.6 36 45 37.4 46.6','#000',.2,1.6);
+    case 'chrome':return S1(B[0],'#fff',w?.9:.6,1.6)+S1(B[1],'#fff',w?.95:.7,1.3)+S1(t==='p'?'M21.6 50.6H42.4':'M19.8 50.6H44.2',w?'#1c232c':'#000',.5,.9);
+    case 'bronze':return S1(B[0],w?'#fff':'#ffd9a0',w?.75:.5,2.1)+S1(B[1],w?'#fff':'#ffd9a0',w?.8:.55,1.5)+(w?'':U('pA',`fill="none" stroke="#5fd1b0" stroke-opacity=".5" stroke-width="1.1" stroke-linecap="round"`));
+    case 'marble':return S1(PX_V[t]+'M17.6 54.6L24.6 53.6L29.6 56L37.6 54.2L46 55.6',w?'#8b8880':'#c9ccd4',w?.6:.55,.7)+S1(PX_V[t],w?'#fff':'#e7c873',w?.0:.28,.4);
+    case 'glass':return inner('#fff',w?.75:.4,.8,.9)+S1(B[0],'#fff',w?.9:.5,2)+S1(B[1],'#fff',w?.95:.6,1.6)+`<ellipse cx="32" cy="55" rx="11" ry="1.6" fill="${w?'#fff':'#9ec4ff'}" opacity="${w?.6:.35}"/>`;
+    case 'gem':return inner('#fff',w?.5:.42,.78,.7)+S1((n?'M32 13.6L36 24L33 34L37.6 44':t==='r'?'M32 9.2L27.6 23M32 26L27 47.6M32 26L37 47.6':t==='p'?'M32 13.4L27 21.4L32 29M32 13.4L37 21.4L32 29M32 33L27.4 47.6M32 33L36.6 47.6':'M32 38.6L27.4 47.6M32 38.6L36.6 47.6M32 24L27.6 34M32 24L36.4 34')+'M22 52.4L26.4 57.4M32 52.2V57.4M42 52.4L37.6 57.4','#fff',w?.42:.4,.7)
+      +`<path d="M${n?38:t==='p'?28.2:26.6} ${n?19:t==='p'?15.6:t==='r'?13:19.6}l.9 2.3 2.3.9-2.3.9-.9 2.3-.9-2.3-2.3-.9 2.3-.9z" fill="#fff" opacity=".9"/>`;
+    case 'ivory':return S1(PX_G[t],stroke,w?.22:0,.6)+U('pR',`fill="none" stroke="${w?'#b08d4a':'#c9a86a'}" stroke-opacity="${w?.55:.6}" stroke-width=".7" transform="translate(0 .1)"`)+(w?'':S1(B[0],'#d9b98a',.45,1.4)+S1(B[1],'#d9b98a',.5,1.2));
+    case 'jade':return (w?inner('#eafff2',.55,.82,.8):U('pR',`fill="url(#prG)" stroke="#5a4310" stroke-width=".8"`))+S1(B[0],w?'#fff':'#9af0c4',w?.8:.5,2)+S1(B[1],w?'#fff':'#9af0c4',w?.85:.55,1.5);
+    case 'candy':return U('pR',`fill="${w?'#ff5fa8':'#ffd45c'}" stroke="${stroke}" stroke-width="1.2"`)+S1((t==='p'?'M23 51.6L25.6 48.6M28.6 51.6L31.2 48.6M34.2 51.6L36.8 48.6M39.6 51.6L42 48.8':'M21.4 51.6L24 48.6M27 51.6L29.6 48.6M32.6 51.6L35.2 48.6M38.2 51.6L40.8 48.6M43 51.4L44.6 49.4'),'#fff',.85,1.5)
+      +S1(B[0],'#fff',w?.9:.55,2.2)+S1(B[1],'#fff',w?.95:.6,1.8);
+    case 'royal':return U('pR',`fill="url(#prG)" stroke="${w?'#5a4310':'#3a2a06'}" stroke-width=".9"`)+S1(t==='p'?'M22.6 49.4H30':'M20.8 49.4H29','#fff',.8,.9)
+      +(t==='n'?'':`<circle cx="32" cy="${{p:21.4,r:19,b:23.4,q:28.4,k:23.4}[t]}" r="2.3" fill="url(#prG)" stroke="${w?'#5a4310':'#12061f'}" stroke-width=".7"/><circle cx="31.3" cy="${{p:20.7,r:18.3,b:22.7,q:27.7,k:22.7}[t]}" r=".7" fill="#fff"/>`)
+      +(w?'':S1(B[0],'#d9b8ff',.5,1.5));
   }
   return '';
 }
@@ -5346,28 +5463,45 @@ const _PCACHE={};
 function pieceHTML(p,set){
   set=set||S.pieceSet||'classic';const ck=set+p;if(_PCACHE[ck])return _PCACHE[ck];
   const w=p!==p.toLowerCase(),t=p.toLowerCase(),col=w?'w':'b';
-  const shadow='<ellipse cx="32" cy="58" rx="15.5" ry="2.4" fill="#000" opacity=".2"/>';
-  if(set==='pixel')return _PCACHE[ck]=`<span class="pc s px ${col}"><svg viewBox="0 0 64 64" aria-hidden="true">${shadow}${pixelSVG(t,w)}</svg></span>`;
-  if(set==='glyph'||!PSTYLE[set])return _PCACHE[ck]=`<span class="pc ${col}">${GLY[t]}\uFE0E</span>`;
-  const st=PSTYLE[set],flat=set==='flat',shape=flat?FLAT_D[t]+FLAT_D.base:PD2[t]+PD2.foot;
-  const fill=w?st[0]:st[2],stroke=w?st[1]:st[3],halo=w?'rgba(0,0,0,.38)':'rgba(255,255,255,.45)',sw=flat?st[4]:st[4]*.86;
-  let s=`<svg viewBox="0 0 64 64" aria-hidden="true"${st[5]?` style="filter:drop-shadow(0 0 2.5px ${stroke})"`:''}>`;
-  if(!st[5])s+=shadow;
-  s+=`<g fill="none" stroke="${st[5]?'transparent':halo}" stroke-width="${sw+3}" stroke-linejoin="round">${shape}</g>`;
-  s+=`<g fill="${fill}" stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="round">${shape}</g>`;
-  if(flat)s+=`<path d="M16.5 52.6 H47.5" stroke="${w?'#c9c9c0':'#5a5a66'}" stroke-width="1.4" stroke-linecap="round" opacity=".7"/>`;
-  if(!flat&&set!=='shadow'){
-    if(!st[5]){s+=`<g fill="url(#pShade)">${shape}</g>`;
-      s+=`<path d="M17.4 55.4 H46.6" stroke="#000" stroke-opacity="${w?.2:.4}" stroke-width="1.6" stroke-linecap="round"/>`;}
-    const dc=w||st[5]?stroke:'rgba(255,255,255,.42)';
-    s+=`<g fill="none" stroke="${dc}" stroke-opacity="${w&&!st[5]?.6:.9}" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">${PIECE_DET[t]}</g>`;
-    if(set!=='cartoon')s+=`<path d="${PIECE_HI[t]}" fill="none" stroke="#fff" stroke-opacity="${st[5]?.5:w?.85:.36}" stroke-width="1.25" stroke-linecap="round"/>`;
-    if(t==='n'&&set!=='cartoon')s+=`<ellipse cx="26.2" cy="20.8" rx="1.8" ry="1.25" transform="rotate(-35 26.2 20.8)" fill="${w?stroke:'#fff'}" fill-opacity="${w?.9:.8}"/><circle cx="18.6" cy="28.2" r=".9" fill="${w?stroke:'#fff'}" fill-opacity="${w?.75:.6}"/>`;
-    s+=pieceExtra(set,t,w,stroke);
+  const shadow='<ellipse cx="32" cy="57.9" rx="21" ry="4.3" fill="url(#pCs)"/>';
+  if(set==='pixel')return _PCACHE[ck]=`<span class="pc s px ${col}"><svg viewBox="0 0 64 64" aria-hidden="true">${pixelSVG(t,w)}</svg></span>`;
+  if(set==='glyph'||!PSTYLE[set])return _PCACHE[ck]=`<span class="pc ${col}">${GLY[t]}︎</span>`;
+  const st=PSTYLE[set],flat=set==='flat',sil=set==='shadow',glow=st[5],sid=(flat?'#pF-':'#pS-')+t;
+  const fill=w?st[0]:st[2],stroke=w?st[1]:st[3],halo=w?'rgba(0,0,0,.34)':'rgba(255,255,255,.5)',sw=flat?st[4]:+(st[4]*.86).toFixed(2);
+  const U=(id,a)=>`<use href="${id}" ${a}/>`,LN=`fill="none" stroke-linecap="round" stroke-linejoin="round"`;
+  let s=`<svg viewBox="0 0 64 64" aria-hidden="true">`;
+  if(glow){
+    /* neonová trubice bez filtru: dvě široké průsvitné linky = záře, barevná trubice, bílé jádro */
+    s+=U(sid,`fill="none" stroke="${stroke}" stroke-opacity=".16" stroke-width="${sw+6}" stroke-linejoin="round"`)+U(sid,`fill="none" stroke="${stroke}" stroke-opacity=".3" stroke-width="${sw+2.8}" stroke-linejoin="round"`);
+    s+=U(sid,`fill="${fill}" stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="round"`);
+    if(set==='synth')s+=`<path d="M19.4 49.4H44.6M18 54H46M17 55.8H47" stroke="${w?'#fff':'#3fb4ff'}" stroke-opacity="${w?.7:.6}" stroke-width=".7"/>`;
+    s+=U('#pD-'+t,`${LN} stroke="${set==='neon'&&w?'#0a8fa8':stroke}" stroke-width="1.1"`);
+    s+=U(sid,`fill="none" stroke="#fff" stroke-opacity="${w?.85:.7}" stroke-width=".55" stroke-linejoin="round"`);
+    if(set==='neon')s+=U('#pH-'+t,`${LN} stroke="${w?'#fff':'#ff9cec'}" stroke-opacity="${w?.9:.45}" stroke-width="1"`);
+    return _PCACHE[ck]=`<span class="pc s ${col}">${s}</svg></span>`;
   }
-  if(set==='shadow')s+=`<path d="${PIECE_HI[t]}" fill="none" stroke="${w?'#fff':'#8a8a96'}" stroke-opacity="${w?.9:.55}" stroke-width="1.2" stroke-linecap="round"/>`;
-  if(set==='cartoon')s+=TOON_EYES[t].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.7" fill="#fff" stroke="#111" stroke-width="1"/><circle cx="${x-.5}" cy="${y+.3}" r="1.35" fill="#111"/><circle cx="${x-.1}" cy="${y-.4}" r=".5" fill="#fff"/>`).join('')
-    +(t==='n'?'':`<path d="M${TOON_EYES[t][0][0]+1.5} ${TOON_EYES[t][0][1]+4} Q32 ${TOON_EYES[t][0][1]+6.4} ${TOON_EYES[t][1][0]-1.5} ${TOON_EYES[t][0][1]+4}" fill="none" stroke="${w?'#262626':'#fff'}" stroke-width="1.2" stroke-linecap="round"/>`);
+  s+=shadow;
+  s+=U(sid,`fill="none" stroke="${halo}" stroke-width="${sw+2.8}" stroke-linejoin="round"`);
+  s+=U(sid,`fill="${fill}" stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="round"`);
+  if(flat){
+    s+=U(sid,`fill="url(#${w?'pFl':'pFl2'})"`)+`<path d="${FLAT_CUT[t]}" ${LN} stroke="${w?'#3a3a3a':'#d8d8de'}" stroke-width="2.2"/>`
+      +`<path d="M16.5 52.2H47.5" stroke="${w?'#b9b9b0':'#6a6a78'}" stroke-width="1.4" stroke-linecap="round"/>`;
+  }else if(sil){
+    s+=U(sid,`fill="url(#${w?'pFl':'pFl2'})"`)+U('#pD-'+t,`${LN} stroke="${w?'#77776f':'#a2a2b0'}" stroke-width="1.15"`)
+      +U('#pH-'+t,`${LN} stroke="${w?'#fff':'#8a8a96'}" stroke-opacity="${w?.9:.5}" stroke-width="1.1"`);
+  }else{
+    const toon=set==='cartoon';
+    s+=U(sid,`fill="url(#${w?'pSh1':'pSh2'})"`);
+    s+=U('#pA-'+t,`${LN} stroke="#000" stroke-opacity="${w?.2:.4}" stroke-width="1.7"`);
+    s+=U('#pD-'+t,`${LN} stroke="${w?stroke:'#fff'}" stroke-opacity="${toon?(t==='n'?.6:.28):w?.72:.5}" stroke-width="${toon?1.3:1}"`);
+    s+=U('#pH-'+t,`${LN} stroke="#fff" stroke-opacity="${w?.95:.5}" stroke-width="${toon?1.7:1.25}"`);
+    if(t==='n'&&!toon)s+=`<circle cx="25.1" cy="22.1" r=".85" fill="${w?'#fff':'#111'}"/>`;
+    s+=pieceExtra(set,t,w,stroke);
+    if(toon){const E=TOON_EYES[t],[x0,y0]=E[0];
+      s+=E.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.9" fill="#fff" stroke="#111" stroke-width="1"/><circle cx="${x-.5}" cy="${y+.3}" r="1.45" fill="#111"/><circle cx="${x-.1}" cy="${y-.5}" r=".55" fill="#fff"/>`).join('');
+      if(t!=='n')s+=`<path d="M${x0+1.2} ${y0+4.2}Q32 ${y0+7} ${E[1][0]-1.2} ${y0+4.2}" ${LN} stroke="${w?'#262626':'#fff'}" stroke-width="1.3"/><circle cx="${x0-2.6}" cy="${y0+3.6}" r="1.5" fill="#ff7fa8" opacity=".6"/><circle cx="${E[1][0]+2.6}" cy="${y0+3.6}" r="1.5" fill="#ff7fa8" opacity=".6"/>`;
+    }
+  }
   return _PCACHE[ck]=`<span class="pc s ${col}">${s}</svg></span>`;
 }
 /* malý náhled šachovnice (šatník): 4×4 pro šachovnice, p3 = 3×3 s většími figurkami pro sady figurek */
@@ -5452,9 +5586,10 @@ const unlocked=it=>condInfo(it.cond).ok;
 function checkRewards(){
   const newA=[],newI=[];
   ACHS.forEach(a=>{if(!S.ach[a.id]&&a.f(S)){S.ach[a.id]=1;newA.push(a)}});
-  ITEMS.forEach(it=>{if(!S.seen[it.id]&&unlocked(it)){S.seen[it.id]=1;if(it.cond!=='free')newI.push(it)}});
-  const newT=[];TITLES.forEach(t=>{if(!S.seen["T:"+t.id]&&unlocked(t)){S.seen["T:"+t.id]=1;if(t.cond!=="free")newT.push(t)}});
-  const newC=[];[...BOARDS.map(x=>["B:",x]),...PIECESETS.map(x=>["P:",x])].forEach(([k,x])=>{if(!S.seen[k+x.id]&&condInfo(x.cond).ok){S.seen[k+x.id]=1;if(x.cond!=="free")newC.push(Object.assign({kind:k},x))}});
+  const FR=S.fresh=S.fresh||{};   /* 10c: čerstvě odemčené (štítek „Nové“ v šatníku), volitelné pole */
+  ITEMS.forEach(it=>{if(!S.seen[it.id]&&unlocked(it)){S.seen[it.id]=1;if(it.cond!=='free'){newI.push(it);FR[it.id]=1}}});
+  const newT=[];TITLES.forEach(t=>{if(!S.seen["T:"+t.id]&&unlocked(t)){S.seen["T:"+t.id]=1;if(t.cond!=="free"){newT.push(t);FR["T:"+t.id]=1}}});
+  const newC=[];[...BOARDS.map(x=>["B:",x]),...PIECESETS.map(x=>["P:",x])].forEach(([k,x])=>{if(!S.seen[k+x.id]&&condInfo(x.cond).ok){S.seen[k+x.id]=1;if(x.cond!=="free"){newC.push(Object.assign({kind:k},x));FR[k+x.id]=1}}});
   save();return{newA,newI,newT,newC};
 }
 function rewardsHTML(r){
@@ -7248,55 +7383,135 @@ function endGame(res,txt,leave){
    ŠATNÍK
    ========================================================= */
 const OPTIONAL={hat:1,glasses:1,eyes:1,mask:1,hoodie:1,neck:1,bracelet:1};
+/* iterace 10c – šatník: 4 sekce (vedle náhledu postavy) → lišta dlaždic kategorií s živým obrázkem → mřížka věcí.
+   Dlaždice kategorií nekreslí postavu znovu: jsou to výřezy <use> z jedné skryté „referenční“ postavy #wRefG (ve stoje, výchozí proporce – stejně jako itemThumb),
+   póza z velkého náhledu #wAvG. Jen když by výřez zakryla jiná věc (tričko pod mikinou, oči pod maskou…), nakreslí se itemThumb. */
+const WSECT=[
+ {id:'char',n:'Postava',en:'Character',slots:['body','pose','eyes']},
+ {id:'wear',n:'Oblečení',en:'Clothes',slots:['hat','glasses','mask','neck','shirt','hoodie','pants','shoes','bracelet']},
+ {id:'chess',n:'Šachy',en:'Chess',slots:['pieces','board']},
+ {id:'prof',n:'Profil',en:'Profile',slots:['title','bg']}
+];
+const wSectOf=slot=>WSECT.find(s=>s.slots.includes(slot))||WSECT[1];
+const W_CIC={s:'🔥',l:'📘',g:'♟️',w:'🏆',b:'🤖',a:'🏅',e:'📈',x:'⭐'};
+/* seznam [věc, klíč v S.seen/S.fresh] pro kategorii */
+function wList(slot){return slot==='pieces'?PIECESETS.map(x=>[x,'P:'+x.id]):slot==='board'?BOARDS.map(x=>[x,'B:'+x.id]):slot==='title'?TITLES.map(x=>[x,'T:'+x.id]):ITEMS.filter(i=>i.slot===slot).map(x=>[x,x.id])}
+/* [mám, celkem, nově odemčených] – Postava (editor) nemá počet, pózy jsou všechny zdarma */
+let _wCnt={};
+function wCount(slot){return slot in _wCnt?_wCnt[slot]:(_wCnt[slot]=wCount0(slot))}
+function wCount0(slot){
+  if(slot==='body')return null;if(slot==='pose')return [POSES.length,POSES.length,0];
+  const F=S.fresh||{},L=wList(slot);let own=0,fr=0;for(const [x,k] of L){if(condInfo(x.cond).ok)own++;if(F[k])fr++}
+  return [own,L.length,fr];
+}
+function wSvgG(box,gid){const s=box.firstElementChild;if(!s)return;const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.id=gid;while(s.firstChild)g.appendChild(s.firstChild);s.appendChild(g)}
+function wPrevSet(){const b=$('#wPrev');if(!b)return;b.innerHTML=avatarSVG(S.look);wSvgG(b,'wAvG')}
+function wRefSet(){const b=$('#wRef');if(!b)return;b.innerHTML=avatarSVG(S.look,'0 0 200 250');wSvgG(b,'wRefG')}
+let _wRefT=0;function wRefSoon(){clearTimeout(_wRefT);_wRefT=setTimeout(wRefSet,160)}
+function wTilePic(slot){
+  const use=(vb,id)=>`<svg viewBox="${vb}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#${id||'wRefG'}"/></svg>`;
+  const Lk=S.look,it=Lk[slot]&&IT[Lk[slot]]&&IT[Lk[slot]].slot===slot?IT[Lk[slot]]:null;
+  switch(slot){
+    case 'body':return use(FACE_VB);
+    case 'pose':return use('0 0 200 250','wAvG');
+    case 'title':return `<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="13" width="38" height="22" rx="7" fill="var(--acc)"/><path d="M12 21.5h13M12 27h8" stroke="var(--accT)" stroke-width="2.6" stroke-linecap="round"/><path d="M34 17.6l1.7 3.5 3.8.5-2.8 2.6.7 3.8-3.4-1.9-3.4 1.9.7-3.8-2.8-2.6 3.8-.5z" fill="var(--accT)"/></svg>`;
+    case 'pieces':{const B=BOARDS.find(x=>x.id===(S.boardSet||'theme'))||BOARDS[0],P=designPal();return `<span class="wtk" style="background:linear-gradient(135deg,${B.l||P.sqL} 50%,${B.d||P.sqD} 50%)">${pieceHTML('N')}</span>`}
+    case 'board':{const B=BOARDS.find(x=>x.id===(S.boardSet||'theme'))||BOARDS[0],P=designPal();
+      return `<div class="mini boardwrap wtbd" data-bs="${B.id}" style="--sqL:${B.l||P.sqL};--sqD:${B.d||P.sqD};--fr1:${B.fr1||P.fr1};--fr2:${B.fr2||P.fr2}"><div class="board"><div class="sq l"></div><div class="sq d"></div><div class="sq d"></div><div class="sq l"></div></div></div>`}
+    case 'shirt':if(it&&(Lk.hoodie||Lk.neck))return lazyHTML(()=>itemThumb(it));break;
+    case 'eyes':if(it&&(Lk.mask||Lk.glasses))return lazyHTML(()=>itemThumb(it));break;
+    case 'glasses':if(it&&Lk.mask&&IT[Lk.mask]&&FULLMASK[IT[Lk.mask].st])return lazyHTML(()=>itemThumb(it));break;
+    case 'neck':if(it&&(Lk.beard||Lk.mask))return lazyHTML(()=>itemThumb(it));break;
+  }
+  return use(SLOT_VB[slot]||'0 0 200 250');
+}
+function wRailHTML(sec){
+  return sec.slots.map(id=>{const s=SLOTS.find(x=>x.id===id),c=wCount(id);
+    return `<button class="wt ${U.slot===id?'on':''}" data-slot="${id}"><span class="wtp">${wTilePic(id)}</span><span class="wtn">${nN(s)}</span><span class="wtc">${c?c[0]+'/'+c[1]:'✎'}</span>${c&&c[2]&&U.slot!==id?'<i class="wdot"></i>':''}</button>`}).join('');
+}
+function wRailPics(){const r=$('#wRail');if(!r)return;r.querySelectorAll('.wt').forEach(b=>{b.querySelector('.wtp').innerHTML=wTilePic(b.dataset.slot)});lazyBind(r)}
+function wRailBind(){const r=$('#wRail');if(!r)return;r.querySelectorAll('[data-slot]').forEach(b=>b.onclick=()=>wardSwitch(b.dataset.slot))}
+/* aktivní dlaždici doprostřed lišty – poloha z pořadí (dlaždice 62 + mezera 6); šířka lišty se čte až v dalším snímku (window.innerWidth hned po innerHTML = vynucené rozvržení, 6 ms) */
+function wRailCenter(smooth,force){const r=$('#wRail');if(!r)return;const ts=[...r.children],i=ts.findIndex(t=>t.classList.contains('on'));
+  if(i<0||(i<4&&!smooth&&!force))return;
+  requestAnimationFrame(()=>{if(!r.isConnected)return;const W=r.clientWidth,x=ts.length*68+30<=W?0:Math.max(0,18+i*68+31-W/2);if(smooth&&animLvl()&&r.scrollTo)r.scrollTo({left:x,behavior:'smooth'});else r.scrollLeft=x})}
+/* tečky „něco nového“ u sekcí a dlaždic: zmizí, jakmile v nich nic čerstvého nezbývá */
+function wDots(){const F=S.fresh||{},has={};if(Object.keys(F).length)for(const s of WSECT)for(const id of s.slots){if(id==='body'||id==='pose')continue;if(wList(id).some(([,k])=>F[k])){has[s.id]=1;has[id]=1}}
+  document.querySelectorAll('#wSt .wsb').forEach(b=>{const d=b.querySelector('.wdot');if(d&&!has[b.dataset.ws])d.remove()});
+  document.querySelectorAll('#wRail .wt').forEach(b=>{const d=b.querySelector('.wdot');if(d&&!has[b.dataset.slot])d.remove()})}
+function wSecHTML(){
+  return WSECT.map(s=>{let own=0,tot=0,fr=0;s.slots.forEach(id=>{if(id==='pose')return;const c=wCount(id);if(c){own+=c[0];tot+=c[1];fr+=c[2]}});
+    return `<button class="wsb ${wSectOf(U.slot)===s?'on':''}" data-ws="${s.id}"><b>${nN(s)}</b>${fr?'<i class="wdot"></i>':''}${tot&&s.id!=="char"?`<span class="wc">${own}/${tot}</span>`:""}</button>`}).join('');
+}
+/* přepnutí kategorie bez překreslení celého šatníku: jen zvýraznění, případně lišta jiné sekce, a mřížka věcí */
+function wardSwitch(slot){
+  const old=wSectOf(U.slot),sec=wSectOf(slot);if(slot===U.slot&&$('#wItems'))return;
+  U.slot=slot;(U.wLast=U.wLast||{})[sec.id]=slot;U.wFresh={};
+  const r=$('#wRail');if(!r){renderWardrobe();return}
+  document.querySelectorAll('#wSt .wsb').forEach(b=>b.classList.toggle('on',b.dataset.ws===sec.id));
+  if(old!==sec){r.innerHTML=wRailHTML(sec);wRailBind();fadeIn(r)}
+  else r.querySelectorAll('.wt').forEach(b=>b.classList.toggle('on',b.dataset.slot===slot));
+  wardItems();lazyBind($("#app"));wRailCenter(old===sec,old!==sec);fadeIn($("#wItems"));
+  requestAnimationFrame(()=>{const t=document.querySelector("#app .top"),y=t?t.offsetHeight:0;if(window.scrollY>y)window.scrollTo(0,y)});   /* mřížka nové kategorie začíná hned pod přilepeným náhledem */
+  wDots();
+}
 function renderWardrobe(){
+  if(!SLOTS.some(s=>s.id===U.slot))U.slot='hat';_wCnt={};
+  const sec=wSectOf(U.slot);(U.wLast=U.wLast||{})[sec.id]=U.slot;
+  lazyReset();
   let h=topbar(pc('q')+tr('Šatník','Wardrobe'));
-  const own=ITEMS.filter(unlocked).length;
-  h+=`<div class="avatarbox" style="width:180px;height:224px;margin:8px auto 10px;box-shadow:0 0 0 3px var(--acc),var(--shadow)" id="wPrev">${avatarSVG(S.look)}</div>
-   <div class="center small muted" style="margin-bottom:8px">${tr(`Máš ${own} z ${ITEMS.length} věcí`,`You have ${own} of ${ITEMS.length} items`)}</div>
-   <div class="slots">${SLOTS.map(s=>`<button class="chip ${U.slot===s.id?'on':''}" data-slot="${s.id}">${s.ic} ${nN(s)}</button>`).join('')}</div><div id="wItems"></div>`;
+  h+=`<div class="wst" id="wSt"><div class="wtop"><div class="avatarbox wprev" id="wPrev"></div><div class="wsec">${wSecHTML()}</div></div>
+   <div class="wrailw"><div class="wrail" id="wRail">${wRailHTML(sec)}</div></div></div><div class="wref" id="wRef" aria-hidden="true"></div><div id="wItems"></div>`;
   app.innerHTML=h;
-  app.querySelectorAll('[data-slot]').forEach(b=>b.onclick=()=>{U.slot=b.dataset.slot;renderWardrobe();fadeIn($('#wItems'))});
-  const box=$('#wItems');
-  if(U.slot==='body'){bodyEditor(box,()=>{$('#wPrev').innerHTML=avatarSVG(S.look)});return}
+  wPrevSet();wRefSet();wRailBind();
+  app.querySelectorAll('[data-ws]').forEach(b=>b.onclick=()=>{const s=WSECT.find(x=>x.id===b.dataset.ws);if(s===wSectOf(U.slot))return;wardSwitch((U.wLast||{})[s.id]||s.slots[0])});
+  wardItems();lazyBind(app);wRailCenter();wDots();
+}
+/* mřížka věcí zvolené kategorie (#wItems) */
+function wardItems(){
+  const box=$('#wItems');if(!box)return;
+  /* „Nové“: čerstvě odemčené věci téhle kategorie se ukážou se štítkem, dokud hráč kategorii neopustí; tečka u kategorie tím zmizí */
+  const F=S.fresh||{},NW=U.wFresh=U.wFresh||{};let fch=0;
+  for(const [,k] of (U.slot==='body'||U.slot==='pose'?[]:wList(U.slot)))if(F[k]){NW[k]=1;delete F[k];fch=1}
+  if(fch)save();
+  const nw=k=>NW[k]?`<span class="nw">${tr('Nové','New')}</span>`:'';
+  const lkI=(cond,c)=>`<span class="lk">${W_CIC[cond[0]]||'🔒'} ${c.cur}/${c.n}</span><span class="lp"><i style="transform:scaleX(${Math.max(0,Math.min(1,c.cur/c.n)).toFixed(3)})"></i></span>`;
+  const cnt=wCount(U.slot),head=(t)=>`<div class="whd"><span>${t}</span>${cnt&&U.slot!=='pose'?`<b>${cnt[0]} / ${cnt[1]}</b>`:''}</div>`;
+  if(U.slot==='body'){bodyEditor(box,()=>{wPrevSet();wRefSoon()});return}
   if(U.slot==='pose'){
-    box.innerHTML=`<div class="small muted" style="margin:2px 2px 8px">${tr('Jak má tvoje postava stát nebo sedět. Všechny pózy jsou zdarma.','How your character stands or sits. All poses are free.')}</div><div class="items" style="grid-template-columns:repeat(4,1fr)">`+POSES.map(([k,n,en])=>`<button class="item ${(S.look.pose||'stand')===k?'on':''}" data-pose="${k}">${avatarSVG(Object.assign({},S.look,{pose:k,bh:1,bw:.93}),POSE_VB,{full:1})}<div class="nm">${tr(n,en)}</div></button>`).join('')+'</div>';
-    box.querySelectorAll('[data-pose]').forEach(b=>b.onclick=()=>{S.look.pose=b.dataset.pose;save();renderWardrobe()});
+    box.innerHTML=head(tr('Jak má tvoje postava stát nebo sedět. Všechny pózy jsou zdarma.','How your character stands or sits. All poses are free.'))+`<div class="items" style="grid-template-columns:repeat(4,1fr)">`+POSES.map(([k,n,en])=>`<button class="item ${(S.look.pose||'stand')===k?'on':''}" data-pose="${k}">${avatarSVG(Object.assign({},S.look,{pose:k,bh:1,bw:.93}),POSE_VB,{full:1})}<div class="nm">${tr(n,en)}</div></button>`).join('')+'</div>';
+    box.querySelectorAll('[data-pose]').forEach(b=>b.onclick=()=>{S.look.pose=b.dataset.pose;save();box.querySelectorAll('.item.on').forEach(x=>x.classList.remove('on'));b.classList.add('on');wPrevSet()});
     return;
   }
   if(U.slot==='title'){
-    const own=TITLES.filter(unlocked).length;
-    box.innerHTML=`<div class="small muted" style="margin:2px 2px 6px">${tr(`Titul se ukáže pod tvým jménem. Máš ${own} z ${TITLES.length}.`,`The title shows under your name. You have ${own} of ${TITLES.length}.`)}</div>
-      <button class="trow ${!S.title?'on':''}" data-tt=""><span style="flex:1">${tr('Bez titulu','No title')}</span></button>`+
-      TITLES.map((t,i)=>{const c=condInfo(t.cond);return (t.leg&&!(TITLES[i-1]||{}).leg?`<div class="legh">✦ ${tr('Legendární tituly','Legendary titles')} ✦</div>`:'')+`<button class="trow ${t.leg?'leg':''} ${S.title===t.id&&c.ok?'on':''} ${c.ok?'':'locked'}" data-tt="${t.id}"><div style="flex:1"><div class="ptitle ${t.leg?'leg':''}">${esc(tN(t))}</div>${c.ok?'':`<div class="small muted">🔒 ${c.txt} (${c.cur}/${c.n})</div>${t.leg?`<div class="lgbar"><i style="width:${(c.cur/c.n*100).toFixed(1)}%"></i></div>`:''}`}</div>${S.title===t.id&&c.ok?'<span class="done">✔</span>':''}</button>`}).join('');
+    box.innerHTML=head(tr('Titul se ukáže pod tvým jménem.','The title shows under your name.'))+
+      `<button class="trow ${!S.title?'on':''}" data-tt=""><span style="flex:1">${tr('Bez titulu','No title')}</span></button>`+
+      TITLES.map((t,i)=>{const c=condInfo(t.cond);return (t.leg&&!(TITLES[i-1]||{}).leg?`<div class="legh">✦ ${tr('Legendární tituly','Legendary titles')} ✦</div>`:'')+`<button class="trow ${t.leg?'leg':''} ${S.title===t.id&&c.ok?'on':''} ${c.ok?'':'locked'}" data-tt="${t.id}"><div style="flex:1"><div class="ptitle ${t.leg?'leg':''}">${esc(tN(t))}</div>${c.ok?'':`<div class="small muted">🔒 ${c.txt} (${c.cur}/${c.n})</div>${t.leg?`<div class="lgbar"><i style="width:${(c.cur/c.n*100).toFixed(1)}%"></i></div>`:''}`}</div>${NW['T:'+t.id]?`<span class="nw st">${tr('Nové','New')}</span>`:''}${S.title===t.id&&c.ok?'<span class="done">✔</span>':''}</button>`}).join('');
     box.querySelectorAll('[data-tt]').forEach(b=>b.onclick=()=>{const id=b.dataset.tt;if(id){const t=TITLES.find(x=>x.id===id);const c=condInfo(t.cond);if(!c.ok){toast(`🔒 ${c.txt} (${c.cur}/${c.n})`);return}}S.title=id||null;save();renderWardrobe()});
     return;
   }
   if(U.slot==='pieces'||U.slot==='board'){
-    lazyReset();
     const isP=U.slot==='pieces',L=isP?PIECESETS:BOARDS,cur=isP?(S.pieceSet||'classic'):(S.boardSet||'theme');
-    box.innerHTML=`<div class="small muted" style="margin:2px 2px 8px">${isP?tr('Vyber si vzhled figurek na šachovnici.','Choose how the pieces look.'):tr('Vyber si šachovnici. „Podle designu“ mění barvy s designem aplikace.','Choose your board. "Match design" follows the app design.')}</div><div class="items" style="grid-template-columns:repeat(3,1fr)">`+
-      L.map((x,k)=>{const c=condInfo(x.cond);return `<button class="item cosm ${cur===x.id?'on':''} ${c.ok?'':'locked'}" data-cs="${x.id}">${lazyHTML(()=>isP?boardMini(S.boardSet,x.id,1):boardMini(x.id,S.pieceSet),k<6)}${c.ok?'':'<div class="lock">🔒</div>'}<div class="nm">${esc(nN(x))}</div></button>`}).join('')+
+    box.innerHTML=head(isP?tr('Vyber si vzhled figurek na šachovnici.','Choose how the pieces look.'):tr('Vyber si šachovnici. „Podle designu“ mění barvy s designem aplikace.','Choose your board. "Match design" follows the app design.'))+`<div class="items" style="grid-template-columns:repeat(3,1fr)">`+
+      L.map((x,k)=>{const c=condInfo(x.cond);return `<button class="item cosm ${cur===x.id?'on':''} ${c.ok?'':'locked'}" data-cs="${x.id}">${lazyHTML(()=>isP?boardMini(S.boardSet,x.id,1):boardMini(x.id,S.pieceSet),k<6)}${c.ok?nw((isP?'P:':'B:')+x.id):lkI(x.cond,c)}<div class="nm">${esc(nN(x))}</div></button>`}).join('')+
       `</div><div class="small muted center" style="margin:14px 0">${tr('🔒 Další styly odemkneš za odznaky, sérii, výhry a Elo.','🔒 Unlock more styles with badges, streaks, wins and Elo.')}</div>`;
-    lazyBind(box);
     box.querySelectorAll('[data-cs]').forEach(b=>b.onclick=()=>{const x=L.find(y=>y.id===b.dataset.cs),c=condInfo(x.cond);if(!isP)sfxKnock(curMat(x.id),{vol:.7});
       if(!c.ok){toast(`🔒 ${esc(nN(x))}<br><span class="small muted">${c.txt} (${c.cur}/${c.n})</span>`,3200);return}
       if(isP)S.pieceSet=x.id;else S.boardSet=x.id;S.tried[isP?'P':'B'][x.id]=1;save();applyTheme();renderWardrobe();rewardToast()});
     return;
   }
-  const list=ITEMS.filter(i=>i.slot===U.slot);
-  let g='<div class="items">';
-  if(OPTIONAL[U.slot])g+=`<button class="item ${!S.look[U.slot]?'on':''}" data-it=""><div style="display:grid;place-items:center;height:100%;font-size:26px">🚫</div><div class="nm">${tr('Nic','None')}</div></button>`;
-  lazyReset();
-  list.forEach((it,k)=>{const ok=unlocked(it);g+=`<button class="item ${S.look[U.slot]===it.id?'on':''} ${ok?'':'locked'}" data-it="${it.id}">${lazyHTML(()=>itemThumb(it),k<8)}${ok?'':'<div class="lock">🔒</div>'}<div class="nm">${esc(iN(it))}</div></button>`});
+  const slot=U.slot,list=ITEMS.filter(i=>i.slot===slot),own=ITEMS.filter(unlocked).length;
+  let g=head(tr(`Máš ${own} z ${ITEMS.length} věcí`,`You have ${own} of ${ITEMS.length} items`))+'<div class="items">';
+  if(OPTIONAL[slot])g+=`<button class="item ${!S.look[slot]?'on':''}" data-it=""><div style="display:grid;place-items:center;height:100%;font-size:26px">🚫</div><div class="nm">${tr('Nic','None')}</div></button>`;
+  list.forEach((it,k)=>{const c=condInfo(it.cond);g+=`<button class="item ${S.look[slot]===it.id?'on':''} ${c.ok?'':'locked'}" data-it="${it.id}">${lazyHTML(()=>itemThumb(it),k<8)}${c.ok?nw(it.id):lkI(it.cond,c)}<div class="nm">${esc(iN(it))}</div></button>`});
   box.innerHTML=g+`</div><div class="small muted center" style="margin:14px 0">${tr('🔒 Zamčené věci získáš za sérii, lekce, partie, výhry nad boty a odznaky.','🔒 Unlock items with streaks, lessons, games, wins against bots and badges.')}</div>`;
-  lazyBind(box);
-  /* výběr věci: přepíše se jen velký náhled a zvýraznění dlaždice (dřív se znovu kreslil celý šatník) */
-  const pick=b=>{box.querySelectorAll('.item.on').forEach(x=>x.classList.remove('on'));b.classList.add('on');$('#wPrev').innerHTML=avatarSVG(S.look)};
+  /* výběr věci: přepíše se jen velký náhled, referenční postava (obrázky dlaždic) a zvýraznění dlaždice */
+  const pick=b=>{box.querySelectorAll('.item.on').forEach(x=>x.classList.remove('on'));b.classList.add('on');wPrevSet();wRefSet();wRailPics()};
   box.querySelectorAll('[data-it]').forEach(b=>b.onclick=()=>{
-    const id=b.dataset.it;if(!id){S.look[U.slot]=null;save();pick(b);return}
+    const id=b.dataset.it;if(!id){S.look[slot]=null;save();pick(b);return}
     const it=IT[id],c=condInfo(it.cond);
     if(!c.ok){toast(`🔒 ${esc(iN(it))}<br><span class="small muted">${c.txt} (${c.cur}/${c.n})</span>`,3200);return}
-    S.look[U.slot]=id;S.worn[id]=1;save();pick(b);const r=checkRewards();rewardToast(r);if(r&&((r.newI&&r.newI.length)||(r.newA&&r.newA.length)))renderWardrobe();
+    S.look[slot]=id;S.worn[id]=1;save();pick(b);const r=checkRewards();rewardToast(r);if(r&&((r.newI&&r.newI.length)||(r.newA&&r.newA.length)))renderWardrobe();
   });
 }
 
@@ -7957,7 +8172,7 @@ window.addEventListener('online',()=>{if(!U.screen&&U.tab==='match')renderMatch(
 window.addEventListener('offline',()=>{if(!U.screen&&U.tab==='match')renderMatch()});
 
 /* ---------- start ---------- */
-window.__app={SBS,TRAPS,parseLine,lessonHelp,glossary,courseThumb,coursePos,mvWords,lsShow,MT,MT_CHAT,MT_DBG,mtSend,mtRecv,mtProbe,mtDcLost,mtRtcClose,mtGen,mtNorm,mtFmt,mtBoot,mtAvail,mtLook,mtName,mtTopics,mtEnd,mtPersist,mtJoin,mtOpen,renderMatch,P_DBG,ENG,engWorker,engCancel,botMoveA,bestMoveA,searchRootA,perftA,perft,save,saveNow,perfOn,tcCur,tcNorm,tcLabel,clkFmt,clkLeft,clkFlag,clkTick,drawBoard,renderWardrobe,renderLearn,avatarSVG,FACE_VB,POSE_VB,mateFind,mateDefFails,mateDefense,isMated,botChatAfter,openName,chatLine,renderHome,renderProfile,get S(){return S},cElo,MATS,BOARD_MAT,sfxKnock,sfxMove,sfxEnd,sfxNote,sfxOffline,musWin,musLose,musDraw,musStop,curMat,tmParts,tmShort,tmBreakHTML,tmGet,tmFmt,CHAT,botSay,logGame,tN,condInfo,XST,renderPlay,botTurn,userGameMove,checkEnd,setRisky,get RISKY(){return RISKY},IDB,quickBackupBar,restoreModal,COURSES,COURSE_LESSONS,COURSE_OF,startCourseGame,courseState,endGame,U,render,botCfg,searchRoot,evaluate,DESIGNS,BOARDS,PIECESETS,ACHS,TITLES,RANKS,setDesign,applyTheme,eloDelta,rankUpModal,Chess,LESSONS,LESSONS_EN,ITEMS,BOTS,botMove,bestMove,parseLine,startLesson,startGame,checkRewards,lStep,lT,setLang,STORE_OK,get G(){return G},get LS(){return LS}};
+window.__app={pieceHTML,SBS,TRAPS,parseLine,lessonHelp,glossary,courseThumb,coursePos,mvWords,lsShow,MT,MT_CHAT,MT_DBG,mtSend,mtRecv,mtProbe,mtDcLost,mtRtcClose,mtGen,mtNorm,mtFmt,mtBoot,mtAvail,mtLook,mtName,mtTopics,mtEnd,mtPersist,mtJoin,mtOpen,renderMatch,P_DBG,ENG,engWorker,engCancel,botMoveA,bestMoveA,searchRootA,perftA,perft,save,saveNow,perfOn,tcCur,tcNorm,tcLabel,clkFmt,clkLeft,clkFlag,clkTick,drawBoard,renderWardrobe,renderLearn,avatarSVG,FACE_VB,POSE_VB,mateFind,mateDefFails,mateDefense,isMated,botChatAfter,openName,chatLine,renderHome,renderProfile,get S(){return S},cElo,MATS,BOARD_MAT,sfxKnock,sfxMove,sfxEnd,sfxNote,sfxOffline,musWin,musLose,musDraw,musStop,curMat,tmParts,tmShort,tmBreakHTML,tmGet,tmFmt,CHAT,botSay,logGame,tN,condInfo,XST,renderPlay,botTurn,userGameMove,checkEnd,setRisky,get RISKY(){return RISKY},IDB,quickBackupBar,restoreModal,COURSES,COURSE_LESSONS,COURSE_OF,startCourseGame,courseState,endGame,U,render,botCfg,searchRoot,evaluate,DESIGNS,BOARDS,PIECESETS,ACHS,TITLES,RANKS,setDesign,applyTheme,eloDelta,rankUpModal,Chess,LESSONS,LESSONS_EN,ITEMS,BOTS,botMove,bestMove,parseLine,startLesson,startGame,checkRewards,lStep,lT,setLang,STORE_OK,get G(){return G},get LS(){return LS}};
 document.body.insertAdjacentHTML('beforeend',PIECE_DEFS);
 setAppIcons();
 render();
