@@ -3613,11 +3613,17 @@ const ITEMS=[
  I('hd_denim','hoodie','Džínová bunda','denim','#4a6fb5','l17','#e0a23a'),
  I('hd_blazer','hoodie','Sako s kravatou','blazer','#1d2b53','e1600','#c62828'),
  I('hd_blazer_g','hoodie','Šedé sako','blazer','#5d6470','w18','#2f6fe0'),
+ I('hd_suit','hoodie','Černé sako (oblek)','blazer','#1b1b1f','free','#1b1b1f'),
+ I('hd_suit_w','hoodie','Bílé sako (oblek)','blazer','#f2f2f2','w5','#1b1b1f'),
+ I('hd_suit_b','hoodie','Vínové sako (oblek)','blazer','#6d1f2c','l10','#e0a23a'),
  I('hd_track','hoodie','Sportovní bunda','tracktop','#14a3a3','g17','#fff'),
  I('hd_track_r','hoodie','Červená sportovní bunda','tracktop','#c62828','l19','#fff'),
  I('hd_robe','hoodie','Královský plášť','robe','#8f1d2c','b3:5','#f5c542'),
  I('pants_chino','pants','Béžové chinos','slacks','#c9ad7f','free'),
  I('pants_slacks','pants','Šedé společenské kalhoty','slacks','#5d6470','l14'),
+ I('pants_suit','pants','Černé kalhoty k obleku','slacks','#1b1b1f','free'),
+ I('pants_suit_w','pants','Bílé kalhoty k obleku','slacks','#f2f2f2','w5'),
+ I('pants_suit_b','pants','Vínové kalhoty k obleku','slacks','#6d1f2c','l10'),
  I('pants_pin','pants','Proužkované kalhoty','pin','#1d2b53','g19','#fff'),
  I('pants_galaxy','pants','Vesmírné kalhoty','galaxy','#140c33','e1700'),
  I('shorts_k','pants','Černé kraťasy','shorts','#26262c','g9'),
@@ -3681,7 +3687,7 @@ const ITEM_EN8={ey_glow:'Glowing blue',ey_ruby:'Ruby eyes',ey_cat:'Cat eyes',ey_
  santa:'Santa hat',snap_k:'Backwards cap',snap_t:'Teal backwards cap',laurel:'Laurel wreath',catears:'Cat ears',gl_pixel:'Pixel shades',gl_read:'Thin gold glasses',gl_read_k:'Thin black glasses',
  gl_patch:'Eye patch',gl_patch_p:'Pirate eye patch',gl_shutter:'Shutter shades',tee_mint:'Mint T-shirt',tee_vstripe:'Vertical stripes',tee_king:'King T-shirt',tee_tux:'Shirt with bow tie',
  tee_sunset:'Sunset T-shirt',tee_smile:'Smiley T-shirt',tee_raglan:'Baseball tee',tee_raglan_r:'Red baseball tee',hd_puffer:'Black puffer jacket',hd_puffer_o:'Orange puffer jacket',
- hd_denim:'Denim jacket',hd_blazer:'Blazer with tie',hd_blazer_g:'Grey blazer',hd_track:'Track jacket',hd_track_r:'Red track jacket',hd_robe:'Royal robe',pants_chino:'Beige chinos',
+ hd_denim:'Denim jacket',hd_blazer:'Blazer with tie',hd_blazer_g:'Grey blazer',hd_suit:'Black suit jacket',hd_suit_w:'White suit jacket',hd_suit_b:'Burgundy suit jacket',pants_suit:'Black suit trousers',pants_suit_w:'White suit trousers',pants_suit_b:'Burgundy suit trousers',hd_track:'Track jacket',hd_track_r:'Red track jacket',hd_robe:'Royal robe',pants_chino:'Beige chinos',
  pants_slacks:'Grey dress pants',pants_pin:'Pinstripe pants',pants_galaxy:'Galaxy pants',shorts_k:'Black shorts',shorts_j:'Denim shorts',br_chain:'Gold wrist chain',br_chain_s:'Silver wrist chain',
  br_gem:'Gem bracelet',br_gem_r:'Ruby bracelet',br_cuff:'Leather cuff',nk_chain_s:'Silver chain',nk_chain:'Gold chain',nk_pawn:'Pawn pendant',nk_medal_s:'Silver medal',nk_medal:'Gold medal',
  nk_scarf:'Red scarf',nk_scarf_b:'Striped scarf',nk_bow:'Bow tie',nk_tie:'Tie',nk_phones:'Headphones round the neck',sh_black:'Black sneakers',sh_white:'White sneakers',sh_red:'Red sneakers',
@@ -5459,7 +5465,7 @@ function rewardsHTML(r){
   if(r.newI.length)h+=`<div class="small muted" style="margin:12px 0 6px">${tr('NOVÉ OBLEČENÍ','NEW CLOTHES')} 🎁</div><div class="items" style="grid-template-columns:repeat(${Math.min(4,r.newI.length)},1fr)">`+r.newI.slice(0,8).map(it=>`<div class="item">${itemThumb(it)}<div class="nm">${esc(iN(it))}</div></div>`).join('')+'</div>'+(r.newI.length>8?`<div class="small muted">${tr('+ další '+(r.newI.length-8),'+ '+(r.newI.length-8)+' more')}</div>`:'');
   return h;
 }
-function itemThumb(it){const L=Object.assign({},S.look,{[it.slot]:it.id});if(it.slot==='eyes'){L.mask=null;L.glasses=null}if(it.slot==='glasses'&&L.mask&&IT[L.mask]&&FULLMASK[IT[L.mask].st])L.mask=null;if(it.slot==='neck'){L.beard=null;L.mask=null}return avatarSVG(L,SLOT_VB[it.slot])}
+function itemThumb(it){const L=Object.assign({},S.look,{[it.slot]:it.id});if(it.slot==="shirt"){L.hoodie=null;L.neck=null}if(it.slot==='eyes'){L.mask=null;L.glasses=null}if(it.slot==='glasses'&&L.mask&&IT[L.mask]&&FULLMASK[IT[L.mask].st])L.mask=null;if(it.slot==='neck'){L.beard=null;L.mask=null}return avatarSVG(L,SLOT_VB[it.slot])}
 function nextReward(){
   let best=null,br=-1;
   ITEMS.forEach(it=>{const c=condInfo(it.cond);if(c.ok)return;const r=c.cur/c.n;if(r>br){br=r;best={it,c}}});return best;
